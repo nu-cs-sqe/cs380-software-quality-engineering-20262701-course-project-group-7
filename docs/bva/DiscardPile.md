@@ -21,7 +21,7 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 |---|---|---|---|
 | TC4 | Newly created pile | Returns an empty list | Yes (`emptyPileReturnsAnEmptySnapshot`) |
 | TC5 | Attempt to replace an element of a one-card result | Throws `UnsupportedOperationException`; pile is unchanged | Yes (`snapshotRejectsReplacingACard`) |
-| TC6 | Take a one-card snapshot and then add a second card | First result still contains only the first card; fresh result contains both | No |
+| TC6 | Take a one-card snapshot and then add a second card | First result still contains only the first card; fresh result contains both | Yes (`snapshotDoesNotChangeAfterAnotherDiscard`) |
 
 ## Method 3: `public void add(CardType card)`
 

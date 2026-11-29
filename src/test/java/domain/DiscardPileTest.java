@@ -32,6 +32,18 @@ class DiscardPileTest {
     }
 
     @Test
+    void snapshotDoesNotChangeAfterAnotherDiscard() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        List<CardType> snapshot = pile.getCards();
+
+        pile.add(CardType.ATTACK);
+
+        assertEquals(List.of(CardType.DEFUSE), snapshot);
+        assertEquals(List.of(CardType.DEFUSE, CardType.ATTACK), pile.getCards());
+    }
+
+    @Test
     void addToEmptyPileStoresOneCard() {
         DiscardPile pile = new DiscardPile();
 
