@@ -165,6 +165,17 @@ public class PlayerTest {
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
     }
 
+    // BVA Method 6, TC4
+    @Test
+    void removeFromHand_twoCopies_removesOnlyOne() {
+        Player player = createPlayerWith(CardType.DEFUSE, CardType.ATTACK, CardType.DEFUSE);
+
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(2, player.getHandSize());
+        assertEquals(1, player.countInHand(CardType.DEFUSE));
+    }
+
     private Player createPlayerWith(CardType... cards) {
         Player player = new Player("Alice");
         for (CardType card : cards) {
