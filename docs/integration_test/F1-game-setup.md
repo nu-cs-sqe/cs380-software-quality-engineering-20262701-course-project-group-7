@@ -35,12 +35,12 @@ Each case below is one row of its inputs (players, seed, and the expected values
 
 | ID | Source | Setup | Expected | Test | Implemented? |
 |----|--------|-------|----------|------|--------------|
-| F1-01 | Main flow; postconditions; minimum players | 2 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| F1-02 | Same as F1-01 with a different shuffle | 2 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| F1-03 | Main flow; postconditions | 3 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| F1-04 | Main flow; postconditions | 4 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| F1-05 | Main flow; postconditions; maximum players (only 1 extra Defuse returned) | 5 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| F1-06 | Same as F1-05 with a different shuffle | 5 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-01 | Main flow; postconditions; minimum players | 2 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
+| F1-02 | Same as F1-01 with a different shuffle | 2 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
+| F1-03 | Main flow; postconditions | 3 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
+| F1-04 | Main flow; postconditions | 4 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
+| F1-05 | Main flow; postconditions; maximum players (only 1 extra Defuse returned) | 5 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
+| F1-06 | Same as F1-05 with a different shuffle | 5 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :white_check_mark: |
 
 ## Not covered here
 
