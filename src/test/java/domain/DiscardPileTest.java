@@ -1,6 +1,7 @@
 package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,19 @@ class DiscardPileTest {
     @Test
     void emptyPileReturnsAnEmptySnapshot() {
         assertEquals(List.of(), new DiscardPile().getCards());
+    }
+
+    @Test
+    void snapshotRejectsReplacingACard() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        List<CardType> snapshot = pile.getCards();
+
+        assertThrows(UnsupportedOperationException.class, () -> {
+            snapshot.set(0, CardType.ATTACK);
+        });
+
+        assertEquals(List.of(CardType.DEFUSE), pile.getCards());
     }
 
     @Test
