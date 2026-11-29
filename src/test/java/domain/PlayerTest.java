@@ -155,6 +155,16 @@ public class PlayerTest {
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
     }
 
+    // BVA Method 6, TC3
+    @Test
+    void removeFromHand_cardIsLast_keepsOtherCardsInOrder() {
+        Player player = createPlayerWith(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
+    }
+
     private Player createPlayerWith(CardType... cards) {
         Player player = new Player("Alice");
         for (CardType card : cards) {
