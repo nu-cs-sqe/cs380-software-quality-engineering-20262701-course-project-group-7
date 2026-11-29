@@ -9,4 +9,8 @@ public final class DiscardPile {
     public int size() {
         return cards.size();
     }
+
+    public List<CardType> getCards() {
+        return List.copyOf(cards);
+    }
 }
