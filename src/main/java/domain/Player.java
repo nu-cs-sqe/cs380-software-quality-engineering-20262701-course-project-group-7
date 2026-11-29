@@ -35,4 +35,8 @@ public class Player {
     public List<CardType> getHand() {
         return new ArrayList<>(hand);
     }
+
+    public void removeFromHand(CardType card) {
+        hand.remove(card);
+    }
 }

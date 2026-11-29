@@ -135,5 +135,22 @@ public class PlayerTest {
         assertEquals(0, player.getHandSize());
     }
 
+    // BVA Method 6, TC1
+    @Test
+    void removeFromHand_oneCardHand_emptiesHand() {
+        Player player = createPlayerWith(CardType.DEFUSE);
 
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(0, player.getHandSize());
+    }
+
+    private Player createPlayerWith(CardType... cards) {
+        Player player = new Player("Alice");
+        for (CardType card : cards) {
+            player.addToHand(card);
+        }
+        return player;
+    }
 }
+
