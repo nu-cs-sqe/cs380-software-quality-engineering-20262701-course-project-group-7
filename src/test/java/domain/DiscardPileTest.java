@@ -28,6 +28,18 @@ class DiscardPileTest {
     }
 
     @Test
+    void addKeepsDuplicatesInInsertionOrder() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.DEFUSE, CardType.ATTACK, CardType.DEFUSE), pile.getCards());
+        assertEquals(3, pile.size());
+    }
+
+    @Test
     void addAllAppendsInOrderAndKeepsItsOwnCards() {
         DiscardPile pile = new DiscardPile();
         pile.add(CardType.DEFUSE);
