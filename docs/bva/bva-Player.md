@@ -129,3 +129,26 @@ The caller only removes a card the player holds, so an empty hand and a card not
 | TC4 | hand `[DEFUSE, ATTACK, DEFUSE]`, `removeFromHand(DEFUSE)` (more than one match) | `getHandSize()==2`, `countInHand(DEFUSE)==1` | y |
 
 ---
+
+## Method 7: ```public List<CardType> discardHand()```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | hand | The removed cards, in hand order; the hand is empty afterwards |
+| Step 2 | hand `List<CardType>` (Catalog: Collections: size, duplicates) | `List<CardType>` (Catalog: Collections); empty hand |
+| Step 3 | empty hand; hand of size 1; hand of size >1 with duplicates | empty list / list of size 1 / all cards in hand order; `getHandSize()==0` in every case |
+
+`Player` has no maximum hand size, so there is no maximum-size case.
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | empty hand, `discardHand()` | returns empty list; `getHandSize()==0` | n |
+| TC2 | hand `[DEFUSE]`, `discardHand()` | returns `[DEFUSE]`; `getHandSize()==0` | n |
+| TC3 | hand `[ATTACK, SKIP, ATTACK]`, `discardHand()` (more than one card, duplicates) | returns `[ATTACK, SKIP, ATTACK]`; `getHandSize()==0` | n |
+
+---
