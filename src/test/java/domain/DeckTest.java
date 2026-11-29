@@ -901,6 +901,81 @@ public class DeckTest {
         }
     }
 
+    // BVA Method 8, TC1
+    @Test
+    public void insertAt_emptyDeckAtTop_cardBecomesOnlyCard() {
+        Deck deck = createDeckWith();
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        assertEquals(1, deck.size());
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+    }
+
+    // BVA Method 8, TC2
+    @Test
+    public void insertAt_oneCardAtTop_cardGoesAboveExistingCard() {
+        Deck deck = createDeckWith(CardType.ATTACK);
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+        assertEquals(CardType.ATTACK, deck.draw());
+    }
+
+    // BVA Method 8, TC3
+    @Test
+    public void insertAt_oneCardAtBottom_cardGoesBelowExistingCard() {
+        Deck deck = createDeckWith(CardType.ATTACK);
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 1);
+
+        assertEquals(CardType.ATTACK, deck.draw());
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+    }
+
+    // BVA Method 8, TC4
+    @Test
+    public void insertAt_threeCardsAtTop_cardBecomesTopCard() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+        assertEquals(CardType.ATTACK, deck.draw());
+        assertEquals(CardType.SKIP, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
+    }
+
+    // BVA Method 8, TC5
+    @Test
+    public void insertAt_threeCardsAtBottom_cardBecomesBottomCard() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 3);
+
+        assertEquals(CardType.ATTACK, deck.draw());
+        assertEquals(CardType.SKIP, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+    }
+
+    // BVA Method 8, TC6
+    @Test
+    public void insertAt_maximumDeckAtBottom_cardBecomesBottomOfFullDeck() {
+        Deck deck = createStandardDeck();
+        deck.draw();
+
+        deck.insertAt(CardType.EXPLODING_KITTEN, 55);
+
+        assertEquals(56, deck.size());
+        assertEquals(4, deck.count(CardType.EXPLODING_KITTEN));
+        for (int i = 0; i < 55; i++) {
+            deck.draw();
+        }
+        assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+    }
+
     private Deck createDeckWith(CardType... cardsFromTop) {
         EasyMock.replay(mockRandom);
         Deck deck = new Deck(mockRandom);
