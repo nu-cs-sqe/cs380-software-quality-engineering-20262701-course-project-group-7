@@ -17,4 +17,8 @@ public final class DiscardPile {
     public void add(CardType card) {
         cards.add(card);
     }
+
+    public void addAll(List<CardType> discardedCards) {
+        cards.addAll(discardedCards);
+    }
 }

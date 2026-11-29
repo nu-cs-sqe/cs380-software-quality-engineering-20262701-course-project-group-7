@@ -2,6 +2,7 @@ package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -24,5 +25,19 @@ class DiscardPileTest {
 
         assertEquals(List.of(CardType.DEFUSE), pile.getCards());
         assertEquals(1, pile.size());
+    }
+
+    @Test
+    void addAllAppendsInOrderAndKeepsItsOwnCards() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        List<CardType> hand = new ArrayList<>(List.of(CardType.ATTACK, CardType.DEFUSE));
+        List<CardType> expected = List.of(CardType.DEFUSE, CardType.ATTACK, CardType.DEFUSE);
+
+        pile.addAll(hand);
+        assertEquals(expected, pile.getCards());
+
+        hand.clear();
+        assertEquals(expected, pile.getCards());
     }
 }

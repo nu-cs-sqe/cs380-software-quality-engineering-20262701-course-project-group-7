@@ -40,4 +40,4 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 |---|---|---|---|
 | TC9 | Add an empty list to `[DEFUSE]` | Pile still contains `[DEFUSE]` | No |
 | TC10 | Add `[ATTACK]` to an empty pile | Pile contains `[ATTACK]` | No |
-| TC11 | Add `[ATTACK, DEFUSE]` to `[DEFUSE]`, then clear the input list | Pile contains `[DEFUSE, ATTACK, DEFUSE]` before and after the input changes | No |
+| TC11 | Add `[ATTACK, DEFUSE]` to `[DEFUSE]`, then clear the input list | Pile contains `[DEFUSE, ATTACK, DEFUSE]` before and after the input changes | Yes (`addAllAppendsInOrderAndKeepsItsOwnCards`) |
