@@ -105,3 +105,27 @@
 | TC4 | call `add(ATTACK)` on the list returned by `getHand()`, then call `getHandSize()` | player's hand size is unchanged (the list is a copy) | y |
 
 ---
+
+## Method 6: ```public void removeFromHand(CardType card)```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Card type to remove, hand | Hand without one copy of `card`; other cards keep their order |
+| Step 2 | hand `List<CardType>` (Catalog: Collections: size, duplicates; Searching; Deleting elements) | changed hand |
+| Step 3 | hand of size 1; hand of size >1 with the card as the first element, as the last element, and appearing more than once | size −1; remaining cards in order / one copy left |
+
+The caller only removes a card the player holds, so an empty hand and a card not in the hand are CAN'T SET. `removeFromHand` does not treat card types differently, so `CardType` is not a Cases input; the tests use `DEFUSE`, the card `Game` removes when a Defuse is used.
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | hand `[DEFUSE]`, `removeFromHand(DEFUSE)` | `getHandSize()==0` | n |
+| TC2 | hand `[DEFUSE, ATTACK, SKIP]`, `removeFromHand(DEFUSE)` (first element) | `getHand()` equals `[ATTACK, SKIP]` | n |
+| TC3 | hand `[ATTACK, SKIP, DEFUSE]`, `removeFromHand(DEFUSE)` (last element) | `getHand()` equals `[ATTACK, SKIP]` | n |
+| TC4 | hand `[DEFUSE, ATTACK, DEFUSE]`, `removeFromHand(DEFUSE)` (more than one match) | `getHandSize()==2`, `countInHand(DEFUSE)==1` | n |
+
+---
