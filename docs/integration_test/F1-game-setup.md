@@ -1,8 +1,9 @@
-# Integration Tests: Game Setup Phase
+# F1 Integration Tests: Game Setup Phase
 
-**Matched use case:** Use Case 1: Start New Game (`docs/design/game-setup-phase.md`).
-**Classes integrated:** `Game`, `Deck` (standard deck with real shuffle), `Player`.
-**Test class:** `src/test/java/domain/GameSetupIntegrationTest.java`.
+- **Feature:** F1, Game setup (`docs/requirements/features.md`).
+- **Matched use case:** Use Case 1: Start New Game (`docs/design/game-setup-phase.md`).
+- **Classes integrated:** `Game`, `Deck` (standard deck with real shuffle), `Player`.
+- **Test class:** `src/test/java/domain/F1Tests.java`.
 
 ## Expected results
 
@@ -34,12 +35,12 @@ Each case below is one row of its inputs (players, seed, and the expected values
 
 | ID | Source | Setup | Expected | Test | Implemented? |
 |----|--------|-------|----------|------|--------------|
-| IT-SETUP-01 | Main flow; postconditions; minimum players | 2 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| IT-SETUP-02 | Same as IT-SETUP-01 with a different shuffle | 2 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| IT-SETUP-03 | Main flow; postconditions | 3 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| IT-SETUP-04 | Main flow; postconditions | 4 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| IT-SETUP-05 | Main flow; postconditions; maximum players (only 1 extra Defuse returned) | 5 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
-| IT-SETUP-06 | Same as IT-SETUP-05 with a different shuffle | 5 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-01 | Main flow; postconditions; minimum players | 2 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-02 | Same as F1-01 with a different shuffle | 2 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-03 | Main flow; postconditions | 3 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-04 | Main flow; postconditions | 4 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-05 | Main flow; postconditions; maximum players (only 1 extra Defuse returned) | 5 players, seed 0 | See section above | `setupMeetsUseCasePostconditions` | :x: |
+| F1-06 | Same as F1-05 with a different shuffle | 5 players, seed 7 | See section above | `setupMeetsUseCasePostconditions` | :x: |
 
 ## Not covered here
 

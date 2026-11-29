@@ -24,11 +24,15 @@ Each feature file lists its cases in this table:
 | ID | Source | Setup | Expected | Test | Implemented? |
 |----|--------|-------|----------|------|--------------|
 
-Test classes are named `<Feature>IntegrationTest` and live in
-`src/test/java/domain/`. Each test method has a comment with the IDs it covers.
+Features are indexed in `docs/requirements/features.md` (F1, F2, ...). Each
+feature has one case file here, `F<n>-<feature>.md`, and one test class,
+`F<n>Tests.java`, in `src/test/java/domain/`. Case IDs are `F<n>-<number>`,
+and each test method has a comment with the IDs it covers.
+
+Following the TDD procedure for integration tests, the case file with test design is written and committed before the JUnit tests.
 
 ## Features Covered
 
-| Feature | File | Matching use case |
-|---------|------|----------|
-| Game setup | `game-setup.md` | Use Case 1: Start New Game |
+| Feature | File | Test class | Matching use case |
+|---------|------|------------|-------------------|
+| F1: Game setup | `F1-game-setup.md` | `F1Tests.java` | Use Case 1: Start New Game |
