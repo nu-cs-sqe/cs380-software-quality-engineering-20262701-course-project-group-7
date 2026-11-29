@@ -54,7 +54,7 @@
 
     <module name="SuppressionSingleFilter">
         <property name="checks" value="MagicNumber"/>
-        <property name="files" value=".*Test\.java$"/>
+        <property name="files" value=".*Tests?\.java$"/>
     </module>
 
     <module name="LineLength">
