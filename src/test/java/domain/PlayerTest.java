@@ -176,6 +176,17 @@ public class PlayerTest {
         assertEquals(1, player.countInHand(CardType.DEFUSE));
     }
 
+    // BVA Method 7, TC1
+    @Test
+    void discardHand_emptyHand_returnsEmptyList() {
+        Player player = createPlayerWith();
+
+        List<CardType> discarded = player.discardHand();
+
+        assertEquals(List.of(), discarded);
+        assertEquals(0, player.getHandSize());
+    }
+
     private Player createPlayerWith(CardType... cards) {
         Player player = new Player("Alice");
         for (CardType card : cards) {

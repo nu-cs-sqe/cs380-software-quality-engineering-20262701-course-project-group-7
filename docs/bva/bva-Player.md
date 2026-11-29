@@ -147,7 +147,7 @@ The caller only removes a card the player holds, so an empty hand and a card not
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | empty hand, `discardHand()` | returns empty list; `getHandSize()==0` | n |
+| TC1 | empty hand, `discardHand()` | returns empty list; `getHandSize()==0` | y |
 | TC2 | hand `[DEFUSE]`, `discardHand()` | returns `[DEFUSE]`; `getHandSize()==0` | n |
 | TC3 | hand `[ATTACK, SKIP, ATTACK]`, `discardHand()` (more than one card, duplicates) | returns `[ATTACK, SKIP, ATTACK]`; `getHandSize()==0` | n |
 
