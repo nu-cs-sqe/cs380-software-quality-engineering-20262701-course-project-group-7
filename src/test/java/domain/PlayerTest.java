@@ -135,40 +135,46 @@ public class PlayerTest {
         assertEquals(0, player.getHandSize());
     }
 
-    // BVA Method 6, TC1
     @Test
     void removeFromHand_oneCardHand_emptiesHand() {
-        Player player = createPlayerWith(CardType.DEFUSE);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
 
         player.removeFromHand(CardType.DEFUSE);
 
         assertEquals(0, player.getHandSize());
     }
 
-    // BVA Method 6, TC2
     @Test
     void removeFromHand_cardIsFirst_keepsOtherCardsInOrder() {
-        Player player = createPlayerWith(CardType.DEFUSE, CardType.ATTACK, CardType.SKIP);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
 
         player.removeFromHand(CardType.DEFUSE);
 
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
     }
 
-    // BVA Method 6, TC3
     @Test
     void removeFromHand_cardIsLast_keepsOtherCardsInOrder() {
-        Player player = createPlayerWith(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
+        player.addToHand(CardType.DEFUSE);
 
         player.removeFromHand(CardType.DEFUSE);
 
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
     }
 
-    // BVA Method 6, TC4
     @Test
     void removeFromHand_twoCopies_removesOnlyOne() {
-        Player player = createPlayerWith(CardType.DEFUSE, CardType.ATTACK, CardType.DEFUSE);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.DEFUSE);
 
         player.removeFromHand(CardType.DEFUSE);
 
@@ -176,10 +182,9 @@ public class PlayerTest {
         assertEquals(1, player.countInHand(CardType.DEFUSE));
     }
 
-    // BVA Method 7, TC1
     @Test
     void discardHand_emptyHand_returnsEmptyList() {
-        Player player = createPlayerWith();
+        Player player = new Player("Alice");
 
         List<CardType> discarded = player.discardHand();
 
@@ -187,10 +192,10 @@ public class PlayerTest {
         assertEquals(0, player.getHandSize());
     }
 
-    // BVA Method 7, TC2
     @Test
     void discardHand_oneCardHand_returnsCardAndEmptiesHand() {
-        Player player = createPlayerWith(CardType.DEFUSE);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
 
         List<CardType> discarded = player.discardHand();
 
@@ -198,23 +203,16 @@ public class PlayerTest {
         assertEquals(0, player.getHandSize());
     }
 
-    // BVA Method 7, TC3
     @Test
     void discardHand_cardsWithDuplicates_returnsAllInHandOrder() {
-        Player player = createPlayerWith(CardType.ATTACK, CardType.SKIP, CardType.ATTACK);
+        Player player = new Player("Alice");
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
+        player.addToHand(CardType.ATTACK);
 
         List<CardType> discarded = player.discardHand();
 
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.ATTACK), discarded);
         assertEquals(0, player.getHandSize());
     }
-
-    private Player createPlayerWith(CardType... cards) {
-        Player player = new Player("Alice");
-        for (CardType card : cards) {
-            player.addToHand(card);
-        }
-        return player;
-    }
 }
-
