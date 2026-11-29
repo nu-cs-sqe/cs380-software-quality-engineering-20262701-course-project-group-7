@@ -124,7 +124,7 @@ The caller only removes a card the player holds, so an empty hand and a card not
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
 | TC1 | hand `[DEFUSE]`, `removeFromHand(DEFUSE)` | `getHandSize()==0` | y |
-| TC2 | hand `[DEFUSE, ATTACK, SKIP]`, `removeFromHand(DEFUSE)` (first element) | `getHand()` equals `[ATTACK, SKIP]` | n |
+| TC2 | hand `[DEFUSE, ATTACK, SKIP]`, `removeFromHand(DEFUSE)` (first element) | `getHand()` equals `[ATTACK, SKIP]` | y |
 | TC3 | hand `[ATTACK, SKIP, DEFUSE]`, `removeFromHand(DEFUSE)` (last element) | `getHand()` equals `[ATTACK, SKIP]` | n |
 | TC4 | hand `[DEFUSE, ATTACK, DEFUSE]`, `removeFromHand(DEFUSE)` (more than one match) | `getHandSize()==2`, `countInHand(DEFUSE)==1` | n |
 
