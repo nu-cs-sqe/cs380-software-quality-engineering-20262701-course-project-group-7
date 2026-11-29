@@ -13,4 +13,8 @@ public final class DiscardPile {
     public List<CardType> getCards() {
         return List.copyOf(cards);
     }
+
+    public void add(CardType card) {
+        cards.add(card);
+    }
 }

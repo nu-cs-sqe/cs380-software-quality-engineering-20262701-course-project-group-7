@@ -15,4 +15,14 @@ class DiscardPileTest {
     void emptyPileReturnsAnEmptySnapshot() {
         assertEquals(List.of(), new DiscardPile().getCards());
     }
+
+    @Test
+    void addToEmptyPileStoresOneCard() {
+        DiscardPile pile = new DiscardPile();
+
+        pile.add(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.DEFUSE), pile.getCards());
+        assertEquals(1, pile.size());
+    }
 }

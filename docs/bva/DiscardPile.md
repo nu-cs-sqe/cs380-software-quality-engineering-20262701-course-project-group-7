@@ -10,7 +10,7 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 | Test Case # | System under test | Expected output | Implemented? |
 |---|---|---|---|
 | TC1 | Newly created pile | Returns `0` | Yes (`emptyPileHasSizeZero`) |
-| TC2 | Pile with one added card | Returns `1` | No |
+| TC2 | Pile with one added card | Returns `1` | Yes (`addToEmptyPileStoresOneCard`) |
 | TC3 | Pile after adding three cards, including a duplicate | Returns `3` | No |
 
 ## Method 2: `public List<CardType> getCards()`
@@ -29,7 +29,7 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 
 | Test Case # | System under test | Expected output | Implemented? |
 |---|---|---|---|
-| TC7 | Add `DEFUSE` to an empty pile | Pile contains `[DEFUSE]` | No |
+| TC7 | Add `DEFUSE` to an empty pile | Pile contains `[DEFUSE]` | Yes (`addToEmptyPileStoresOneCard`) |
 | TC8 | Add `ATTACK` and then `DEFUSE` to a pile containing `[DEFUSE]` | Pile contains `[DEFUSE, ATTACK, DEFUSE]` | No |
 
 ## Method 4: `public void addAll(List<CardType> cards)`
