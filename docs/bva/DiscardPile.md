@@ -9,7 +9,7 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 
 | Test Case # | System under test | Expected output | Implemented? |
 |---|---|---|---|
-| TC1 | Newly created pile | Returns `0` | No |
+| TC1 | Newly created pile | Returns `0` | Yes (`emptyPileHasSizeZero`) |
 | TC2 | Pile with one added card | Returns `1` | No |
 | TC3 | Pile after adding three cards, including a duplicate | Returns `3` | No |
 

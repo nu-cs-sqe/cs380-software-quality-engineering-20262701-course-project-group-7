@@ -1,0 +1,12 @@
+package domain;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public final class DiscardPile {
+    private final List<CardType> cards = new ArrayList<>();
+
+    public int size() {
+        return cards.size();
+    }
+}
