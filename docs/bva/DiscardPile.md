@@ -39,5 +39,5 @@ Card inputs are non-null. Card types are stored as given; their effects are outs
 | Test Case # | System under test | Expected output | Implemented? |
 |---|---|---|---|
 | TC9 | Add an empty list to `[DEFUSE]` | Pile still contains `[DEFUSE]` | Yes (`addAllWithNoCardsLeavesPileUnchanged`) |
-| TC10 | Add `[ATTACK]` to an empty pile | Pile contains `[ATTACK]` | No |
+| TC10 | Add `[ATTACK]` to an empty pile | Pile contains `[ATTACK]` | Yes (`addAllWithOneCardStoresThatCard`) |
 | TC11 | Add `[ATTACK, DEFUSE]` to `[DEFUSE]`, then clear the input list | Pile contains `[DEFUSE, ATTACK, DEFUSE]` before and after the input changes | Yes (`addAllAppendsInOrderAndKeepsItsOwnCards`) |

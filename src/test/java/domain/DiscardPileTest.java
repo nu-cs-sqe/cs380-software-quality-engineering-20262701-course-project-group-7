@@ -76,6 +76,15 @@ class DiscardPileTest {
     }
 
     @Test
+    void addAllWithOneCardStoresThatCard() {
+        DiscardPile pile = new DiscardPile();
+
+        pile.addAll(List.of(CardType.ATTACK));
+
+        assertEquals(List.of(CardType.ATTACK), pile.getCards());
+    }
+
+    @Test
     void addAllAppendsInOrderAndKeepsItsOwnCards() {
         DiscardPile pile = new DiscardPile();
         pile.add(CardType.DEFUSE);
