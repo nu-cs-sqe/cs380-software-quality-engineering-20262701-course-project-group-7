@@ -44,6 +44,17 @@
 7. [in progress] Yiliu: Update game class according to coding style (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/18)
 8. [in progress] Fiona: GUI for game setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/37)
 
+# Week 9 (11/23/2026-11/29/2026)
+**Planning and Progress Tracking**:
+1. [done] Fiona: GUI for game setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/37)
+2. [done] Yiliu: Update game class according to coding style (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/18)
+3. [done] Fiona: Design doc for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/49)
+4. [done] Graciela: update Deck class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/51)
+5. [done] Graciela: Add DrawResult enum (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/48)
+6. [done] Fiona: Integ test for setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/53)
+7. [in progress] Yiliu: add DiscardPile class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54)
+8. [in progress] Casey: update Game class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
+
 # One section per week until the last week of class (the week before the Finals week)
 
 
