@@ -52,8 +52,9 @@
 4. [done] Graciela: update Deck class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/51)
 5. [done] Graciela: Add DrawResult enum (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/48)
 6. [done] Fiona: Integ test for setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/53)
-7. [in progress] Yiliu: Implemented `DiscardPile` (one-turn design section 3.4), documented 11 BVA cases, and verified all 9 unit tests locally. [PR #54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54) is awaiting review.
-8. [in progress] Casey: update Game class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
+7. [done] Graciela: update Player class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/52)
+8. [in progress] Yiliu: Implemented `DiscardPile` (one-turn design section 3.4), documented 11 BVA cases, and verified all 9 unit tests locally. [PR #54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54) is awaiting review.
+9. [in progress] Casey: update Game class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
 
 # One section per week until the last week of class (the week before the Finals week)
 
