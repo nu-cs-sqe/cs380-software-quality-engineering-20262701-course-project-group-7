@@ -11,6 +11,7 @@ public final class DiscardPile {
     }
 
     public List<CardType> getCards() {
+        // Callers may keep this snapshot across turns without seeing later discards.
         return List.copyOf(cards);
     }
 
