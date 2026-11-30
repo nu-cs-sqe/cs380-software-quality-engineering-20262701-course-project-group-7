@@ -46,8 +46,14 @@
 
 # Week 9 (11/23/2026-11/29/2026)
 **Planning and Progress Tracking**:
-1. [done] Yiliu: Addressed Game Setup review feedback and updated the Game BVA to match the team format. [PR #18](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/18) was reviewed and merged.
-2. [in progress] Yiliu: Implemented `DiscardPile` (one-turn design section 3.4), documented 11 BVA cases, and verified all 9 unit tests locally. [PR #54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54) is awaiting review.
+1. [done] Fiona: GUI for game setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/37)
+2. [done] Yiliu: Addressed Game Setup review feedback and updated the Game BVA to match the team format. [PR #18](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/18) was reviewed and merged.
+3. [done] Fiona: Design doc for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/49)
+4. [done] Graciela: update Deck class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/51)
+5. [done] Graciela: Add DrawResult enum (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/48)
+6. [done] Fiona: Integ test for setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/53)
+7. [in progress] Yiliu: Implemented `DiscardPile` (one-turn design section 3.4), documented 11 BVA cases, and verified all 9 unit tests locally. [PR #54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54) is awaiting review.
+8. [in progress] Casey: update Game class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
 
 # One section per week until the last week of class (the week before the Finals week)
 
