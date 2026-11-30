@@ -19,7 +19,7 @@ class DiscardPileTest {
     }
 
     @Test
-    void snapshotRejectsReplacingACard() {
+    void snapshotRejectsCardReplacement() {
         DiscardPile pile = new DiscardPile();
         pile.add(CardType.DEFUSE);
         List<CardType> snapshot = pile.getCards();
