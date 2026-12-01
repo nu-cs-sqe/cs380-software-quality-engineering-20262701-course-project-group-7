@@ -304,6 +304,14 @@ class GameTest {
         assertEquals(List.of(a), game.getRemainingPlayers());
     }
 
+    @Test
+    void getRemainingPlayersReturnsAllFivePlayersInOrderWhenNoneEliminated() {
+        Game game = setUpGameWithMockDeck(5);
+
+        assertEquals(game.getPlayers(), game.getRemainingPlayers());
+        assertEquals(5, game.getRemainingPlayers().size());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
