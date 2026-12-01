@@ -111,4 +111,7 @@ public final class Game {
     public void endTurn() {
         currentPlayerIndex++;
     }
+
+    public void eliminate(Player b) {
+    }
 }

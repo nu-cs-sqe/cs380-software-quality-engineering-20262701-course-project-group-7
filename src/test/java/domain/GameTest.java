@@ -248,6 +248,17 @@ class GameTest {
         assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
     }
 
+    @Test
+    void getCurrentPlayerReturnsOnlyRemainingPlayerAtIndexZero() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+
+        game.eliminate(b);
+
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
