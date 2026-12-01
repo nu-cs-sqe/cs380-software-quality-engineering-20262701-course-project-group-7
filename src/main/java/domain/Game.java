@@ -156,4 +156,8 @@ public final class Game {
     public List<CardType> getDiscardedCards() {
         return discardPile.getCards();
     }
+
+    public int getDrawPileSize() {
+        return deck.size();
+    }
 }

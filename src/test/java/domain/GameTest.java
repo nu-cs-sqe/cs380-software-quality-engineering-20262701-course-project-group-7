@@ -627,6 +627,15 @@ class GameTest {
         assertSame(b, game.getCurrentPlayer());
     }
 
+    @Test
+    void getDrawPileSizeReturnsZeroWhenDeckIsEmpty() {
+        Game game = setUpGameWithMockDeck(2);
+        stubDeckSize(0);
+
+        assertEquals(0, game.getDrawPileSize());
+        EasyMock.verify(deck);
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
@@ -738,5 +747,11 @@ class GameTest {
         for (int i = 0; i < times; i++) {
             player.removeFromHand(type);
         }
+    }
+
+    private void stubDeckSize(int size) {
+        EasyMock.reset(deck);
+        EasyMock.expect(deck.size()).andReturn(size);
+        EasyMock.replay(deck);
     }
 }
