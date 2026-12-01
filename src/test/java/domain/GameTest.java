@@ -671,6 +671,20 @@ class GameTest {
         assertTrue(game.isGameOver());
     }
 
+    @Test
+    void isGameOverReturnsFalseWhenTwoPlayersRemain() {
+        Game game = setUpGameWithMockDeck(2);
+
+        assertFalse(game.isGameOver());
+    }
+
+    @Test
+    void isGameOverReturnsFalseWhenFivePlayersRemain() {
+        Game game = setUpGameWithMockDeck(5);
+
+        assertFalse(game.isGameOver());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
