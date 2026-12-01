@@ -594,6 +594,39 @@ class GameTest {
         assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
     }
 
+    @Test
+    void eliminateMiddlePlayerMovesWholeHandAndPassesToNextPlayer() {
+        Game game = setUpGameWithMockDeck(3);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        Player c = game.getPlayers().get(2);
+        game.endTurn();
+        List<CardType> bHand = b.getHand();
+
+        game.eliminate(b);
+
+        assertEquals(List.of(a, c), game.getRemainingPlayers());
+        assertEquals(bHand, game.getDiscardedCards());
+        assertSame(c, game.getCurrentPlayer());
+    }
+
+    @Test
+    void eliminateFirstPlayerWithMaxHandMovesAllCardsToDiscardPile() {
+        Game game = setUpGameWithMockDeck(5);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        for (int i = 0; i < 12; i++) {
+            a.addToHand(CardType.ATTACK);
+        }
+        List<CardType> aHand = a.getHand();
+
+        game.eliminate(a);
+        assertEquals(4, game.getRemainingPlayers().size());
+        assertEquals(20, game.getDiscardedCards().size());
+        assertEquals(aHand, game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
