@@ -636,6 +636,33 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void getDrawPileSizeReturnsOneWhenDeckHasOneCard() {
+        Game game = setUpGameWithMockDeck(2);
+        stubDeckSize(1);
+
+        assertEquals(1, game.getDrawPileSize());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void getDrawPileSizeReturnsFiveWhenDeckHasFiveCards() {
+        Game game = setUpGameWithMockDeck(2);
+        stubDeckSize(5);
+
+        assertEquals(5, game.getDrawPileSize());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void getDrawPileSizeReturnsFullDeckSize() {
+        Game game = setUpGameWithMockDeck(2);
+        stubDeckSize(56);
+
+        assertEquals(56, game.getDrawPileSize());
+        EasyMock.verify(deck);
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
