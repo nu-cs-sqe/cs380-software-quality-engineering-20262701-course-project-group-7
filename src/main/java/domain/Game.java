@@ -119,4 +119,19 @@ public final class Game {
     public List<Player> getRemainingPlayers() {
         return List.copyOf(remainingPlayers);
     }
+
+    public DrawResult drawCard() {
+        CardType card = deck.draw();
+        Player current = getCurrentPlayer();
+        if (card != CardType.EXPLODING_KITTEN) {
+            current.addToHand(card);
+            endTurn();
+            return DrawResult.CARD_ADDED;
+        }
+        if (current.countInHand(CardType.DEFUSE) > 0) {
+            return DrawResult.DEFUSE_NEEDED;
+        }
+        eliminate(current);
+        return DrawResult.PLAYER_ELIMINATED;
+    }
 }

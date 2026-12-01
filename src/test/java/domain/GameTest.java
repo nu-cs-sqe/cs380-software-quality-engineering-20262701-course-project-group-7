@@ -353,6 +353,22 @@ class GameTest {
         assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
     }
 
+    @Test
+    void drawCardAddsNonKittenToHandAndPassesTurn() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        stubNextDraw(CardType.SKIP);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.CARD_ADDED, result);
+        assertEquals(1, a.countInHand(CardType.SKIP));
+        assertEquals(9, a.getHandSize());
+        assertSame(b, game.getCurrentPlayer());
+        EasyMock.verify(deck);
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
@@ -431,8 +447,10 @@ class GameTest {
         return names;
     }
 
+    private Deck deck;
+
     private Game setUpGameWithMockDeck(int playerCount) {
-        Deck deck = EasyMock.createNiceMock(Deck.class);
+        deck = EasyMock.createNiceMock(Deck.class);
         EasyMock.expect(deck.count(CardType.DEFUSE)).andReturn(6).anyTimes();
         EasyMock.expect(deck.count(CardType.EXPLODING_KITTEN)).andReturn(4).anyTimes();
         EasyMock.expect(deck.size()).andReturn(56).anyTimes();
@@ -444,5 +462,11 @@ class GameTest {
         Game game = new Game(deck, namesFor(playerCount));
         game.setup();
         return game;
+    }
+
+    private void stubNextDraw(CardType card) {
+        EasyMock.reset(deck);
+        EasyMock.expect(deck.draw()).andReturn(card);
+        EasyMock.replay(deck);
     }
 }
