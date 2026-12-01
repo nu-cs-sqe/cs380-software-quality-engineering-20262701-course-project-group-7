@@ -21,7 +21,7 @@
 
 ## Exceptions
 ### Code Coverage
-View classes (`ui/view/**`), the main class (`ui/Main`), and enums (`domain/CardType`) are excluded from JaCoCo coverage.
+View classes (`ui/view/**`), the main class (`ui/Main`), and enums (`domain/CardType`, `domain/DrawResult`) are excluded from JaCoCo coverage.
 - **`GameSetupController.startGame`**: the `catch (IllegalStateException e)` block is not covered since `Game.setup()` only throws when the deck is insufficient or the game is already set up. The controller always uses a new standard deck and a new `Game`, so no test can reach `Game` throwing this. It stays so that an unexpected setup failure shows the user a message instead of failing silently.
 
 ### Mutation Testing

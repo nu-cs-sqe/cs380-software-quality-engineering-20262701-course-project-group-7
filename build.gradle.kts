@@ -98,7 +98,7 @@ tasks.jacocoTestReport {
     }
     // Add any other classes that should be excluded from the coverage requirement
     classDirectories.setFrom(files(classDirectories.files.map {
-        fileTree(it) { exclude("ui/view/**", "ui/Main*", "domain/CardType*") }
+        fileTree(it) { exclude("ui/view/**", "ui/Main*", "domain/CardType*", "domain/DrawResult*") }
     }))
 }
 
