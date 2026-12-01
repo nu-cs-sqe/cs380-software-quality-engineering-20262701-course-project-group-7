@@ -57,9 +57,9 @@ Notes:
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Remaining players list, currentPlayerIndex | `Player` at currentPlayerIndex |
-| Step 2 | List: Collection. Index: Array index. (size, index): Pair of Variables | `Player` |
-| Step 3 | Size: >1 (2), max (5). Index: 0, size-1. Pair: index 0 and size 1 simultaneously; index 4 and size 5 simultaneously | a true object |
+| Step 1 | Remaining players list, currentPlayerIndex | `Player` at currentPlayerIndex / `IllegalStateException` |
+| Step 2 | Cases (set up, not set up). List: Collection. Index: Array index. (size, index): Pair of Variables | `Player` / `IllegalStateException` |
+| Step 3 | Not set up. Size: 1, >1 (2), max (5). Index: 0, size-1. Pair: index 0 and size 1 simultaneously; index 4 and size 5 simultaneously | `IllegalStateException`. A true object |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -70,7 +70,8 @@ Notes:
 | TC2 | Players [A, B], currentPlayerIndex = 0 | A | n |
 | TC3 | Players [A, B], currentPlayerIndex = 1 | B | n |
 | TC4 | Players [A, B, C, D, E], currentPlayerIndex = 0 | A | n |
-| TC4 | Players [A, B, C, D, E], currentPlayerIndex = 4 | E | n |
+| TC5 | Players [A, B, C, D, E], currentPlayerIndex = 4 | E | n |
+| TC6 | Game created, not set up yet | `IllegalStateException("Game has not been set up.")` | y (queriesRejectAccessBeforeSetup) |
 
 ## Method 3: ```public List<Player> getPlayers()```
 
@@ -142,7 +143,7 @@ Notes:
 | Step | Input | Output |
 |------|-------|--------|
 | Step 1 | Remaining players list, `currentPlayerIndex` | New `currentPlayerIndex` |
-| Step 2 | List: Collection. Index: Array index.: Pair of Variables | Array index |
+| Step 2 | List: Collection. Index: Array index. (size, index): Pair of Variables | Array index |
 | Step 3 | Size: 1, >1 (2), max (5). Index: 0, size-1. Pair: index 0 and size 1 simultaneously; index 4 and size 5 simultaneously | Index: 0, size-1 |
 
 ### Step 4:
@@ -164,7 +165,7 @@ Notes:
 |------|-------|--------|
 | Step 1 | Card drawn, deck, current player's Defuse count and hand, remaining players list, `currentPlayerIndex` | `DrawResult`, updated hand, deck, remaining players and current player |
 | Step 2 | Card drawn: Cases. Deck: Collection. Defuse count: Count. Hand: Collection. Remaining players: Collection. Index: Array index | Cases |
-| Step 3 | Card: not an Exploding Kitten, Exploding Kitten. Deck size: 1, >1, max. Defuse count: 0, 1, >1, max. Hand: not empty, duplicate elements. Remaining players size: >1, max, 2. Index: 0, size-1 | CARD_ADDED, DEFUSE_NEEDED, PLAYER_ELIMINATED |
+| Step 3 | Card: not an Exploding Kitten, Exploding Kitten. Deck size: 1, >1, max. Defuse count: 0, 1, >1, max. Hand: not empty, duplicate elements. Remaining players size: 2, >1, max. Index: 0, size-1 | CARD_ADDED, DEFUSE_NEEDED, PLAYER_ELIMINATED |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -182,7 +183,7 @@ Notes:
 | TC9 | Players `[A, B]`, index 1, `B` has 0 Defuse, draw Exploding Kitten | `PLAYER_ELIMINATED`; remaining players `[A]`; current player is `A` | n |
 | TC10 | Players `[A, B, C, D, E]`, index 4, `E` has 0 Defuse, draw Exploding Kitten | `PLAYER_ELIMINATED`; remaining players `[A, B, C, D]`; current player is `A` | n |
 
-## Method 7: ```public void reinsertExplodingKitten(int position)```
+## Method 8: ```public void reinsertExplodingKitten(int position)```
 
 ### Step 1-3 Results
 
@@ -206,7 +207,7 @@ Notes:
 | TC7 | Players `[A, B, C, D, E]`, index 4, `E` has 1 Defuse, deck size >1, position 0 | Current player is `A` | n |
 | TC8 | Players `[A, B, C, D, E]`, index 0, `A` has 1 Defuse, deck at max size, position 0 | Kitten at top; current player is `B` | n |
 
-## Method 8: `public void eliminate(Player player)`
+## Method 9: ```public void eliminate(Player player)```
 
 ### Step 1-3 Results
 
@@ -227,3 +228,107 @@ Notes:
 | TC4 | Players `[A, B, C]`, eliminate `C` (index size-1), `C` is current player | Remaining players `[A, B]`; next player is `A` | n |
 | TC5 | Players `[A, B, C, D, E]`, eliminate `A` (index 0), `A` hand at max size | Remaining players `[B, C, D, E]`; discard pile has max cards; next player is `B` | n |
 | TC6 | Players `[A, B, C, D, E]`, eliminate `E` (index size-1), `E` is current player | Remaining players `[A, B, C, D]`; next player is `A` | n |
+
+## Method 10: ```public int getDrawPileSize()```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Draw pile | Number of cards in the draw pile |
+| Step 2 | Draw pile: Collection | Count |
+| Step 3 | Draw pile size: 0, 1, >1, max | Count: 0, 1, >1, max |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Draw pile empty | `0` | n |
+| TC2 | Draw pile has 1 card | `1` | n |
+| TC3 | Draw pile has 5 cards | `5` | n |
+| TC4 | Draw pile at max size | Full deck size | n |
+
+## Method 11: ```public boolean isGameOver()```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Remaining players list | `true` when one player remains, otherwise `false` |
+| Step 2 | Remaining players: Collection | Boolean |
+| Step 3 | Size: 1, >1, max | Boolean: 0 (false), 1 (true) |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Remaining players `[A]` | `true` | n |
+| TC2 | Remaining players `[A, B]` | `false` | n |
+| TC3 | Remaining players `[A, B, C, D, E]` | `false` | n |
+
+## Method 12: ```public Player getWinner()```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Remaining players list | The remaining `Player` |
+| Step 2 | Remaining players: Collection | Pointer |
+| Step 3 | Size: 1. Elements: first element, last element | A true object |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Remaining players `[A]` | `A` | n |
+
+## Method 13: ```public List<CardType> getDiscardedCards()```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Discard pile | Unmodifiable snapshot of the discard pile / `UnsupportedOperationException` |
+| Step 2 | Discard pile: Collection | Collection / `UnsupportedOperationException` |
+| Step 3 | Size: 0, 1, >1, max. Contents: duplicate elements. Elements: first element, last element. Changing the contents: appending a single element to a non-empty collection, modifying the returned list | Size: 0, 1, >1, max. Contents: duplicate elements. Elements: first element, last element. `UnsupportedOperationException` |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Discard pile empty | Empty list | n |
+| TC2 | Discard pile `[DEFUSE]` | `[DEFUSE]` | n |
+| TC3 | Discard pile `[DEFUSE, SKIP, ATTACK]` | `[DEFUSE, SKIP, ATTACK]` in the same order | n |
+| TC4 | Discard pile `[DEFUSE, DEFUSE]` | `[DEFUSE, DEFUSE]` | n |
+| TC5 | Discard pile at max size | List of max size, same contents and order | n |
+| TC6 | Discard pile `[DEFUSE]`, caller calls `add(SKIP)` on the returned list | `UnsupportedOperationException`; discard pile still `[DEFUSE]` | n |
+| TC7 | Discard pile `[DEFUSE]`, snapshot taken, then `SKIP` is discarded | Snapshot is still `[DEFUSE]`; a new call returns `[DEFUSE, SKIP]` | n |
+
+## Method 14: ```public void discardFromHand(CardType card)```
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | `card`, current player's hand, discard pile | Updated hand, updated discard pile |
+| Step 2 | `card`: Cases. Hand: Collection. Discard pile: Collection | Collection |
+| Step 3 | Card: each card type. Hand size: 1, >1, max. Hand contents: duplicate elements. Card position in hand: first element, last element. Discard pile size: 0, 1, >1, max. Subset of hand after removal: empty, same as the original minus one | Hand size: 0, decreases by 1. Discard pile size: 1, >1, max |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Hand `[DEFUSE]`, discard pile empty, discard `DEFUSE` | Hand empty; discard pile `[DEFUSE]` | n |
+| TC2 | Hand `[DEFUSE, SKIP, ATTACK]`, discard `DEFUSE` | Hand `[SKIP, ATTACK]`; discard pile has `DEFUSE` | n |
+| TC3 | Hand `[DEFUSE, SKIP, ATTACK]`, discard `ATTACK` | Hand `[DEFUSE, SKIP]`; discard pile has `ATTACK` | n |
+| TC4 | Hand `[SKIP, SKIP]`, discard `SKIP` | Hand `[SKIP]`; discard pile has one `SKIP` | n |
+| TC5 | Hand at max size, discard any card | Hand size max-1; discard pile size +1 | n |
+| TC6 | Discard pile `[SKIP]`, hand `[DEFUSE, ATTACK]`, discard `DEFUSE` | Discard pile `[SKIP, DEFUSE]` | n |
+| TC7 | Discard pile at max size minus 1, hand `[DEFUSE, ATTACK]`, discard `DEFUSE` | Discard pile at max size | n |
+| TC8 | One test per card type | Card removed from hand; added to discard pile | n |
+
