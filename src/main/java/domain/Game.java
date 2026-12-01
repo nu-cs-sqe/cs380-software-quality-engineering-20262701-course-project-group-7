@@ -112,7 +112,8 @@ public final class Game {
         currentPlayerIndex++;
     }
 
-    public void eliminate(Player b) {
+    public void eliminate(Player player) {
+        remainingPlayers.remove(player);
     }
 
     public List<Player> getRemainingPlayers() {
