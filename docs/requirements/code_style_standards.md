@@ -137,6 +137,10 @@ The rubric: "code supports adding new locales without changing existing code."
 - JUnit 5 (`@Test`, `@ParameterizedTest`, `@EnumSource`, `@ValueSource`).
 - One test class per source class, mirroring the package and named
   `<Class>Test` (e.g. `domain.Card` ↔ `domain.CardTest`).
+- Integration tests: one test class per feature, named `F<n>Tests`
+  (e.g. `domain.F1Tests`), as described in `docs/integration_test/README.md`.
+  Test-only exemptions (Checkstyle `MagicNumber`, SpotBugs test filters)
+  apply to both `*Test` and `*Tests` classes.
 - Exception cases use `assertThrows(SomeException.class, () -> { ... })`
   and also assert on the exception's message.
 - Test method names use one of two formats:

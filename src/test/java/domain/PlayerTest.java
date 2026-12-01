@@ -135,5 +135,84 @@ public class PlayerTest {
         assertEquals(0, player.getHandSize());
     }
 
+    @Test
+    void removeFromHand_oneCardHand_emptiesHand() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
 
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(0, player.getHandSize());
+    }
+
+    @Test
+    void removeFromHand_cardIsFirst_keepsOtherCardsInOrder() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
+
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
+    }
+
+    @Test
+    void removeFromHand_cardIsLast_keepsOtherCardsInOrder() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
+        player.addToHand(CardType.DEFUSE);
+
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), player.getHand());
+    }
+
+    @Test
+    void removeFromHand_twoCopies_removesOnlyOne() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.DEFUSE);
+
+        player.removeFromHand(CardType.DEFUSE);
+
+        assertEquals(2, player.getHandSize());
+        assertEquals(1, player.countInHand(CardType.DEFUSE));
+    }
+
+    @Test
+    void discardHand_emptyHand_returnsEmptyList() {
+        Player player = new Player("Alice");
+
+        List<CardType> discarded = player.discardHand();
+
+        assertEquals(List.of(), discarded);
+        assertEquals(0, player.getHandSize());
+    }
+
+    @Test
+    void discardHand_oneCardHand_returnsCardAndEmptiesHand() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.DEFUSE);
+
+        List<CardType> discarded = player.discardHand();
+
+        assertEquals(List.of(CardType.DEFUSE), discarded);
+        assertEquals(0, player.getHandSize());
+    }
+
+    @Test
+    void discardHand_cardsWithDuplicates_returnsAllInHandOrder() {
+        Player player = new Player("Alice");
+        player.addToHand(CardType.ATTACK);
+        player.addToHand(CardType.SKIP);
+        player.addToHand(CardType.ATTACK);
+
+        List<CardType> discarded = player.discardHand();
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.ATTACK), discarded);
+        assertEquals(0, player.getHandSize());
+    }
 }
