@@ -197,7 +197,7 @@ Card types are shown to players, and their names will be internationalized.
 
 # User Story
 As a player of Exploding Kittens,
-I want the game to guide me through my turn (tapping a "Show Hand" button to reveal my hand, then drawing a card to end my turn only if I don't owe additional turns from Attack cards),
+I want the game to guide me through my turn (tapping a "Show Hand" button to reveal my hand, then drawing a card to end my turn),
 so that I can take actions, follow the rules correctly, and pass play to the next player without tracking the rules manually.
 
 ## Acceptance Criteria
