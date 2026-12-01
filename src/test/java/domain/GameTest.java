@@ -391,6 +391,46 @@ class GameTest {
         assertEquals(8, a.countInHand(CardType.ATTACK));
     }
 
+    @Test
+    void drawCardReturnsDefuseNeededAndKeepsTurnWhenPlayerHasOneDefuse() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.DEFUSE_NEEDED, result);
+        assertSame(a, game.getCurrentPlayer());
+        assertEquals(1, a.countInHand(CardType.DEFUSE));
+        assertEquals(8, a.getHandSize());
+    }
+
+    @Test
+    void drawCardReturnsDefuseNeededWhenPlayerHasTwoDefuses() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        a.addToHand(CardType.DEFUSE);
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        assertEquals(DrawResult.DEFUSE_NEEDED, game.drawCard());
+
+        assertEquals(2, a.countInHand(CardType.DEFUSE));
+    }
+
+    @Test
+    void drawCardReturnsDefuseNeededWhenPlayerHasSixDefuses() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        for (int i = 0; i < 5; i++) {
+            a.addToHand(CardType.DEFUSE);
+        }
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        assertEquals(DrawResult.DEFUSE_NEEDED, game.drawCard());
+
+        assertEquals(6, a.countInHand(CardType.DEFUSE));
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
