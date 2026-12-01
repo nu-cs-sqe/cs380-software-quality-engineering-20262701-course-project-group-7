@@ -493,6 +493,30 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void reinsertExplodingKittenForwardsPositionOne() {
+        Game game = setUpGameWithMockDeck(2);
+        expectInsertAt(1);
+
+        game.reinsertExplodingKitten(1);
+
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void reinsertExplodingKittenDiscardsOneOfTwoDefuses() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        a.addToHand(CardType.DEFUSE);
+        expectInsertAt(3);
+
+        game.reinsertExplodingKitten(3);
+
+        assertEquals(1, a.countInHand(CardType.DEFUSE));
+        assertEquals(List.of(CardType.DEFUSE), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());

@@ -14,13 +14,16 @@ public final class Game {
 
     private final Deck deck;
     private final List<Player> players;
+    private final DiscardPile discardPile;
     private boolean isSetUp = false;
     private List<Player> remainingPlayers;
     private int currentPlayerIndex;
 
+
     public Game(Deck deck, List<String> playerNames) {
         this.deck = deck;
         this.players = createPlayers(playerNames);
+        this.discardPile = new DiscardPile();
     }
 
     public void setup() {
@@ -139,8 +142,17 @@ public final class Game {
     }
 
     public void reinsertExplodingKitten(int i) {
-        getCurrentPlayer().removeFromHand(CardType.DEFUSE);
+        discardFromHand(CardType.DEFUSE);
         deck.insertAt(CardType.EXPLODING_KITTEN, i);
         endTurn();
+    }
+
+    public void discardFromHand(CardType card) {
+        getCurrentPlayer().removeFromHand(card);
+        discardPile.add(card);
+    }
+
+    public List<CardType> getDiscardedCards() {
+        return discardPile.getCards();
     }
 }
