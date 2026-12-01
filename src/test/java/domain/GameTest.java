@@ -695,6 +695,39 @@ class GameTest {
         assertSame(a, game.getWinner());
     }
 
+    @Test
+    void getDiscardedCardsKeepsDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.DEFUSE);
+
+        game.discardFromHand(CardType.DEFUSE);
+        game.discardFromHand(CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.DEFUSE, CardType.DEFUSE), game.getDiscardedCards());
+    }
+
+    @Test
+    void getDiscardedCardsReturnsUnmodifiableList() {
+        Game game = setUpGameWithMockDeck(2);
+        game.discardFromHand(CardType.DEFUSE);
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> game.getDiscardedCards().add(CardType.SKIP));
+        assertEquals(List.of(CardType.DEFUSE), game.getDiscardedCards());
+    }
+
+    @Test
+    void getDiscardedCardsSnapshotIsNotAffectedByLaterDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.discardFromHand(CardType.DEFUSE);
+        List<CardType> snapshot = game.getDiscardedCards();
+
+        game.discardFromHand(CardType.ATTACK);
+
+        assertEquals(List.of(CardType.DEFUSE), snapshot);
+        assertEquals(List.of(CardType.DEFUSE, CardType.ATTACK), game.getDiscardedCards());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
