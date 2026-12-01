@@ -517,6 +517,55 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void reinsertExplodingKittenWithSixDefusesAndLargePosition() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        for (int i = 0; i < 5; i++) {
+            a.addToHand(CardType.DEFUSE);
+        }
+        expectInsertAt(46);
+
+        game.reinsertExplodingKitten(46);
+
+        assertEquals(5, a.countInHand(CardType.DEFUSE));
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void reinsertExplodingKittenFromLastPlayerWrapsToFirstPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        game.endTurn();
+        expectInsertAt(0);
+
+        game.reinsertExplodingKitten(0);
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
+    @Test
+    void reinsertExplodingKittenFromFifthPlayerWrapsToFirstPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        for (int i = 0; i < 4; i++) {
+            game.endTurn();
+        }
+        expectInsertAt(0);
+
+        game.reinsertExplodingKitten(0);
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
+    @Test
+    void reinsertExplodingKittenFromFirstOfFivePlayersPassesToSecond() {
+        Game game = setUpGameWithMockDeck(5);
+        expectInsertAt(0);
+
+        game.reinsertExplodingKitten(0);
+
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
