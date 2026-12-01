@@ -164,4 +164,8 @@ public final class Game {
     public boolean isGameOver() {
         return remainingPlayers.size() == 1;
     }
+
+    public Player getWinner() {
+        return getRemainingPlayers().get(0);
+    }
 }

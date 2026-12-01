@@ -685,6 +685,16 @@ class GameTest {
         assertFalse(game.isGameOver());
     }
 
+    @Test
+    void getWinnerReturnsTheOnlyRemainingPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        game.eliminate(b);
+
+        assertSame(a, game.getWinner());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
