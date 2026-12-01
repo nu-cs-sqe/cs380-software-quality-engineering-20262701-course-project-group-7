@@ -42,7 +42,7 @@ public final class Game {
 
     public Player getCurrentPlayer() {
         requireSetUp();
-        return players.get(currentPlayerIndex);
+        return remainingPlayers.get(currentPlayerIndex);
     }
 
     public List<Player> getPlayers() {
@@ -114,6 +114,9 @@ public final class Game {
 
     public void eliminate(Player player) {
         remainingPlayers.remove(player);
+        if (currentPlayerIndex >= remainingPlayers.size()) {
+            currentPlayerIndex = 0;
+        }
     }
 
     public List<Player> getRemainingPlayers() {

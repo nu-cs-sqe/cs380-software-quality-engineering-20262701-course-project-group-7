@@ -431,6 +431,54 @@ class GameTest {
         assertEquals(6, a.countInHand(CardType.DEFUSE));
     }
 
+    @Test
+    void drawCardEliminatesPlayerWithoutDefuse() {
+        Game game = setUpGameWithMockDeck(3);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        Player c = game.getPlayers().get(2);
+        a.removeFromHand(CardType.DEFUSE);
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, result);
+        assertEquals(List.of(b, c), game.getRemainingPlayers());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
+    @Test
+    void drawCardEliminatingLastPlayerLeavesFirstPlayerCurrent() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        game.endTurn();
+        b.removeFromHand(CardType.DEFUSE);
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, result);
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    @Test
+    void drawCardEliminatingLastOfFivePlayersWrapsToFirstPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        Player e = game.getPlayers().get(4);
+        for (int i = 0; i < 4; i++) {
+            game.endTurn();
+        }
+        e.removeFromHand(CardType.DEFUSE);
+        stubNextDraw(CardType.EXPLODING_KITTEN);
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, game.drawCard());
+
+        assertEquals(4, game.getRemainingPlayers().size());
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
