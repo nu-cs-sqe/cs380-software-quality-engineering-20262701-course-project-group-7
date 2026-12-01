@@ -369,6 +369,28 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void drawCardWrapsTurnToFirstPlayerFromLastPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        game.endTurn();
+        stubNextDraw(CardType.SKIP);
+
+        assertEquals(DrawResult.CARD_ADDED, game.drawCard());
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
+    @Test
+    void drawCardCountsDuplicateOfCardAlreadyInHand() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        stubNextDraw(CardType.ATTACK);
+
+        assertEquals(DrawResult.CARD_ADDED, game.drawCard());
+
+        assertEquals(8, a.countInHand(CardType.ATTACK));
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
