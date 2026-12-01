@@ -15,6 +15,8 @@ public final class Game {
     private final Deck deck;
     private final List<Player> players;
     private boolean isSetUp = false;
+    private List<Player> remainingPlayers;
+    private int currentPlayerIndex;
 
     public Game(Deck deck, List<String> playerNames) {
         this.deck = deck;
@@ -34,11 +36,13 @@ public final class Game {
         returnExplodingKittens();
         deck.shuffle();
         isSetUp = true;
+        remainingPlayers = new ArrayList<>(players);
+        currentPlayerIndex = 0;
     }
 
     public Player getCurrentPlayer() {
         requireSetUp();
-        return players.get(0);
+        return players.get(currentPlayerIndex);
     }
 
     public List<Player> getPlayers() {
@@ -102,5 +106,9 @@ public final class Game {
         if (!isSetUp) {
             throw new IllegalStateException(NOT_SET_UP_MESSAGE);
         }
+    }
+
+    public void endTurn() {
+        currentPlayerIndex++;
     }
 }

@@ -239,6 +239,15 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void getCurrentPlayerReturnsSecondPlayerAfterOneEndTurn() {
+        Game game = setUpGameWithMockDeck(2);
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
@@ -315,5 +324,20 @@ class GameTest {
             names.add("Player " + (i + 1));
         }
         return names;
+    }
+
+    private Game setUpGameWithMockDeck(int playerCount) {
+        Deck deck = EasyMock.createNiceMock(Deck.class);
+        EasyMock.expect(deck.count(CardType.DEFUSE)).andReturn(6).anyTimes();
+        EasyMock.expect(deck.count(CardType.EXPLODING_KITTEN)).andReturn(4).anyTimes();
+        EasyMock.expect(deck.size()).andReturn(56).anyTimes();
+        EasyMock.expect(deck.removeAll(CardType.EXPLODING_KITTEN)).andReturn(4).anyTimes();
+        EasyMock.expect(deck.removeAll(CardType.DEFUSE)).andReturn(6).anyTimes();
+        EasyMock.expect(deck.draw()).andReturn(CardType.ATTACK).anyTimes();
+        EasyMock.replay(deck);
+
+        Game game = new Game(deck, namesFor(playerCount));
+        game.setup();
+        return game;
     }
 }
