@@ -663,6 +663,14 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void isGameOverReturnsTrueWhenOnePlayerRemains() {
+        Game game = setUpGameWithMockDeck(2);
+        game.eliminate(game.getPlayers().get(1));
+
+        assertTrue(game.isGameOver());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());

@@ -160,4 +160,8 @@ public final class Game {
     public int getDrawPileSize() {
         return deck.size();
     }
+
+    public boolean isGameOver() {
+        return remainingPlayers.size() == 1;
+    }
 }
