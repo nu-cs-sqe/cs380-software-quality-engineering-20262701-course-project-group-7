@@ -334,6 +334,25 @@ class GameTest {
         assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
     }
 
+    @Test
+    void endTurnMovesToSecondPlayerFromFirstPlayerForFivePlayers() {
+        Game game = setUpGameWithMockDeck(5);
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
+    @Test
+    void endTurnKeepsOnlyRemainingPlayerCurrent() {
+        Game game = setUpGameWithMockDeck(2);
+        game.eliminate(game.getPlayers().get(1));
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
