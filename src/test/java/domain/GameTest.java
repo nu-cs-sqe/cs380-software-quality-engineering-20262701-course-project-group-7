@@ -741,6 +741,29 @@ class GameTest {
         }
     }
 
+    @Test
+    void discardFromHandMovesLastCardOutOfHand() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.ATTACK, 7);
+
+        game.discardFromHand(CardType.DEFUSE);
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.DEFUSE), game.getDiscardedCards());
+    }
+
+    @Test
+    void discardFromHandRemovesOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+
+        game.discardFromHand(CardType.ATTACK);
+
+        assertEquals(6, a.countInHand(CardType.ATTACK));
+        assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
