@@ -357,7 +357,6 @@ class GameTest {
     void drawCardAddsNonKittenToHandAndPassesTurn() {
         Game game = setUpGameWithMockDeck(2);
         Player a = game.getPlayers().get(0);
-        Player b = game.getPlayers().get(1);
         stubNextDraw(CardType.SKIP);
 
         DrawResult result = game.drawCard();
@@ -365,6 +364,7 @@ class GameTest {
         assertEquals(DrawResult.CARD_ADDED, result);
         assertEquals(1, a.countInHand(CardType.SKIP));
         assertEquals(9, a.getHandSize());
+        Player b = game.getPlayers().get(1);
         assertSame(b, game.getCurrentPlayer());
         EasyMock.verify(deck);
     }
@@ -435,22 +435,20 @@ class GameTest {
     void drawCardEliminatesPlayerWithoutDefuse() {
         Game game = setUpGameWithMockDeck(3);
         Player a = game.getPlayers().get(0);
-        Player b = game.getPlayers().get(1);
-        Player c = game.getPlayers().get(2);
         a.removeFromHand(CardType.DEFUSE);
         stubNextDraw(CardType.EXPLODING_KITTEN);
 
         DrawResult result = game.drawCard();
 
         assertEquals(DrawResult.PLAYER_ELIMINATED, result);
-        assertEquals(List.of(b, c), game.getRemainingPlayers());
+        Player b = game.getPlayers().get(1);
+        assertEquals(List.of(b, game.getPlayers().get(2)), game.getRemainingPlayers());
         assertSame(b, game.getCurrentPlayer());
     }
 
     @Test
     void drawCardEliminatingLastPlayerLeavesFirstPlayerCurrent() {
         Game game = setUpGameWithMockDeck(2);
-        Player a = game.getPlayers().get(0);
         Player b = game.getPlayers().get(1);
         game.endTurn();
         b.removeFromHand(CardType.DEFUSE);
@@ -458,6 +456,7 @@ class GameTest {
 
         DrawResult result = game.drawCard();
 
+        Player a = game.getPlayers().get(0);
         assertEquals(DrawResult.PLAYER_ELIMINATED, result);
         assertEquals(List.of(a), game.getRemainingPlayers());
         assertSame(a, game.getCurrentPlayer());
@@ -482,14 +481,12 @@ class GameTest {
     @Test
     void reinsertExplodingKittenRemovesDefuseInsertsAtPositionAndPassesTurn() {
         Game game = setUpGameWithMockDeck(2);
-        Player a = game.getPlayers().get(0);
-        Player b = game.getPlayers().get(1);
         expectInsertAt(0);
 
         game.reinsertExplodingKitten(0);
 
-        assertEquals(0, a.countInHand(CardType.DEFUSE));
-        assertSame(b, game.getCurrentPlayer());
+        assertEquals(0, game.getPlayers().get(0).countInHand(CardType.DEFUSE));
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
         EasyMock.verify(deck);
     }
 
@@ -570,27 +567,25 @@ class GameTest {
     void eliminatePlayerWithEmptyHandLeavesDiscardPileUnchanged() {
         Game game = setUpGameWithMockDeck(2);
         Player a = game.getPlayers().get(0);
-        Player b = game.getPlayers().get(1);
         removeCards(a, CardType.DEFUSE, 1);
         removeCards(a, CardType.ATTACK, 7);
 
         game.eliminate(a);
 
-        assertEquals(List.of(b), game.getRemainingPlayers());
+        assertEquals(List.of(game.getPlayers().get(1)), game.getRemainingPlayers());
         assertEquals(List.of(), game.getDiscardedCards());
     }
 
     @Test
     void eliminateLastPlayerWithOneCardMovesItToDiscardPile() {
         Game game = setUpGameWithMockDeck(2);
-        Player a = game.getPlayers().get(0);
         Player b = game.getPlayers().get(1);
         removeCards(b, CardType.DEFUSE, 1);
         removeCards(b, CardType.ATTACK, 6);
 
         game.eliminate(b);
 
-        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertEquals(List.of(game.getPlayers().get(0)), game.getRemainingPlayers());
         assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
     }
 
@@ -601,12 +596,12 @@ class GameTest {
         Player b = game.getPlayers().get(1);
         Player c = game.getPlayers().get(2);
         game.endTurn();
-        List<CardType> bHand = b.getHand();
+        List<CardType> bh = b.getHand();
 
         game.eliminate(b);
 
         assertEquals(List.of(a, c), game.getRemainingPlayers());
-        assertEquals(bHand, game.getDiscardedCards());
+        assertEquals(bh, game.getDiscardedCards());
         assertSame(c, game.getCurrentPlayer());
     }
 
@@ -614,17 +609,17 @@ class GameTest {
     void eliminateFirstPlayerWithMaxHandMovesAllCardsToDiscardPile() {
         Game game = setUpGameWithMockDeck(5);
         Player a = game.getPlayers().get(0);
-        Player b = game.getPlayers().get(1);
         for (int i = 0; i < 12; i++) {
             a.addToHand(CardType.ATTACK);
         }
-        List<CardType> aHand = a.getHand();
+        final List<CardType> aHand = a.getHand();
 
         game.eliminate(a);
+
         assertEquals(4, game.getRemainingPlayers().size());
         assertEquals(20, game.getDiscardedCards().size());
         assertEquals(aHand, game.getDiscardedCards());
-        assertSame(b, game.getCurrentPlayer());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
     }
 
     @Test
