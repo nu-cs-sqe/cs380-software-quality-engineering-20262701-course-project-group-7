@@ -580,6 +580,19 @@ class GameTest {
         assertEquals(List.of(), game.getDiscardedCards());
     }
 
+    @Test
+    void eliminateLastPlayerWithOneCardMovesItToDiscardPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 6);
+
+        game.eliminate(b);
+
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+    }
 
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
