@@ -479,6 +479,20 @@ class GameTest {
         assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
     }
 
+    @Test
+    void reinsertExplodingKittenRemovesDefuseInsertsAtPositionAndPassesTurn() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        expectInsertAt(0);
+
+        game.reinsertExplodingKitten(0);
+
+        assertEquals(0, a.countInHand(CardType.DEFUSE));
+        assertSame(b, game.getCurrentPlayer());
+        EasyMock.verify(deck);
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
@@ -577,6 +591,12 @@ class GameTest {
     private void stubNextDraw(CardType card) {
         EasyMock.reset(deck);
         EasyMock.expect(deck.draw()).andReturn(card);
+        EasyMock.replay(deck);
+    }
+
+    private void expectInsertAt(int position) {
+        EasyMock.reset(deck);
+        deck.insertAt(CardType.EXPLODING_KITTEN, position);
         EasyMock.replay(deck);
     }
 }

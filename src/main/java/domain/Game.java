@@ -137,4 +137,10 @@ public final class Game {
         eliminate(current);
         return DrawResult.PLAYER_ELIMINATED;
     }
+
+    public void reinsertExplodingKitten(int i) {
+        getCurrentPlayer().removeFromHand(CardType.DEFUSE);
+        deck.insertAt(CardType.EXPLODING_KITTEN, i);
+        endTurn();
+    }
 }
