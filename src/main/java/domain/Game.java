@@ -114,4 +114,8 @@ public final class Game {
 
     public void eliminate(Player b) {
     }
+
+    public List<Player> getRemainingPlayers() {
+        return List.copyOf(remainingPlayers);
+    }
 }
