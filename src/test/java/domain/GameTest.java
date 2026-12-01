@@ -566,6 +566,21 @@ class GameTest {
         assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
     }
 
+    @Test
+    void eliminatePlayerWithEmptyHandLeavesDiscardPileUnchanged() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+
+        game.eliminate(a);
+
+        assertEquals(List.of(b), game.getRemainingPlayers());
+        assertEquals(List.of(), game.getDiscardedCards());
+    }
+
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());
@@ -671,5 +686,11 @@ class GameTest {
         EasyMock.reset(deck);
         deck.insertAt(CardType.EXPLODING_KITTEN, position);
         EasyMock.replay(deck);
+    }
+
+    private void removeCards(Player player, CardType type, int times) {
+        for (int i = 0; i < times; i++) {
+            player.removeFromHand(type);
+        }
     }
 }
