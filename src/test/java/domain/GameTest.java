@@ -312,6 +312,16 @@ class GameTest {
         assertEquals(5, game.getRemainingPlayers().size());
     }
 
+    @Test
+    void endTurnWrapsToFirstPlayerFromLastPlayerForTwoPlayers() {
+        Game game = setUpGameWithMockDeck(2);
+        game.endTurn();
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
     private void assertInitialPlayers(Game game, List<String> names) {
         assertTrue(game.isSetUp());
         assertEquals(names.size(), game.getPlayers().size());

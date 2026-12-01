@@ -109,7 +109,7 @@ public final class Game {
     }
 
     public void endTurn() {
-        currentPlayerIndex++;
+        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
     }
 
     public void eliminate(Player player) {
