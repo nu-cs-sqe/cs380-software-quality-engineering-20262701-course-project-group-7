@@ -308,7 +308,9 @@ Notes:
 | TC6 | Discard pile `[DEFUSE]`, caller calls `add(SKIP)` on the returned list | `UnsupportedOperationException`; discard pile still `[DEFUSE]` | y |
 | TC7 | Discard pile `[DEFUSE]`, snapshot taken, then `SKIP` is discarded | Snapshot is still `[DEFUSE]`; a new call returns `[DEFUSE, SKIP]` | y |
 
-## Method 14: ```public void discardFromHand(CardType card)```
+## Method 14: ```void discardFromHand(CardType card)```
+
+Comment: This was bva as a public method but then was turned into package private syncing with design doc
 
 ### Step 1-3 Results
 
