@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -35,6 +36,33 @@ class F2Tests {
         assertFalse(game.isGameOver());
         // This checks that all cards from the original deck is kept, +1 for the inserted ATTACK
         assertEquals(totalAfterSetup + 1, totalCards(game, deck));
+    }
+
+    // F2-03
+    @Test
+    void fullRoundOfNormalDrawsReturnsToFirstPlayer() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(5));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        List<Player> players = game.getPlayers();
+        List<Integer> handSizesBefore = new ArrayList<>();
+        for (Player player : players) {
+            handSizesBefore.add(player.getHandSize());
+        }
+
+        for (int turn = 0; turn < 5; turn++) {
+            deck.insertAt(CardType.ATTACK, 0);
+            assertEquals(DrawResult.CARD_ADDED, game.drawCard());
+        }
+
+        for (int i = 0; i < players.size(); i++) {
+            assertEquals(handSizesBefore.get(i) + 1, players.get(i).getHandSize());
+        }
+        assertSame(players.get(0), game.getCurrentPlayer());
+        assertFalse(game.isGameOver());
+        // This checks that all cards from the original deck is kept, +5 for the inserted ATTACK
+        assertEquals(totalAfterSetup + 5, totalCards(game, deck));
     }
 
     private int totalCards(Game game, Deck deck) {
