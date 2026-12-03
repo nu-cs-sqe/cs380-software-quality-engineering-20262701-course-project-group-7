@@ -587,6 +587,7 @@ class GameTest {
 
         assertEquals(List.of(game.getPlayers().get(0)), game.getRemainingPlayers());
         assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+        assertEquals(0, b.getHandSize());
     }
 
     @Test

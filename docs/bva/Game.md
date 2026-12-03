@@ -213,20 +213,20 @@ Notes:
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | `player`, player's hand, remaining players list, `currentPlayerIndex`, discard pile | Updated remaining players, discard pile, current player |
+| Step 1 | `player`, player's hand, remaining players list, `currentPlayerIndex`, discard pile | Updated remaining players, discard pile, eliminated player's hand, current player |
 | Step 2 | `player`: Pointer. Hand: Collection. Remaining players: Collection. Index of player: Array index | Collection. Array index |
-| Step 3 | Player: a true object. Hand size: 0, 1, >1, max. Remaining players size: 2, >1, max. Index of player: 0, size-1, middle | Remaining players size: 1, >1, max-1. Current player: next player |
+| Step 3 | Player: a true object. Hand size: 0, 1, >1, max. Remaining players size: 2, >1, max. Index of player: 0, size-1, middle | Remaining players size: 1, >1, max-1. Eliminated player's hand size: 0. Current player: next player |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | Players `[A, B]`, eliminate `A` (index 0), `A` hand empty | Remaining players `[B]`; discard pile unchanged | y |
-| TC2 | Players `[A, B]`, eliminate `B` (index size-1), `B` hand has 1 card | Remaining players `[A]`; discard pile has 1 card | y |
-| TC3 | Players `[A, B, C]`, eliminate `B` (middle), `B` hand has more than 1 card | Remaining players `[A, C]`; all of `B`'s cards in discard pile; next player is `C` | y |
+| TC1 | Players `[A, B]`, eliminate `A` (index 0), `A` hand empty | Remaining players `[B]`; discard pile unchanged; A hand is empty | y |
+| TC2 | Players `[A, B]`, eliminate `B` (index size-1), `B` hand has 1 card | Remaining players `[A]`; discard pile has 1 card; B hand is empty | y |
+| TC3 | Players `[A, B, C]`, eliminate `B` (middle), `B` hand has more than 1 card | Remaining players `[A, C]`; all of `B`'s cards in discard pile; next player is `C`; B hand is empty | y |
 | TC4 | Players `[A, B, C]`, eliminate `C` (index size-1), `C` is current player | Remaining players `[A, B]`; next player is `A` | y |
-| TC5 | Players `[A, B, C, D, E]`, eliminate `A` (index 0), `A` hand at max size | Remaining players `[B, C, D, E]`; discard pile has max cards; next player is `B` | y |
+| TC5 | Players `[A, B, C, D, E]`, eliminate `A` (index 0), `A` hand at max size | Remaining players `[B, C, D, E]`; discard pile has max cards; next player is `B`; A hand is empty | y |
 | TC6 | Players `[A, B, C, D, E]`, eliminate `E` (index size-1), `E` is current player | Remaining players `[A, B, C, D]`; next player is `A` | y |
 
 ## Method 10: ```public int getDrawPileSize()```

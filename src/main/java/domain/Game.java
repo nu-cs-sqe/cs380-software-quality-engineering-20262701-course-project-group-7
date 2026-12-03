@@ -115,7 +115,7 @@ public class Game {
     }
 
     public void eliminate(Player player) {
-        discardPile.addAll(player.getHand());
+        discardPile.addAll(player.discardHand());
         remainingPlayers.remove(player);
         if (currentPlayerIndex >= remainingPlayers.size()) {
             currentPlayerIndex = 0;
