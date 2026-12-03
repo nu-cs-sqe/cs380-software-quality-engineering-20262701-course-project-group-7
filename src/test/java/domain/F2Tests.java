@@ -94,6 +94,35 @@ class F2Tests {
         assertEquals(totalAfterSetup + 1, totalCards(game, deck));
     }
 
+    // F2-05
+    @Test
+    void defusedKittenReinsertedAtBottom() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(2));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        Player first = game.getPlayers().get(0);
+        final int defusesBeforeDraw = first.countInHand(CardType.DEFUSE);
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+        final int deckSizeBeforeDraw = deck.size();
+        final int kittensBeforeDraw = deck.count(CardType.EXPLODING_KITTEN);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.DEFUSE_NEEDED, result);
+        assertSame(first, game.getCurrentPlayer());
+
+        game.reinsertExplodingKitten(game.getDrawPileSize());
+
+        assertEquals(defusesBeforeDraw - 1, first.countInHand(CardType.DEFUSE));
+        assertEquals(List.of(CardType.DEFUSE), game.getDiscardedCards());
+        assertEquals(deckSizeBeforeDraw, deck.size());
+        assertEquals(kittensBeforeDraw, deck.count(CardType.EXPLODING_KITTEN));
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        // Checks that all cards from the original deck are kept, +1 for the inserted Kitten
+        assertEquals(totalAfterSetup + 1, totalCards(game, deck));
+    }
+
     private int totalCards(Game game, Deck deck) {
         int total = deck.size() + game.getDiscardedCards().size();
         for (Player player : game.getPlayers()) {
