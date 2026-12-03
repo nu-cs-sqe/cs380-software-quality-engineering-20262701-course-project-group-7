@@ -212,6 +212,35 @@ class F2Tests {
         assertEquals(totalAfterSetup + 1 - removedDefuses - 1, totalCards(game, deck));
     }
 
+    // F2-09
+    @Test
+    void kittenReinsertedAtTopEliminatesNextPlayer() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(2));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        final Player first = game.getPlayers().get(0);
+        Player second = game.getPlayers().get(1);
+        int removedDefuses = 0;
+        while (second.countInHand(CardType.DEFUSE) > 0) {
+            second.removeFromHand(CardType.DEFUSE);
+            removedDefuses++;
+        }
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        DrawResult firstResult = game.drawCard();
+        game.reinsertExplodingKitten(0);
+        DrawResult secondResult = game.drawCard();
+
+        assertEquals(DrawResult.DEFUSE_NEEDED, firstResult);
+        assertEquals(DrawResult.PLAYER_ELIMINATED, secondResult);
+        assertTrue(game.isGameOver());
+        assertSame(first, game.getWinner());
+        /* +1 for the inserted Kitten, minus the removed Defuses, -1 for the Kitten removed
+        from the game */
+        assertEquals(totalAfterSetup + 1 - removedDefuses - 1, totalCards(game, deck));
+    }
+
     private int totalCards(Game game, Deck deck) {
         int total = deck.size() + game.getDiscardedCards().size();
         for (Player player : game.getPlayers()) {
