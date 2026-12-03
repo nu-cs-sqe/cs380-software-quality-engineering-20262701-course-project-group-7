@@ -154,6 +154,37 @@ class F2Tests {
         assertEquals(totalAfterSetup + 1 - removedDefuses - 1, totalCards(game, deck));
     }
 
+    // F2-07
+    @Test
+    void eliminatingLastPlayerInOrderWrapsToFirst() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(5));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        for (int turn = 0; turn < 4; turn++) {
+            deck.insertAt(CardType.ATTACK, 0);
+            game.drawCard();
+        }
+        Player last = game.getCurrentPlayer();
+        int removedDefuses = 0;
+        while (last.countInHand(CardType.DEFUSE) > 0) {
+            last.removeFromHand(CardType.DEFUSE);
+            removedDefuses++;
+        }
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, result);
+        List<Player> players = game.getPlayers();
+        assertSame(players.get(4), last);
+        assertEquals(players.subList(0, 4), game.getRemainingPlayers());
+        assertSame(players.get(0), game.getCurrentPlayer());
+        /* +4 for the inserted ATTACK, +1 for the inserted Kitten, minus the removed Defuses,
+        -1 for the Kitten removed from the game */
+        assertEquals(totalAfterSetup + 4 + 1 - removedDefuses - 1, totalCards(game, deck));
+    }
+
     private int totalCards(Game game, Deck deck) {
         int total = deck.size() + game.getDiscardedCards().size();
         for (Player player : game.getPlayers()) {
