@@ -40,8 +40,8 @@ Every other case is its own test method, since each flow checks different result
 
 | ID | Source | Setup | Expected | Test | Implemented? |
 |----|--------|-------|----------|------|--------------|
-| F2-01 | Main flow (steps 5 to 10); postconditions; minimum players | 2 players, `ATTACK` on top | `CARD_ADDED`; P1's hand has one more card, the `ATTACK`; deck size is one less than before the draw; current player is P2; game is not over | `drawingNormalCardAddsItAndPassesTurn` | :x: |
-| F2-02 | Same as F2-01 with a different shuffle | 2 players, seed 7, `ATTACK` on top | Same as F2-01 | `drawingNormalCardAddsItAndPassesTurn` | :x: |
+| F2-01 | Main flow (steps 5 to 10); postconditions; minimum players | 2 players, `ATTACK` on top | `CARD_ADDED`; P1's hand has one more card, the `ATTACK`; deck size is one less than before the draw; current player is P2; game is not over | `drawingNormalCardAddsItAndPassesTurn` | :white_check_mark: |
+| F2-02 | Same as F2-01 with a different shuffle | 2 players, seed 7, `ATTACK` on top | Same as F2-01 | `drawingNormalCardAddsItAndPassesTurn` | :white_check_mark: |
 | F2-03 | Main flow for a full round; turn order wraps; maximum players | 5 players, `ATTACK` put on top before each of 5 draws | Every draw returns `CARD_ADDED`; each player's hand has one more card; current player is P1 again | `fullRoundOfNormalDrawsReturnsToFirstPlayer` | :x: |
 | F2-04 | Alternative flow 7.a; reinsert at the top (position 0) | 2 players, `EXPLODING_KITTEN` on top, P1 has a Defuse | `drawCard()` returns `DEFUSE_NEEDED` and P1 is still the current player. After `reinsertExplodingKitten(0)`: P1 has one Defuse less; the discard pile is `[DEFUSE]`; deck size and Exploding Kitten count in the deck equal those before the draw; current player is P2 | `defusedKittenReinsertedAtTop` | :x: |
 | F2-05 | Alternative flow 7.a; reinsert at the bottom (position = draw pile size) | Same as F2-04, position `getDrawPileSize()` | Same as F2-04 | `defusedKittenReinsertedAtBottom` | :x: |
