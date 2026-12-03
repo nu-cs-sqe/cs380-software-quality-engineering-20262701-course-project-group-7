@@ -3,7 +3,7 @@ package domain;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class Game {
+public class Game {
 
     private static final int INITIAL_HAND_SIZE = 7;
     private static final int MAX_EXTRA_DEFUSES = 2;
@@ -18,7 +18,6 @@ public final class Game {
     private boolean isSetUp = false;
     private List<Player> remainingPlayers;
     private int currentPlayerIndex;
-
 
     public Game(Deck deck, List<String> playerNames) {
         this.deck = deck;
@@ -142,13 +141,13 @@ public final class Game {
         return DrawResult.PLAYER_ELIMINATED;
     }
 
-    public void reinsertExplodingKitten(int i) {
+    public void reinsertExplodingKitten(int position) {
         discardFromHand(CardType.DEFUSE);
-        deck.insertAt(CardType.EXPLODING_KITTEN, i);
+        deck.insertAt(CardType.EXPLODING_KITTEN, position);
         endTurn();
     }
 
-    public void discardFromHand(CardType card) {
+    public final void discardFromHand(CardType card) {
         getCurrentPlayer().removeFromHand(card);
         discardPile.add(card);
     }
