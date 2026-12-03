@@ -31,7 +31,8 @@ shuffle.
 Every case also checks that no card is copied or lost:
 
 - deck size + all hand sizes + discard pile size = the total right after setup
-  \+ cards inserted to arrange the draw − Exploding Kittens removed by an elimination.
+  \+ cards inserted to arrange the draw − Defuses removed to arrange the draw
+  − Exploding Kittens removed by an elimination.
 
 ## Test cases
 
