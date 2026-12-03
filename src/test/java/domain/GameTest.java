@@ -574,6 +574,7 @@ class GameTest {
 
         assertEquals(List.of(game.getPlayers().get(1)), game.getRemainingPlayers());
         assertEquals(List.of(), game.getDiscardedCards());
+        assertEquals(0, a.getHandSize());
     }
 
     @Test
@@ -604,6 +605,7 @@ class GameTest {
         assertEquals(List.of(a, c), game.getRemainingPlayers());
         assertEquals(bh, game.getDiscardedCards());
         assertSame(c, game.getCurrentPlayer());
+        assertEquals(0, b.getHandSize());
     }
 
     @Test
@@ -621,6 +623,7 @@ class GameTest {
         assertEquals(20, game.getDiscardedCards().size());
         assertEquals(aHand, game.getDiscardedCards());
         assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(0, a.getHandSize());
     }
 
     @Test

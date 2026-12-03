@@ -42,9 +42,8 @@ public class Game {
         currentPlayerIndex = 0;
     }
 
-    public Player getCurrentPlayer() {
-        requireSetUp();
-        return remainingPlayers.get(currentPlayerIndex);
+    public boolean isSetUp() {
+        return isSetUp;
     }
 
     public List<Player> getPlayers() {
@@ -52,8 +51,62 @@ public class Game {
         return List.copyOf(players);
     }
 
-    public boolean isSetUp() {
-        return isSetUp;
+    public Player getCurrentPlayer() {
+        requireSetUp();
+        return remainingPlayers.get(currentPlayerIndex);
+    }
+
+    public List<Player> getRemainingPlayers() {
+        return List.copyOf(remainingPlayers);
+    }
+
+    public DrawResult drawCard() {
+        CardType card = deck.draw();
+        Player current = getCurrentPlayer();
+        if (card != CardType.EXPLODING_KITTEN) {
+            current.addToHand(card);
+            endTurn();
+            return DrawResult.CARD_ADDED;
+        }
+        if (current.countInHand(CardType.DEFUSE) > 0) {
+            return DrawResult.DEFUSE_NEEDED;
+        }
+        eliminate(current);
+        return DrawResult.PLAYER_ELIMINATED;
+    }
+
+    public void reinsertExplodingKitten(int position) {
+        discardFromHand(CardType.DEFUSE);
+        deck.insertAt(CardType.EXPLODING_KITTEN, position);
+        endTurn();
+    }
+
+    public void endTurn() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+    }
+
+    public void eliminate(Player player) {
+        discardPile.addAll(player.discardHand());
+        remainingPlayers.remove(player);
+        if (currentPlayerIndex >= remainingPlayers.size()) {
+            currentPlayerIndex = 0;
+        }
+    }
+
+    public boolean isGameOver() {
+        return remainingPlayers.size() == 1;
+    }
+
+    public Player getWinner() {
+        return getRemainingPlayers().get(0);
+    }
+
+    public int getDrawPileSize() {
+        return deck.size();
+    }
+
+    public List<CardType> getDiscardedCards() {
+        return discardPile.getCards();
     }
 
     private List<Player> createPlayers(List<String> names) {
@@ -100,71 +153,18 @@ public class Game {
         }
     }
 
-    private void returnExplodingKittens() {
-        deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
-    }
-
     private void requireSetUp() {
         if (!isSetUp) {
             throw new IllegalStateException(NOT_SET_UP_MESSAGE);
         }
     }
 
-    public void endTurn() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+    private void returnExplodingKittens() {
+        deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
     }
 
-    public void eliminate(Player player) {
-        discardPile.addAll(player.discardHand());
-        remainingPlayers.remove(player);
-        if (currentPlayerIndex >= remainingPlayers.size()) {
-            currentPlayerIndex = 0;
-        }
-    }
-
-    public List<Player> getRemainingPlayers() {
-        return List.copyOf(remainingPlayers);
-    }
-
-    public DrawResult drawCard() {
-        CardType card = deck.draw();
-        Player current = getCurrentPlayer();
-        if (card != CardType.EXPLODING_KITTEN) {
-            current.addToHand(card);
-            endTurn();
-            return DrawResult.CARD_ADDED;
-        }
-        if (current.countInHand(CardType.DEFUSE) > 0) {
-            return DrawResult.DEFUSE_NEEDED;
-        }
-        eliminate(current);
-        return DrawResult.PLAYER_ELIMINATED;
-    }
-
-    public void reinsertExplodingKitten(int position) {
-        discardFromHand(CardType.DEFUSE);
-        deck.insertAt(CardType.EXPLODING_KITTEN, position);
-        endTurn();
-    }
-
-    public final void discardFromHand(CardType card) {
+    void discardFromHand(CardType card) {
         getCurrentPlayer().removeFromHand(card);
         discardPile.add(card);
-    }
-
-    public List<CardType> getDiscardedCards() {
-        return discardPile.getCards();
-    }
-
-    public int getDrawPileSize() {
-        return deck.size();
-    }
-
-    public boolean isGameOver() {
-        return remainingPlayers.size() == 1;
-    }
-
-    public Player getWinner() {
-        return getRemainingPlayers().get(0);
     }
 }
