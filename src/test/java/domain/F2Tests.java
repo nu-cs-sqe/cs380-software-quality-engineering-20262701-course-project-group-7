@@ -3,6 +3,7 @@ package domain;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -183,6 +184,32 @@ class F2Tests {
         /* +4 for the inserted ATTACK, +1 for the inserted Kitten, minus the removed Defuses,
         -1 for the Kitten removed from the game */
         assertEquals(totalAfterSetup + 4 + 1 - removedDefuses - 1, totalCards(game, deck));
+    }
+
+    // F2-08
+    @Test
+    void eliminationLeavingOnePlayerEndsGame() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(2));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        Player first = game.getPlayers().get(0);
+        int removedDefuses = 0;
+        while (first.countInHand(CardType.DEFUSE) > 0) {
+            first.removeFromHand(CardType.DEFUSE);
+            removedDefuses++;
+        }
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, result);
+        assertEquals(0, first.getHandSize());
+        assertTrue(game.isGameOver());
+        assertSame(game.getPlayers().get(1), game.getWinner());
+        /* +1 for the inserted Kitten, minus the removed Defuses, -1 for the Kitten removed
+        from the game */
+        assertEquals(totalAfterSetup + 1 - removedDefuses - 1, totalCards(game, deck));
     }
 
     private int totalCards(Game game, Deck deck) {
