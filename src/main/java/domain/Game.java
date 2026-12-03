@@ -3,7 +3,7 @@ package domain;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class Game {
+public class Game {
 
     private static final int INITIAL_HAND_SIZE = 7;
     private static final int MAX_EXTRA_DEFUSES = 2;
@@ -14,11 +14,15 @@ public final class Game {
 
     private final Deck deck;
     private final List<Player> players;
+    private final DiscardPile discardPile;
     private boolean isSetUp = false;
+    private List<Player> remainingPlayers;
+    private int currentPlayerIndex;
 
     public Game(Deck deck, List<String> playerNames) {
         this.deck = deck;
         this.players = createPlayers(playerNames);
+        this.discardPile = new DiscardPile();
     }
 
     public void setup() {
@@ -34,11 +38,12 @@ public final class Game {
         returnExplodingKittens();
         deck.shuffle();
         isSetUp = true;
+        remainingPlayers = new ArrayList<>(players);
+        currentPlayerIndex = 0;
     }
 
-    public Player getCurrentPlayer() {
-        requireSetUp();
-        return players.get(0);
+    public boolean isSetUp() {
+        return isSetUp;
     }
 
     public List<Player> getPlayers() {
@@ -46,8 +51,62 @@ public final class Game {
         return List.copyOf(players);
     }
 
-    public boolean isSetUp() {
-        return isSetUp;
+    public Player getCurrentPlayer() {
+        requireSetUp();
+        return remainingPlayers.get(currentPlayerIndex);
+    }
+
+    public List<Player> getRemainingPlayers() {
+        return List.copyOf(remainingPlayers);
+    }
+
+    public DrawResult drawCard() {
+        CardType card = deck.draw();
+        Player current = getCurrentPlayer();
+        if (card != CardType.EXPLODING_KITTEN) {
+            current.addToHand(card);
+            endTurn();
+            return DrawResult.CARD_ADDED;
+        }
+        if (current.countInHand(CardType.DEFUSE) > 0) {
+            return DrawResult.DEFUSE_NEEDED;
+        }
+        eliminate(current);
+        return DrawResult.PLAYER_ELIMINATED;
+    }
+
+    public void reinsertExplodingKitten(int position) {
+        discardFromHand(CardType.DEFUSE);
+        deck.insertAt(CardType.EXPLODING_KITTEN, position);
+        endTurn();
+    }
+
+    public void endTurn() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+    }
+
+    public void eliminate(Player player) {
+        discardPile.addAll(player.discardHand());
+        remainingPlayers.remove(player);
+        if (currentPlayerIndex >= remainingPlayers.size()) {
+            currentPlayerIndex = 0;
+        }
+    }
+
+    public boolean isGameOver() {
+        return remainingPlayers.size() == 1;
+    }
+
+    public Player getWinner() {
+        return getRemainingPlayers().get(0);
+    }
+
+    public int getDrawPileSize() {
+        return deck.size();
+    }
+
+    public List<CardType> getDiscardedCards() {
+        return discardPile.getCards();
     }
 
     private List<Player> createPlayers(List<String> names) {
@@ -94,13 +153,18 @@ public final class Game {
         }
     }
 
-    private void returnExplodingKittens() {
-        deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
-    }
-
     private void requireSetUp() {
         if (!isSetUp) {
             throw new IllegalStateException(NOT_SET_UP_MESSAGE);
         }
+    }
+
+    private void returnExplodingKittens() {
+        deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
+    }
+
+    void discardFromHand(CardType card) {
+        getCurrentPlayer().removeFromHand(card);
+        discardPile.add(card);
     }
 }
