@@ -123,6 +123,37 @@ class F2Tests {
         assertEquals(totalAfterSetup + 1, totalCards(game, deck));
     }
 
+    // F2-06
+    @Test
+    void eliminationWithPlayersLeftPassesTurn() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(3));
+        game.setup();
+        final int totalAfterSetup = totalCards(game, deck);
+        Player first = game.getPlayers().get(0);
+        int removedDefuses = 0;
+        while (first.countInHand(CardType.DEFUSE) > 0) {
+            first.removeFromHand(CardType.DEFUSE);
+            removedDefuses++;
+        }
+        final List<CardType> handBeforeDraw = first.getHand();
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+        final int kittensBeforeDraw = deck.count(CardType.EXPLODING_KITTEN);
+
+        DrawResult result = game.drawCard();
+
+        assertEquals(DrawResult.PLAYER_ELIMINATED, result);
+        assertEquals(0, first.getHandSize());
+        assertEquals(handBeforeDraw, game.getDiscardedCards());
+        assertEquals(kittensBeforeDraw - 1, deck.count(CardType.EXPLODING_KITTEN));
+        List<Player> players = game.getPlayers();
+        assertEquals(List.of(players.get(1), players.get(2)), game.getRemainingPlayers());
+        assertSame(players.get(1), game.getCurrentPlayer());
+        assertFalse(game.isGameOver());
+        /* +1 for the inserted Kitten, minus the removed Defuses, -1 for the Kitten removed */
+        assertEquals(totalAfterSetup + 1 - removedDefuses - 1, totalCards(game, deck));
+    }
+
     private int totalCards(Game game, Deck deck) {
         int total = deck.size() + game.getDiscardedCards().size();
         for (Player player : game.getPlayers()) {
