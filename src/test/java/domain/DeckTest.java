@@ -805,6 +805,14 @@ public class DeckTest {
         assertEquals(1, deck.count(CardType.FLIP));
     }
 
+    // BVA Method 6, TC17
+    @Test
+    public void createStandardDeck_validRandom_contains1DrYijiCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.DR_YIJI));
+    }
+
     // BVA Method 2, TC19
     @Test
     public void add_fillsStandardDeckBackTo56_addsToTheBottom() {
