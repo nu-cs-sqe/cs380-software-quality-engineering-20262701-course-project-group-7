@@ -797,6 +797,14 @@ public class DeckTest {
         assertEquals(1, deck.count(CardType.DUMPSTER_DIVE));
     }
 
+    // BVA Method 6, TC16
+    @Test
+    public void createStandardDeck_validRandom_contains1FlipCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.FLIP));
+    }
+
     // BVA Method 2, TC19
     @Test
     public void add_fillsStandardDeckBackTo56_addsToTheBottom() {

@@ -189,7 +189,7 @@ each-choice
 | TC13 | standard deck, `count(BEARD_CAT)` | 4 | yes |
 | TC14 | standard deck, `count(RAINBOW_RALPHING_CAT)` | 4 | yes |
 | TC15 | standard deck, `count(DUMPSTER_DIVE)` | 1 | yes |
-| TC16 | standard deck, `count(FLIP)` | 1 | no |
+| TC16 | standard deck, `count(FLIP)` | 1 | yes |
 | TC17 | standard deck, `count(DR_YIJI)` | 1 | no |
 | TC18 | standard deck, `count(UNCLE_BOB)` | 1 | no |
 
