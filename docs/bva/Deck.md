@@ -50,14 +50,14 @@ each-choice
 | TC6 | Deck [ATTACK], `add(DEFUSE, 6)` | size = 7; count(DEFUSE) = 6; first draw = ATTACK | yes |
 | TC7 | Deck [SKIP, FAVOR], `add(ATTACK, 4)` | size = 6; count(ATTACK) = 4; first draw = SKIP | yes |
 | TC8 | empty deck, `add(SKIP, 4)` | size = 4; count(SKIP) = 4 | yes |
-| TC9 | Deck [CATTERMELON], `add(FAVOR, 4)` | size = 5; count(FAVOR) = 4; first draw = CATTERMELON | no |
+| TC9 | Deck [CATTERMELON], `add(FAVOR, 4)` | size = 5; count(FAVOR) = 4; first draw = CATTERMELON | yes |
 | TC10 | Deck [DEFUSE, DEFUSE], `add(SHUFFLE, 4)` | size = 6; count(SHUFFLE) = 4; first draw = DEFUSE | yes |
 | TC11 | empty deck, `add(SEE_THE_FUTURE, 5)` | size = 5; count(SEE_THE_FUTURE) = 5 | yes |
-| TC12 | Deck [TACOCAT], `add(SEE_THE_FUTURE, 5)` | size = 6; count(SEE_THE_FUTURE) = 5; first draw = TACOCAT | no |
+| TC12 | Deck [TACOCAT], `add(SEE_THE_FUTURE, 5)` | size = 6; count(SEE_THE_FUTURE) = 5; first draw = TACOCAT | yes |
 | TC13 | Deck [ATTACK, SKIP, FAVOR], `add(TACOCAT, 4)` | size = 7; count(TACOCAT) = 4; first draw = ATTACK | yes |
 | TC14 | empty deck, `add(CATTERMELON, 4)` | size = 4; count(CATTERMELON) = 4 | yes |
 | TC15 | Deck [BEARD_CAT], `add(HAIRY_POTATO_CAT, 4)` | size = 5; count(HAIRY_POTATO_CAT) = 4; first draw = BEARD_CAT | yes |
-| TC16 | Deck [ATTACK, ATTACK], `add(BEARD_CAT, 4)` | size = 6; count(BEARD_CAT) = 4; first draw = ATTACK | no |
+| TC16 | Deck [ATTACK, ATTACK], `add(BEARD_CAT, 4)` | size = 6; count(BEARD_CAT) = 4; first draw = ATTACK | yes |
 | TC17 | Deck [SHUFFLE], `add(RAINBOW_RALPHING_CAT, 4)` | size = 5; count(RAINBOW_RALPHING_CAT) = 4; first draw = SHUFFLE | yes |
 | TC18 | Deck [DEFUSE, DEFUSE], `add(DEFUSE, 1)` | size = 3; count(DEFUSE) = 3 | yes |
 | TC19 | standard deck after `removeAll(EXPLODING_KITTEN)` (52 cards), `add(EXPLODING_KITTEN, 4)` | size = 56; count(EXPLODING_KITTEN) = 4; last 4 draws = EXPLODING_KITTEN | yes |
@@ -78,7 +78,7 @@ each-choice
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC1 | empty deck | throws IllegalStateException | yes |
-| TC2 | Deck [FAVOR] | FAVOR; size = 0 | no |
+| TC2 | Deck [FAVOR] | FAVOR; size = 0 | yes |
 | TC3 | Deck [SKIP, ATTACK, FAVOR] | SKIP; size = 2 | yes |
 | TC4 | Deck [SKIP, ATTACK, FAVOR], draw 4 times | SKIP, ATTACK, FAVOR, then throws IllegalStateException | yes |
 | TC5 | standard deck, draw returns `t` | size = 55; count(t) = standard count − 1 | yes |
@@ -110,11 +110,11 @@ each-choice
 | TC8 | Deck [EXPLODING_KITTEN, DEFUSE], `count(EXPLODING_KITTEN)` | 1 | yes |
 | TC9 | Deck [ATTACK, DEFUSE, DEFUSE], `count(DEFUSE)` | 2 | yes |
 | TC10 | Deck [ATTACK], `count(ATTACK)` | 1 | yes |
-| TC11 | Deck [SKIP, FAVOR, SKIP, SKIP], `count(SKIP)` | 3 | no |
+| TC11 | Deck [SKIP, FAVOR, SKIP, SKIP], `count(SKIP)` | 3 | yes |
 | TC12 | Deck [ATTACK, SKIP], `count(FAVOR)` | 0 | yes |
-| TC13 | Deck [FAVOR, SHUFFLE], `count(SHUFFLE)` | 1 | no |
+| TC13 | Deck [FAVOR, SHUFFLE], `count(SHUFFLE)` | 1 | yes |
 | TC14 | Deck [SEE_THE_FUTURE, SEE_THE_FUTURE], `count(SEE_THE_FUTURE)` | 2 | yes |
-| TC15 | empty deck, `count(SHUFFLE)` | 0 | no |
+| TC15 | empty deck, `count(SHUFFLE)` | 0 | yes |
 | TC16 | Deck [TACOCAT, CATTERMELON, TACOCAT], `count(TACOCAT)` | 2 | yes |
 | TC17 | Deck [TACOCAT, CATTERMELON], `count(CATTERMELON)` | 1 | yes |
 | TC18 | Deck [BEARD_CAT, HAIRY_POTATO_CAT, BEARD_CAT], `count(HAIRY_POTATO_CAT)` | 1 | yes |
@@ -148,16 +148,16 @@ each-choice
 | TC10 | Deck [EXPLODING_KITTEN, DEFUSE], `removeAll(EXPLODING_KITTEN)` | 1; draws = DEFUSE | yes |
 | TC11 | Deck [DEFUSE, ATTACK, DEFUSE], `removeAll(DEFUSE)` | 2; draws = ATTACK | yes |
 | TC12 | Deck [ATTACK], `removeAll(ATTACK)` | 1; size = 0 | yes |
-| TC13 | Deck [SKIP, FAVOR, SKIP, SKIP], `removeAll(SKIP)` | 3; draws = FAVOR | no |
+| TC13 | Deck [SKIP, FAVOR, SKIP, SKIP], `removeAll(SKIP)` | 3; draws = FAVOR | yes |
 | TC14 | Deck [ATTACK, SKIP], `removeAll(FAVOR)` | 0; draws = ATTACK, SKIP | yes |
-| TC15 | Deck [FAVOR, SHUFFLE], `removeAll(SHUFFLE)` | 1; draws = FAVOR | no |
+| TC15 | Deck [FAVOR, SHUFFLE], `removeAll(SHUFFLE)` | 1; draws = FAVOR | yes |
 | TC16 | Deck [SEE_THE_FUTURE, SEE_THE_FUTURE], `removeAll(SEE_THE_FUTURE)` | 2; size = 0 | yes |
-| TC17 | empty deck, `removeAll(SHUFFLE)` | 0; size = 0 | no |
+| TC17 | empty deck, `removeAll(SHUFFLE)` | 0; size = 0 | yes |
 | TC18 | Deck [TACOCAT, CATTERMELON, TACOCAT], `removeAll(TACOCAT)` | 2; draws = CATTERMELON | yes |
 | TC19 | Deck [TACOCAT, CATTERMELON, BEARD_CAT], `removeAll(CATTERMELON)` | 1; draws = TACOCAT, BEARD_CAT | yes |
 | TC20 | Deck [HAIRY_POTATO_CAT, BEARD_CAT, HAIRY_POTATO_CAT, HAIRY_POTATO_CAT], `removeAll(HAIRY_POTATO_CAT)` | 3; draws = BEARD_CAT | yes |
 | TC21 | standard deck, `removeAll(BEARD_CAT)` | 4; size = 52; count(BEARD_CAT) = 0 | yes |
-| TC22 | one of each type, `removeAll(RAINBOW_RALPHING_CAT)` | 1; size = number of CardType values − 1; count(RAINBOW_RALPHING_CAT) = 0 | no |
+| TC22 | one of each type, `removeAll(RAINBOW_RALPHING_CAT)` | 1; size = number of CardType values − 1; count(RAINBOW_RALPHING_CAT) = 0 | yes |
 
 ## Method 6: `public static Deck createStandardDeck(Random random)`
 
@@ -209,7 +209,7 @@ each-choice
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC1 | empty deck | size = 0 | yes |
-| TC2 | Deck [FAVOR] | draw = FAVOR | no |
+| TC2 | Deck [FAVOR] | draw = FAVOR | yes |
 | TC3 | Deck [ATTACK, SKIP, FAVOR], stub `nextInt(3)` → 2, `nextInt(2)` → 1 | draws = ATTACK, SKIP, FAVOR | yes |
 | TC4 | Deck [ATTACK, SKIP, FAVOR], stub `nextInt(anyInt())` → 0 | draws = SKIP, FAVOR, ATTACK | yes |
 | TC5 | standard deck, stub `nextInt(anyInt())` → 0 | size = 56; count of every type unchanged | yes |
