@@ -12,7 +12,8 @@ public class Deck {
     private static final int DEFAULT_COPIES = 4;
     private static final int DEFUSE_COPIES = 6;
     private static final int SEE_THE_FUTURE_COPIES = 5;
-    private static final int NOPE_COPIES = 5;
+    private static final int NOPE_COPIES = 4;
+    private static final int CUSTOM_CARD_COPIES = 1;
     private static final String EMPTY_DECK_MESSAGE = "Cannot draw from an empty deck.";
     private static final String NEGATIVE_NUMBER_OF_CARDS_MESSAGE =
             "Number of cards must not be negative.";
@@ -87,6 +88,7 @@ public class Deck {
         counts.put(CardType.HAIRY_POTATO_CAT, DEFAULT_COPIES);
         counts.put(CardType.BEARD_CAT, DEFAULT_COPIES);
         counts.put(CardType.RAINBOW_RALPHING_CAT, DEFAULT_COPIES);
+        counts.put(CardType.BURY, CUSTOM_CARD_COPIES);
         return Collections.unmodifiableMap(counts);
     }
 }

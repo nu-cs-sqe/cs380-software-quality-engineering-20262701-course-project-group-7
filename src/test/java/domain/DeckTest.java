@@ -743,10 +743,10 @@ public class DeckTest {
 
     // BVA Method 6, TC9
     @Test
-    public void createStandardDeck_validRandom_contains5NopeCards() {
+    public void createStandardDeck_validRandom_contains1BuryCard() {
         Deck deck = createStandardDeck();
 
-        assertEquals(5, deck.count(CardType.NOPE));
+        assertEquals(1, deck.count(CardType.BURY));
     }
 
     // BVA Method 6, TC10
