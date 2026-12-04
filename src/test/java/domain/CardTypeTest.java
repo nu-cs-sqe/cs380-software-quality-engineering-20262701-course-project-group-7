@@ -8,7 +8,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 public class CardTypeTest {
 
-    private static final int CARD_TYPE_COUNT = 18;
+    private static final int CARD_TYPE_COUNT = 17;
 
     @Test
     public void values_hasOneConstantPerCardType() {
@@ -24,7 +24,6 @@ public class CardTypeTest {
             "FAVOR",
             "SHUFFLE",
             "SEE_THE_FUTURE",
-            "NOPE",
             "TACOCAT",
             "CATTERMELON",
             "HAIRY_POTATO_CAT",

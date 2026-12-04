@@ -8,7 +8,6 @@ public enum CardType {
     FAVOR,
     SHUFFLE,
     SEE_THE_FUTURE,
-    NOPE,
     TACOCAT,
     CATTERMELON,
     HAIRY_POTATO_CAT,
