@@ -789,6 +789,14 @@ public class DeckTest {
         assertEquals(4, deck.count(CardType.RAINBOW_RALPHING_CAT));
     }
 
+    // BVA Method 6, TC15
+    @Test
+    public void createStandardDeck_validRandom_contains1DumpsterDiveCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.DUMPSTER_DIVE));
+    }
+
     // BVA Method 2, TC19
     @Test
     public void add_fillsStandardDeckBackTo56_addsToTheBottom() {
