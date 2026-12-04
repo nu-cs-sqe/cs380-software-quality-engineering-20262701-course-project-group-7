@@ -54,9 +54,9 @@ Every other case is its own test method, since each flow checks different result
 ## Not covered here
 
 - **Main flow steps 1 to 4** (announcing the player, Show Hand, prompting to
-  draw) only involve `TurnController` and `TurnView`, so they are covered by
+  draw) only involve `TurnController` and `TurnView`, so they will be covered by
   the `TurnController` unit tests.
 - **Alternative flow 7.c** (invalid insertion position) is validated by
-  `TurnController.isValidPosition`, so it is covered by that method's unit tests.
-- **The UI path from a button press to `Game`** is covered by a `TurnController`
+  `TurnController.isValidPosition`, so it will be covered by that method's unit tests.
+- **The UI path from a button press to `Game`** will be covered by a `TurnController`
   test that uses the real `Game`, `Deck` and `Player` with a mocked view.

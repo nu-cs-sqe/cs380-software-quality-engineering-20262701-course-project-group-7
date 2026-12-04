@@ -91,7 +91,7 @@ class F2Tests {
         assertEquals(deckSizeBeforeDraw, deck.size());
         assertEquals(kittensBeforeDraw, deck.count(CardType.EXPLODING_KITTEN));
         assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
-        // This checks that all cards from the original deck is kept, +1 for the inserted ATTACK
+        // This checks that all cards from the original deck is kept, +1 for the inserted Kitten
         assertEquals(totalAfterSetup + 1, totalCards(game, deck));
     }
 
