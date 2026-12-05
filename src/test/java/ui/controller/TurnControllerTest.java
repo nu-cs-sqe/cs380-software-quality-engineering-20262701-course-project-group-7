@@ -66,4 +66,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForNonNumericText() {
         assertFalse(TurnController.isValidPosition("abc", 10));
     }
+
+    // POS-11
+    @Test
+    void isValidPositionReturnsFalseForDecimal() {
+        assertFalse(TurnController.isValidPosition("2.5", 10));
+    }
 }
