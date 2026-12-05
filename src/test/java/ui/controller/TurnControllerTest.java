@@ -400,4 +400,38 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // REINSERT-05
+    @Test
+    void reinsertAfterInvalidAttemptClearsErrorAndReinserts() {
+        Player ana = new Player("Ana");
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
+        game.reinsertExplodingKitten(5);
+        Player ben = new Player("Ben");
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ben);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        Capture<Runnable> reinsertHandler = EasyMock.newCapture();
+        view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getEnteredPosition()).andReturn("21");
+        view.clearError();
+        view.showError(ENGLISH.getString("turn.position.invalid"));
+        view.showReinsertPrompt(20);
+        EasyMock.expect(view.getEnteredPosition()).andReturn("5");
+        view.clearError();
+        view.showTurn("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        reinsertHandler.getValue().run();
+        reinsertHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }
