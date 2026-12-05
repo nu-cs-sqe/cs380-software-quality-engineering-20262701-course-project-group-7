@@ -3,9 +3,18 @@ package ui.controller;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import domain.Game;
+import domain.Player;
+import java.util.Locale;
+import java.util.ResourceBundle;
+import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
+import ui.view.TurnView;
 
 class TurnControllerTest {
+
+    private static final ResourceBundle ENGLISH =
+            ResourceBundle.getBundle("message", Locale.ENGLISH);
 
     // POS-01
     @Test
@@ -83,5 +92,23 @@ class TurnControllerTest {
     @Test
     void isValidPositionReturnsFalseForNumberTooLargeForInt() {
         assertFalse(TurnController.isValidPosition("99999999999", 10));
+    }
+
+    // CTRL-01
+    @Test
+    void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.replay(view, game);
+
+        new TurnController(view, game, ENGLISH);
+
+        EasyMock.verify(view, game);
     }
 }
