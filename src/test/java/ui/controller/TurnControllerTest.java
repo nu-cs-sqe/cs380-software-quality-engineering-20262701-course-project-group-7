@@ -11,4 +11,10 @@ class TurnControllerTest {
     void isValidPositionReturnsTrueForTopOfPile() {
         assertTrue(TurnController.isValidPosition("0", 10));
     }
+
+    // POS-02
+    @Test
+    void isValidPositionReturnsTrueForBottomOfPile() {
+        assertTrue(TurnController.isValidPosition("10", 10));
+    }
 }
