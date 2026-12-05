@@ -77,3 +77,20 @@ it only checks whose hand is shown.
 |----|---------------------|-----------------|--------------|
 | REVEAL-01 | Current player Ana holds `[DEFUSE, TACOCAT, TACOCAT, ATTACK, SKIP, FAVOR, SHUFFLE, FLIP]` (8 cards after setup, with a duplicate) | `showHand` with that hand, in the same order | :white_check_mark: |
 | REVEAL-02 | Ana and Ben are players; Ben is the current player and holds `[DEFUSE, BEARD_CAT]`, Ana holds `[SKIP]` | `showHand([DEFUSE, BEARD_CAT])`; the current player's hand is shown, not another player's | :white_check_mark: |
+
+### Method under test: `handleDraw()` (via `setOnDraw`)
+
+`Game` decides what happens when a card is drawn and returns it as a
+`DrawResult`, and the controller only shows the result. The cases cover each
+`DrawResult` value, and for `PLAYER_ELIMINATED` both values of
+`game.isGameOver()`. The eliminated player is the player who drew, so the
+controller reads the current player before calling `drawCard()`. After an
+elimination or a card added, `game.getCurrentPlayer()` is already the next
+player.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | `showTurn("Ben")` | :x: |
+| DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :x: |
+| DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :x: |
+| DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :x: |
