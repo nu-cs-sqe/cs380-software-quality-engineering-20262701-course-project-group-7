@@ -377,4 +377,34 @@ class GameSetupControllerTest {
         assertEquals("Ben", game.getValue().getPlayers().get(1).getName());
         assertEquals("Exploding Kittens", bundle.getValue().getString("setup.title"));
     }
+
+    // BEGIN-02
+    @Test
+    void beginHandlerShowsTurnScreenInChineseAfterChineseSelected() {
+        GameSetupView view = EasyMock.createStrictMock(GameSetupView.class);
+        Capture<Consumer<Locale>> localeHandler = EasyMock.newCapture();
+        view.setOnLocaleChanged(EasyMock.capture(localeHandler));
+        view.setOnPlayerCountSelected(EasyMock.anyObject());
+        Capture<Runnable> startHandler = EasyMock.newCapture();
+        view.setOnStart(EasyMock.capture(startHandler));
+        Capture<Runnable> beginHandler = EasyMock.newCapture();
+        view.setOnBegin(EasyMock.capture(beginHandler));
+        view.updateText(EasyMock.anyObject());
+        view.updateText(EasyMock.anyObject());
+        EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ben"));
+        view.clearError();
+        view.showPlayers(List.of("Ana", "Ben"), "Ana");
+        ScreenRouter router = EasyMock.createMock(ScreenRouter.class);
+        Capture<ResourceBundle> bundle = EasyMock.newCapture();
+        router.showTurn(EasyMock.anyObject(), EasyMock.capture(bundle));
+        EasyMock.replay(view, router);
+        new GameSetupController(view, new Random(0), router);
+        localeHandler.getValue().accept(Locale.CHINESE);
+        startHandler.getValue().run();
+
+        beginHandler.getValue().run();
+
+        EasyMock.verify(view, router);
+        assertEquals("爆炸猫", bundle.getValue().getString("setup.title"));
+    }
 }

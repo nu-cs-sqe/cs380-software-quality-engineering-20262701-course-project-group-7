@@ -100,4 +100,4 @@ valid names first, then Begin.
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | BEGIN-01 | English; Start pressed with `["Ana", "Ben"]`, then Begin | `router.showTurn` with the set-up game (players Ana and Ben, `isSetUp()` true) and the English bundle | :white_check_mark: |
-| BEGIN-02 | Chinese selected; Start pressed with `["Ana", "Ben"]`, then Begin | `router.showTurn` with the Chinese bundle (`setup.title` is "爆炸猫") | :x: |
+| BEGIN-02 | Chinese selected; Start pressed with `["Ana", "Ben"]`, then Begin | `router.showTurn` with the Chinese bundle (`setup.title` is "爆炸猫") | :white_check_mark: |
