@@ -94,3 +94,21 @@ player.
 | DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :white_check_mark: |
 | DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :white_check_mark: |
 | DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :white_check_mark: |
+
+### Method under test: `handleReinsert()` (via `setOnReinsert`)
+
+Called when the player confirms a reinsert position after `DEFUSE_NEEDED`. The
+input is checked with `isValidPosition` against `game.getDrawPileSize()`, so
+the cases only need one valid and one invalid position of each kind that
+changes what the handler does. The position boundaries are covered by `isValidPosition` tests. 
+Every attempt first clears the previous error. "English text" and
+"Chinese text" mean the value of `turn.position.invalid` in
+`message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| REINSERT-01 | Ana is the current player; entered `"0"` (top); `getDrawPileSize()` is 20; Ben is the current player afterwards | In order: `getEnteredPosition()`, `clearError()`, `game.reinsertExplodingKitten(0)`, `showTurn("Ben")` | :x: |
+| REINSERT-02 | Entered `"20"` (bottom); `getDrawPileSize()` is 20 | `game.reinsertExplodingKitten(20)` | :x: |
+| REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :x: |
+| REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :x: |
+| REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :x: |
