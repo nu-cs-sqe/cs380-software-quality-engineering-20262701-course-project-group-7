@@ -1,0 +1,49 @@
+# TurnController BVA Analysis
+
+## Scope
+
+The design is in `docs/design/one-turn-design.md` (Section 5.2).
+`TurnController` has two purposes:
+
+1. **Validate user input:** `isValidPosition` checks the position the player
+   types when reinserting an Exploding Kitten. This is the only place in the
+   turn UI where user input is validated. See below for assumptions.
+2. **Connect the view to the model:** the constructor and the handlers call the
+   right view and `Game` methods in the right order. They will be tested with
+   mocks to ensure that they call the correct methods.
+
+Assumptions for the input check:
+
+- The text for reinsert position comes from a JavaFX text field, so it is never `null`.
+- `drawPileSize` comes from `Game.getDrawPileSize()`, so it is never negative.
+  It can be 0 though, with 2 players, the drawn Exploding Kitten may have been the last
+  card in the draw pile.
+- The text is not trimmed, so surrounding spaces make it invalid.
+
+## Method under test: `static boolean isValidPosition(String text, int drawPileSize)`
+
+### Step 1–3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | The typed text, the size of the draw pile | Whether the text is a whole number from 0 to `drawPileSize` |
+| Step 2 | Text: String. `drawPileSize`: Count. Position (the number in the text): Interval [0, `drawPileSize`] | Boolean |
+| Step 3 | Text: empty, blank, not a number, a decimal, a number with a space around it, a number too large for an `int`. `drawPileSize`: 0, >0. Position: −1, 0, middle, `drawPileSize`, `drawPileSize` + 1 | `true`, `false` |
+
+### Step 4: Test cases (each-choice)
+
+| ID | Input (text, drawPileSize) | Expected output | Implemented? |
+|----|----------------------------|-----------------|--------------|
+| POS-01 | `"0"`, 10 (top of the pile) | `true` | :x: |
+| POS-02 | `"10"`, 10 (bottom of the pile) | `true` | :x: |
+| POS-03 | `"5"`, 10 (middle) | `true` | :x: |
+| POS-04 | `"-1"`, 10 (one below the top) | `false` | :x: |
+| POS-05 | `"11"`, 10 (one below the bottom) | `false` | :x: |
+| POS-06 | `"0"`, 0 (empty draw pile; the only position) | `true` | :x: |
+| POS-07 | `"1"`, 0 (empty draw pile; one below the bottom) | `false` | :x: |
+| POS-08 | `""`, 10 (empty) | `false` | :x: |
+| POS-09 | `" "`, 10 (blank) | `false` | :x: |
+| POS-10 | `"abc"`, 10 (not a number) | `false` | :x: |
+| POS-11 | `"2.5"`, 10 (decimal) | `false` | :x: |
+| POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :x: |
+| POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :x: |
