@@ -4,7 +4,7 @@
 
 Source: official *Exploding Kittens* Original Edition rules sheet (Setup, steps 1–6).
 
-1. **56-card deck:** the Original Edition deck with the 5 Nope cards replaced by 5 invented cards: 4 Exploding Kitten, 6 Defuse, 4 Attack, 4 Skip, 4 Favor, 4 Shuffle, 5 See the Future, 4 each of the 5 types of cat cards, and 1 each of Bury, Dumpster Dive, Flip, Dr. Yiji and Uncle Bob (see `one-turn-design.md`, section 1).
+1. **56-card deck:** the Original Edition deck with the 5 Nope cards replaced by 5 invented cards: 4 Exploding Kitten, 6 Defuse, 4 Attack, 4 Skip, 4 Favor, 4 Shuffle, 5 See the Future, 4 each of the 5 types of cat cards, and 1 each of Conceal, Dumpster Dive, Flip, Dr. Yiji and Uncle Bob (see `one-turn-design.md`, section 1).
 2. **Exploding and Defuse cards are removed before dealing cards to players**: so that no player is dealt an Exploding Kitten, and every player receives 1 guaranteed Defuse before the 7 cards are drawn.
 3. **Only 2 of the remaining Defuse cards go back into the deck** after each player receives one (1 in a 5 player game, since only 1 is left); the rest are removed from the game. They go back before the 7 cards are dealt, so a player may be dealt a second Defuse.
 4. **Extra Exploding Kittens are removed from the game:** only (number of players − 1) go back into the deck.
@@ -16,7 +16,7 @@ Source: official *Exploding Kittens* Original Edition rules sheet (Setup, steps 
 
 **Responsibility:** identifies the kind of a card. The setup phase only needs the card type, so no card class is being implemented yet.
 
-Values: `EXPLODING_KITTEN`, `DEFUSE`, `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE_THE_FUTURE`, `TACOCAT`, `CATTERMELON`, `HAIRY_POTATO_CAT`, `BEARD_CAT`, `RAINBOW_RALPHING_CAT`, `BURY`, `DUMPSTER_DIVE`, `FLIP`, `DR_YIJI`, `UNCLE_BOB`.
+Values: `EXPLODING_KITTEN`, `DEFUSE`, `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE_THE_FUTURE`, `TACOCAT`, `CATTERMELON`, `HAIRY_POTATO_CAT`, `BEARD_CAT`, `RAINBOW_RALPHING_CAT`, `CONCEAL`, `DUMPSTER_DIVE`, `FLIP`, `DR_YIJI`, `UNCLE_BOB`.
 
 ### 2. `Deck` (class, package `domain`)
 

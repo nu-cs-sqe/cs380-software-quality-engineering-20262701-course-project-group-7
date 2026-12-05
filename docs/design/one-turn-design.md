@@ -23,7 +23,7 @@ The effects of the invented cards are added in the Cards phase.
 | Shuffle | 4 |
 | Cat cards (Tacocat, Cattermelon, Hairy Potato Cat, Beard Cat, Rainbow-Ralphing Cat) | 4 each (20) |
 | Win Condition Cards (invented, `DR_YIJI` and `UNCLE_BOB`) | 1 each (2) |
-| Bury, Dumpster Dive, Flip (invented, `BURY`, `DUMPSTER_DIVE`, `FLIP`) | 1 each (3) |
+| Conceal, Dumpster Dive, Flip (invented, `CONCEAL`, `DUMPSTER_DIVE`, `FLIP`) | 1 each (3) |
 | **Total** | **56** |
 
 Dr. Yiji and Uncle Bob are two halves of one custom win condition. A player holding both can play

@@ -182,7 +182,7 @@ each-choice
 | TC6 | standard deck, `count(FAVOR)` | 4 | yes |
 | TC7 | standard deck, `count(SHUFFLE)` | 4 | yes |
 | TC8 | standard deck, `count(SEE_THE_FUTURE)` | 5 | yes |
-| TC9 | standard deck, `count(BURY)` | 1 | yes |
+| TC9 | standard deck, `count(CONCEAL)` | 1 | no |
 | TC10 | standard deck, `count(TACOCAT)` | 4 | yes |
 | TC11 | standard deck, `count(CATTERMELON)` | 4 | yes |
 | TC12 | standard deck, `count(HAIRY_POTATO_CAT)` | 4 | yes |
