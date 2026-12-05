@@ -39,7 +39,7 @@ Assumptions for the input check:
 | POS-03 | `"5"`, 10 (middle) | `true` | :white_check_mark: |
 | POS-04 | `"-1"`, 10 (one below the top) | `false` | :white_check_mark: |
 | POS-05 | `"11"`, 10 (one below the bottom) | `false` | :white_check_mark: |
-| POS-06 | `"0"`, 0 (empty draw pile; the only position) | `true` | :x: |
+| POS-06 | `"0"`, 0 (empty draw pile; the only position) | `true` | :white_check_mark: |
 | POS-07 | `"1"`, 0 (empty draw pile; one below the bottom) | `false` | :x: |
 | POS-08 | `""`, 10 (empty) | `false` | :x: |
 | POS-09 | `" "`, 10 (blank) | `false` | :x: |
