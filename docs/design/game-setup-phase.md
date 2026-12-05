@@ -54,7 +54,7 @@ The standard counts are kept in one constant `EnumMap` (`CardType` → count) in
 | `+ int countInHand(CardType type)` | |
 | `+ List<CardType> getHand()` | |
 
-### 4. `Game` (final class, package `domain`)
+### 4. `Game` (class, package `domain`)
 
 **Responsibility:** creates players in input order, performs setup, and exposes
 the initial player order. Turn advancement and card effects are out of scope
@@ -153,13 +153,14 @@ controller may choose which localized message to show the user.
 
 ### 6.1 `Main` (class, package `ui`)
 
-**Responsibility:** entry point for JavaFX. Creates the view and the
-controller, injects a `Random` for the deck, and shows the window. 
+**Responsibility:** entry point for JavaFX. Creates the window's scene and a
+`JavaFxScreenRouter`, which creates each screen's view and controller
+(`one-turn-design.md`, Section 6), and shows the window.
 
 | Member | Description |
 |--------|-------------|
 | `- static final int SCREEN_WIDTH`, `SCREEN_HEIGHT` | Window size. |
-| `+ void start(Stage stage)` | Creates `GameSetupView` and `new GameSetupController(view, new Random())`, then shows `view.getRoot()`. |
+| `+ void start(Stage stage)` | Creates the scene, calls `new JavaFxScreenRouter(stage).showSetup()`, then shows the window. |
 | `+ static void main(String[] args)` | Calls `launch(args)`. |
 
 ### 6.2 `GameSetupView` (class, package `ui.view`)
@@ -169,26 +170,28 @@ Since there is no logic, this class is free from BVA.
 
 Controls: language dropdown (`ComboBox<Locale>`), one button per valid player
 count (2, 3, 4, 5), one name field per selected player, a Start button, an
-error label for message display, and a player list showing the starting turn order after setup.
+error label for message display, a player list showing the starting turn order after setup,
+and a Begin button shown with the player list.
 
 | Member | Description |
 |--------|-------------|
-| `+ Parent getRoot()` | Root node shown by `Main`. |
+| `+ Parent getRoot()` | Root node shown by the router. |
 | `+ void setOnLocaleChanged(Consumer<Locale> handler)` | Called with the selected locale when the dropdown changes. |
 | `+ void setOnPlayerCountSelected(IntConsumer handler)` | Called with 2 to 5 when a count button is pressed. |
 | `+ void setOnStart(Runnable handler)` | Called when Start is pressed. |
+| `+ void setOnBegin(Runnable handler)` | Called when Begin is pressed. |
 | `+ void showNameFields(int count)` | Shows `count` empty name fields and the Start button. |
 | `+ List<String> getEnteredNames()` | Name field contents, in field order, exactly as typed. |
 | `+ void showError(String message)` | Displays an already translated message. |
 | `+ void clearError()` | Hides the error label. |
-| `+ void showPlayers(List<String> names, String currentPlayerName)` | Displays the turn order and marks the current player. |
+| `+ void showPlayers(List<String> names, String currentPlayerName)` | Displays the turn order, marks the current player, and shows the Begin button. |
 | `+ void updateText(ResourceBundle bundle)` | Sets every label and button text from the bundle. |
 
 ### 6.3 `GameSetupController` (class, package `ui.controller`)
 
 **Responsibility:** connects the view to the model. Validates player names,
-creates and sets up `Game`, chooses the localized message to show, and
-switches language.
+creates and sets up `Game`, chooses the localized message to show,
+switches language, and asks the router for the turn screen when Begin is pressed.
 
 | Member | Description |
 |--------|-------------|
@@ -197,12 +200,15 @@ switches language.
 | `- static final String SETUP_FAILED_KEY` | Resource key `setup.error.failed`. |
 | `- final GameSetupView view` | |
 | `- final Random random` | Injected; passed to `Deck.createStandardDeck`. |
+| `- final ScreenRouter router` | Injected; shows the turn screen when Begin is pressed. |
+| `- Game game` | The game set up by the last successful Start. |
 | `- ResourceBundle bundle` | Current language; English by default. |
-| `+ GameSetupController(GameSetupView view, Random random)` | Registers the three view handlers, loads the English bundle, and calls `view.updateText(bundle)`. |
+| `+ GameSetupController(GameSetupView view, Random random, ScreenRouter router)` | Registers the four view handlers, loads the English bundle, and calls `view.updateText(bundle)`. |
 | `+ static boolean hasBlankName(List<String> names)` | Return `true` if any name is empty or whitespace only. Names are not trimmed. |
 | `+ static boolean hasDuplicateName(List<String> names)` | Return `true` if two names are equal (case-sensitive, not trimmed). |
 | `- void handlePlayerCountSelected(int count)` | Calls `view.clearError()`, then `view.showNameFields(count)`. |
 | `- void handleStart()` | See below. |
+| `- void handleBegin()` | Calls `router.showTurn(game, bundle)`, so the turn screen uses the current language. |
 | `- void handleLocaleChanged(Locale locale)` | Loads `ResourceBundle.getBundle("message", locale)` and calls `view.updateText(bundle)`. |
 
 `handleStart()`:
@@ -211,8 +217,8 @@ switches language.
 2. If `hasBlankName(names)`, calls `view.showError(bundle.getString(BLANK_NAME_KEY))` and stops.
 3. Otherwise, if `hasDuplicateName(names)`, calls `view.showError(bundle.getString(DUPLICATE_NAME_KEY))` and stops.
 4. Otherwise, creates `new Game(Deck.createStandardDeck(random), names)`, calls
-   `setup()`, and calls `view.showPlayers(...)` with the player names in turn
-   order and the current player's name.
+   `setup()`, keeps it in `game`, and calls `view.showPlayers(...)` with the
+   player names in turn order and the current player's name.
 5. If step 4 throws `IllegalStateException`, calls
    `view.showError(bundle.getString(SETUP_FAILED_KEY))` to show generic error message.
 
