@@ -72,4 +72,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForDecimal() {
         assertFalse(TurnController.isValidPosition("2.5", 10));
     }
+
+    // POS-12
+    @Test
+    void isValidPositionReturnsFalseForNumberWithLeadingSpace() {
+        assertFalse(TurnController.isValidPosition(" 3", 10));
+    }
 }
