@@ -65,3 +65,15 @@ passes it to `updateText` before starting the first turn.
 |----|---------------------|-----------------|--------------|
 | CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
+
+### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
+
+The hand of the current player is never empty in this phase (every player
+starts with 8 cards, and only a used Defuse leaves a hand before the player is
+eliminated) so an empty hand is not tested. REVEAL-02 uses shortened hands because
+it only checks whose hand is shown.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| REVEAL-01 | Current player Ana holds `[DEFUSE, TACOCAT, TACOCAT, ATTACK, SKIP, FAVOR, SHUFFLE, FLIP]` (8 cards after setup, with a duplicate) | `showHand` with that hand, in the same order | :x: |
+| REVEAL-02 | Ana and Ben are players; Ben is the current player and holds `[DEFUSE, BEARD_CAT]`, Ana holds `[SKIP]` | `showHand([DEFUSE, BEARD_CAT])`; the current player's hand is shown, not another player's | :x: |
