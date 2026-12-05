@@ -42,7 +42,7 @@ Assumptions for the input check:
 | POS-06 | `"0"`, 0 (empty draw pile; the only position) | `true` | :white_check_mark: |
 | POS-07 | `"1"`, 0 (empty draw pile; one below the bottom) | `false` | :white_check_mark: |
 | POS-08 | `""`, 10 (empty) | `false` | :white_check_mark: |
-| POS-09 | `" "`, 10 (blank) | `false` | :x: |
+| POS-09 | `" "`, 10 (blank) | `false` | :white_check_mark: |
 | POS-10 | `"abc"`, 10 (not a number) | `false` | :x: |
 | POS-11 | `"2.5"`, 10 (decimal) | `false` | :x: |
 | POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :x: |
