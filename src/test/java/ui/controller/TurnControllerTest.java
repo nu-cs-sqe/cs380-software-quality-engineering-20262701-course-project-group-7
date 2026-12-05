@@ -1,14 +1,18 @@
 package ui.controller;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import domain.CardType;
+import domain.Deck;
 import domain.DrawResult;
 import domain.Game;
 import domain.Player;
 import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 import java.util.ResourceBundle;
 import org.easymock.Capture;
 import org.easymock.EasyMock;
@@ -433,5 +437,38 @@ class TurnControllerTest {
         reinsertHandler.getValue().run();
 
         EasyMock.verify(view, game);
+    }
+
+    // FLOW-01
+    @Test
+    void oneTurnWithRealGameDefusesKittenAndPassesTurn() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, List.of("Ana", "Ben"));
+        game.setup();
+        deck.insertAt(CardType.EXPLODING_KITTEN, 0);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        Capture<Runnable> revealHandler = EasyMock.newCapture();
+        view.setOnRevealHand(EasyMock.capture(revealHandler));
+        Capture<Runnable> drawHandler = EasyMock.newCapture();
+        view.setOnDraw(EasyMock.capture(drawHandler));
+        Capture<Runnable> reinsertHandler = EasyMock.newCapture();
+        view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showHand(game.getPlayers().get(0).getHand());
+        view.showReinsertPrompt(35);
+        EasyMock.expect(view.getEnteredPosition()).andReturn("0");
+        view.clearError();
+        view.showTurn("Ben");
+        EasyMock.replay(view);
+        new TurnController(view, game, ENGLISH);
+
+        revealHandler.getValue().run();
+        drawHandler.getValue().run();
+        reinsertHandler.getValue().run();
+
+        EasyMock.verify(view);
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(36, game.getDrawPileSize());
     }
 }
