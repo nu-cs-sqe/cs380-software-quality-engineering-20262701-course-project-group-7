@@ -1,11 +1,10 @@
 package ui;
 
-import java.util.Random;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import ui.controller.GameSetupController;
-import ui.view.GameSetupView;
+import ui.navigation.JavaFxScreenRouter;
 
 public class Main extends Application {
 
@@ -14,9 +13,8 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        GameSetupView view = new GameSetupView();
-        new GameSetupController(view, new Random());
-        stage.setScene(new Scene(view.getRoot(), SCREEN_WIDTH, SCREEN_HEIGHT));
+        stage.setScene(new Scene(new Pane(), SCREEN_WIDTH, SCREEN_HEIGHT));
+        new JavaFxScreenRouter(stage).showSetup();
         stage.show();
     }
 
