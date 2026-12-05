@@ -78,4 +78,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForNumberWithLeadingSpace() {
         assertFalse(TurnController.isValidPosition(" 3", 10));
     }
+
+    // POS-13
+    @Test
+    void isValidPositionReturnsFalseForNumberTooLargeForInt() {
+        assertFalse(TurnController.isValidPosition("99999999999", 10));
+    }
 }

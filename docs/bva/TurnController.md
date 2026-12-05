@@ -46,4 +46,4 @@ Assumptions for the input check:
 | POS-10 | `"abc"`, 10 (not a number) | `false` | :white_check_mark: |
 | POS-11 | `"2.5"`, 10 (decimal) | `false` | :white_check_mark: |
 | POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :white_check_mark: |
-| POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :x: |
+| POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :white_check_mark: |
