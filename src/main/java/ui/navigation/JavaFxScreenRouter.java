@@ -20,7 +20,7 @@ public class JavaFxScreenRouter implements ScreenRouter {
     @Override
     public void showSetup() {
         GameSetupView view = new GameSetupView();
-        new GameSetupController(view, new Random());
+        new GameSetupController(view, new Random(), this);
         stage.getScene().setRoot(view.getRoot());
     }
 

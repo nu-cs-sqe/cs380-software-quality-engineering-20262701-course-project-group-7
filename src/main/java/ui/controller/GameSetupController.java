@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.ResourceBundle;
 import java.util.Set;
+import ui.navigation.ScreenRouter;
 import ui.view.GameSetupView;
 
 public class GameSetupController {
@@ -23,12 +24,13 @@ public class GameSetupController {
     private final Random random;
     private ResourceBundle bundle;
 
-    public GameSetupController(GameSetupView view, Random random) {
+    public GameSetupController(GameSetupView view, Random random, ScreenRouter router) {
         this.view = view;
         this.random = random;
         view.setOnLocaleChanged(this::handleLocaleChanged);
         view.setOnPlayerCountSelected(this::handlePlayerCountSelected);
         view.setOnStart(this::handleStart);
+        view.setOnBegin(() -> {});
         bundle = ResourceBundle.getBundle(BUNDLE_NAME, Locale.ENGLISH);
         view.updateText(bundle);
     }
