@@ -8,11 +8,11 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 public class CardTypeTest {
 
-    private static final int ORIGINAL_EDITION_CARD_TYPE_COUNT = 13;
+    private static final int CARD_TYPE_COUNT = 17;
 
     @Test
-    public void values_hasOneConstantPerOriginalEditionCardType() {
-        assertEquals(ORIGINAL_EDITION_CARD_TYPE_COUNT, CardType.values().length);
+    public void values_hasOneConstantPerCardType() {
+        assertEquals(CARD_TYPE_COUNT, CardType.values().length);
     }
 
     @ParameterizedTest
@@ -24,12 +24,16 @@ public class CardTypeTest {
             "FAVOR",
             "SHUFFLE",
             "SEE_THE_FUTURE",
-            "NOPE",
             "TACOCAT",
             "CATTERMELON",
             "HAIRY_POTATO_CAT",
             "BEARD_CAT",
-            "RAINBOW_RALPHING_CAT"
+            "RAINBOW_RALPHING_CAT",
+            "CONCEAL",
+            "DUMPSTER_DIVE",
+            "FLIP",
+            "DR_YIJI",
+            "UNCLE_BOB"
     })
     public void valueOf_returnsConstantWithMatchingName(String name) {
         assertEquals(name, CardType.valueOf(name).name());

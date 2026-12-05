@@ -4,7 +4,7 @@
 
 Source: official *Exploding Kittens* Original Edition rules sheet (Setup, steps 1–6).
 
-1. **Original Edition deck with 56 cards:** 4 Exploding Kitten, 6 Defuse, 4 Attack, 4 Skip, 4 Favor, 4 Shuffle, 5 See the Future, 5 Nope, and 4 each of the 5 types of cat cards.
+1. **56-card deck:** the Original Edition deck with the 5 Nope cards replaced by 5 invented cards: 4 Exploding Kitten, 6 Defuse, 4 Attack, 4 Skip, 4 Favor, 4 Shuffle, 5 See the Future, 4 each of the 5 types of cat cards, and 1 each of Conceal, Dumpster Dive, Flip, Dr. Yiji and Uncle Bob (see `one-turn-design.md`, section 1).
 2. **Exploding and Defuse cards are removed before dealing cards to players**: so that no player is dealt an Exploding Kitten, and every player receives 1 guaranteed Defuse before the 7 cards are drawn.
 3. **Only 2 of the remaining Defuse cards go back into the deck** after each player receives one (1 in a 5 player game, since only 1 is left); the rest are removed from the game. They go back before the 7 cards are dealt, so a player may be dealt a second Defuse.
 4. **Extra Exploding Kittens are removed from the game:** only (number of players − 1) go back into the deck.
@@ -16,7 +16,7 @@ Source: official *Exploding Kittens* Original Edition rules sheet (Setup, steps 
 
 **Responsibility:** identifies the kind of a card. The setup phase only needs the card type, so no card class is being implemented yet.
 
-Values: `EXPLODING_KITTEN`, `DEFUSE`, `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE_THE_FUTURE`, `NOPE`, `TACOCAT`, `CATTERMELON`, `HAIRY_POTATO_CAT`, `BEARD_CAT`, `RAINBOW_RALPHING_CAT`.
+Values: `EXPLODING_KITTEN`, `DEFUSE`, `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE_THE_FUTURE`, `TACOCAT`, `CATTERMELON`, `HAIRY_POTATO_CAT`, `BEARD_CAT`, `RAINBOW_RALPHING_CAT`, `CONCEAL`, `DUMPSTER_DIVE`, `FLIP`, `DR_YIJI`, `UNCLE_BOB`.
 
 ### 2. `Deck` (class, package `domain`)
 
@@ -27,7 +27,7 @@ Values: `EXPLODING_KITTEN`, `DEFUSE`, `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE
 | `- List<CardType> cards` | Index 0 is the top of the deck. |
 | `- Random random` | Injected for shuffling, so tests can pass an EasyMock mock of `Random` and stub `nextInt`. |
 | `+ Deck(Random random)` | Creates an empty deck. Simple constructor (only initializes fields), so it has no BVA or tests. Lets tests build small decks (0, 1, few cards) with `add`. |
-| `+ static Deck createStandardDeck(Random random)` | Builds the 56 card Original Edition deck with the counts in rule 1, in a fixed (unshuffled) order. |
+| `+ static Deck createStandardDeck(Random random)` | Builds the game's 56 card deck with the counts in rule 1, in a fixed (unshuffled) order. |
 | `+ void shuffle()` | Shuffles the cards with `Collections.shuffle(cards, random)`. Size and card counts do not change. |
 | `+ CardType draw()` | Removes and returns the top card. Throws `IllegalStateException("Cannot draw from an empty deck.")` if deck empty. |
 | `+ int removeAll(CardType type)` | Removes every card of `type`, returns how many were removed (0 if none). Used to remove Exploding and Defuse from deck. |
