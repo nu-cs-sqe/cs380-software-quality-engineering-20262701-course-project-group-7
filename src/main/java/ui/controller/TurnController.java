@@ -41,7 +41,9 @@ public class TurnController {
             view.showReinsertPrompt(game.getDrawPileSize());
         } else if (result == DrawResult.PLAYER_ELIMINATED) {
             view.showEliminated(drawer.getName());
-            if (!game.isGameOver()) {
+            if (game.isGameOver()) {
+                view.showWinner(game.getWinner().getName());
+            } else {
                 view.showTurn(game.getCurrentPlayer().getName());
             }
         } else {

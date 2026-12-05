@@ -267,4 +267,31 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // DRAW-04
+    @Test
+    void drawThatEliminatesSecondToLastPlayerShowsWinner() {
+        Player ana = new Player("Ana");
+        Player ben = new Player("Ben");
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).times(2);
+        EasyMock.expect(game.drawCard()).andReturn(DrawResult.PLAYER_ELIMINATED);
+        EasyMock.expect(game.isGameOver()).andReturn(true);
+        EasyMock.expect(game.getWinner()).andReturn(ben);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        Capture<Runnable> drawHandler = EasyMock.newCapture();
+        view.setOnDraw(EasyMock.capture(drawHandler));
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showEliminated("Ana");
+        view.showWinner("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        drawHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }

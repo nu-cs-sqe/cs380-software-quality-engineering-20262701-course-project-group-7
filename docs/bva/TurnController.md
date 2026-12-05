@@ -93,4 +93,4 @@ player.
 | DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | `showTurn("Ben")` | :white_check_mark: |
 | DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :white_check_mark: |
 | DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :white_check_mark: |
-| DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :x: |
+| DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :white_check_mark: |
