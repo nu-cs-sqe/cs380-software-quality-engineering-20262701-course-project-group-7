@@ -200,7 +200,7 @@ class TurnControllerTest {
         Player ana = new Player("Ana");
         Player ben = new Player("Ben");
         Game game = EasyMock.createMock(Game.class);
-        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).andReturn(ben);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).times(2).andReturn(ben);
         EasyMock.expect(game.drawCard()).andReturn(DrawResult.CARD_ADDED);
         TurnView view = EasyMock.createStrictMock(TurnView.class);
         view.setOnRevealHand(EasyMock.anyObject());
@@ -222,7 +222,7 @@ class TurnControllerTest {
     @Test
     void drawThatNeedsDefuseShowsReinsertPrompt() {
         Game game = EasyMock.createMock(Game.class);
-        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana")).times(2);
         EasyMock.expect(game.drawCard()).andReturn(DrawResult.DEFUSE_NEEDED);
         EasyMock.expect(game.getDrawPileSize()).andReturn(20);
         TurnView view = EasyMock.createStrictMock(TurnView.class);
@@ -233,6 +233,33 @@ class TurnControllerTest {
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showReinsertPrompt(20);
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        drawHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // DRAW-03
+    @Test
+    void drawThatEliminatesPlayerShowsEliminationThenNextTurn() {
+        Player ana = new Player("Ana");
+        Player ben = new Player("Ben");
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).times(2);
+        EasyMock.expect(game.drawCard()).andReturn(DrawResult.PLAYER_ELIMINATED);
+        EasyMock.expect(game.isGameOver()).andReturn(false);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ben);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        Capture<Runnable> drawHandler = EasyMock.newCapture();
+        view.setOnDraw(EasyMock.capture(drawHandler));
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showEliminated("Ana");
+        view.showTurn("Ben");
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
 
