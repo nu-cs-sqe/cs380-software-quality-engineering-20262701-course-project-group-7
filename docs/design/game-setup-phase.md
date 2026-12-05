@@ -184,7 +184,7 @@ and a Begin button shown with the player list.
 | `+ List<String> getEnteredNames()` | Name field contents, in field order, exactly as typed. |
 | `+ void showError(String message)` | Displays an already translated message. |
 | `+ void clearError()` | Hides the error label. |
-| `+ void showPlayers(List<String> names, String currentPlayerName)` | Displays the turn order, marks the current player, and shows the Begin button. |
+| `+ void showPlayers(List<String> names, String currentPlayerName)` | Hides the player count, name fields and Start button, then displays the turn order, marks the current player, and shows the Begin button. |
 | `+ void updateText(ResourceBundle bundle)` | Sets every label and button text from the bundle. |
 
 ### 6.3 `GameSetupController` (class, package `ui.controller`)
