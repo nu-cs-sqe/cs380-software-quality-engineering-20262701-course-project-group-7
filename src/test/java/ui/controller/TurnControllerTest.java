@@ -166,4 +166,30 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // REVEAL-02
+    @Test
+    void revealHandShowsHandOfWhoeverIsCurrentPlayerNow() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.SKIP);
+        Player ben = new Player("Ben");
+        ben.addToHand(CardType.DEFUSE);
+        ben.addToHand(CardType.BEARD_CAT);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).andReturn(ben);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        Capture<Runnable> revealHandler = EasyMock.newCapture();
+        view.setOnRevealHand(EasyMock.capture(revealHandler));
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showHand(List.of(CardType.DEFUSE, CardType.BEARD_CAT));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        revealHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }
