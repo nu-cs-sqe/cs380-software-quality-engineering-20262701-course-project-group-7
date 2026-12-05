@@ -299,10 +299,11 @@ class TurnControllerTest {
     @Test
     void reinsertAtTopReinsertsKittenThenStartsNextTurn() {
         Player ana = new Player("Ana");
-        Player ben = new Player("Ben");
         Game game = EasyMock.createStrictMock(Game.class);
         EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
         game.reinsertExplodingKitten(0);
+        Player ben = new Player("Ben");
         EasyMock.expect(game.getCurrentPlayer()).andReturn(ben);
         TurnView view = EasyMock.createStrictMock(TurnView.class);
         view.setOnRevealHand(EasyMock.anyObject());
@@ -326,10 +327,11 @@ class TurnControllerTest {
     @Test
     void reinsertAtBottomReinsertsKittenAtDrawPileSize() {
         Player ana = new Player("Ana");
-        Player ben = new Player("Ben");
         Game game = EasyMock.createStrictMock(Game.class);
         EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
         game.reinsertExplodingKitten(20);
+        Player ben = new Player("Ben");
         EasyMock.expect(game.getCurrentPlayer()).andReturn(ben);
         TurnView view = EasyMock.createStrictMock(TurnView.class);
         view.setOnRevealHand(EasyMock.anyObject());
@@ -341,6 +343,31 @@ class TurnControllerTest {
         EasyMock.expect(view.getEnteredPosition()).andReturn("20");
         view.clearError();
         view.showTurn("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        reinsertHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // REINSERT-03
+    @Test
+    void reinsertAtInvalidPositionShowsErrorAndPromptsAgain() {
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        Capture<Runnable> reinsertHandler = EasyMock.newCapture();
+        view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getEnteredPosition()).andReturn("21");
+        view.clearError();
+        view.showError(ENGLISH.getString("turn.position.invalid"));
+        view.showReinsertPrompt(20);
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
 

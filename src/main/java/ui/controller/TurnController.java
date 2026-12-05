@@ -8,12 +8,16 @@ import ui.view.TurnView;
 
 public class TurnController {
 
+    private static final String INVALID_POSITION_KEY = "turn.position.invalid";
+
     private final TurnView view;
     private final Game game;
+    private final String invalidPositionMessage;
 
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
         this.view = view;
         this.game = game;
+        invalidPositionMessage = bundle.getString(INVALID_POSITION_KEY);
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
@@ -54,8 +58,14 @@ public class TurnController {
     private void handleReinsert() {
         String text = view.getEnteredPosition();
         view.clearError();
-        game.reinsertExplodingKitten(Integer.parseInt(text));
-        showCurrentPlayersTurn();
+        int drawPileSize = game.getDrawPileSize();
+        if (isValidPosition(text, drawPileSize)) {
+            game.reinsertExplodingKitten(Integer.parseInt(text));
+            showCurrentPlayersTurn();
+        } else {
+            view.showError(invalidPositionMessage);
+            view.showReinsertPrompt(drawPileSize);
+        }
     }
 
     private void showCurrentPlayersTurn() {

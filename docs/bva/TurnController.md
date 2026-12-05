@@ -109,6 +109,6 @@ Every attempt first clears the previous error. "English text" and
 |----|---------------------|-----------------|--------------|
 | REINSERT-01 | Ana is the current player; entered `"0"` (top); `getDrawPileSize()` is 20; Ben is the current player afterwards | In order: `getEnteredPosition()`, `clearError()`, `game.reinsertExplodingKitten(0)`, `showTurn("Ben")` | :white_check_mark: |
 | REINSERT-02 | Entered `"20"` (bottom); `getDrawPileSize()` is 20 | `game.reinsertExplodingKitten(20)` | :white_check_mark: |
-| REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :x: |
+| REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :white_check_mark: |
 | REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :x: |
 | REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :x: |
