@@ -375,4 +375,29 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // REINSERT-04
+    @Test
+    void reinsertAtInvalidPositionShowsErrorInChosenLanguage() {
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
+        TurnView view = EasyMock.createMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        Capture<Runnable> reinsertHandler = EasyMock.newCapture();
+        view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.updateText(CHINESE);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getEnteredPosition()).andReturn("21");
+        view.clearError();
+        view.showError(CHINESE.getString("turn.position.invalid"));
+        view.showReinsertPrompt(20);
+        EasyMock.replay(view, game);
+        new TurnController(view, game, CHINESE);
+
+        reinsertHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }
