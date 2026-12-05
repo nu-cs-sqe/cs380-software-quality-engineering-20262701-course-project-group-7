@@ -34,7 +34,7 @@ Assumptions for the input check:
 
 | ID | Input (text, drawPileSize) | Expected output | Implemented? |
 |----|----------------------------|-----------------|--------------|
-| POS-01 | `"0"`, 10 (top of the pile) | `true` | :x: |
+| POS-01 | `"0"`, 10 (top of the pile) | `true` | :white_check_mark: |
 | POS-02 | `"10"`, 10 (bottom of the pile) | `true` | :x: |
 | POS-03 | `"5"`, 10 (middle) | `true` | :x: |
 | POS-04 | `"-1"`, 10 (one below the top) | `false` | :x: |
