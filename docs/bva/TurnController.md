@@ -112,3 +112,18 @@ Every attempt first clears the previous error. "English text" and
 | REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :white_check_mark: |
 | REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :white_check_mark: |
 | REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :white_check_mark: |
+
+## Integration with the real domain classes
+
+The cases above use a mocked `Game`. This case uses the real `Game`, `Deck` 
+and `Player` with a mocked view (like START-06 for `GameSetupController`), and presses all three 
+buttons available in this phase.  It covers "the UI path from a button press to `Game`" listed under "Not
+covered here" in `docs/integration_test/F2-one-turn.md`.
+
+The game is set up with `Deck.createStandardDeck(new Random(0))`, and an
+Exploding Kitten is put on top of the draw pile with `insertAt`. After setup, a 2 player 
+game has 35 cards in the draw pile and every player holds a Defuse.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :x: |
