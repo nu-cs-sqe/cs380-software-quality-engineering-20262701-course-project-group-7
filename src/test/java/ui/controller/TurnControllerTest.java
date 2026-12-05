@@ -42,4 +42,10 @@ class TurnControllerTest {
     void isValidPositionReturnsTrueForOnlyPositionOfEmptyPile() {
         assertTrue(TurnController.isValidPosition("0", 0));
     }
+
+    // POS-07
+    @Test
+    void isValidPositionReturnsFalseForPositionPastBottomOfEmptyPile() {
+        assertFalse(TurnController.isValidPosition("1", 0));
+    }
 }
