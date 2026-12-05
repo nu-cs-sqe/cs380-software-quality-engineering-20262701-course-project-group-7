@@ -86,7 +86,7 @@ public class Deck {
         counts.put(CardType.HAIRY_POTATO_CAT, DEFAULT_COPIES);
         counts.put(CardType.BEARD_CAT, DEFAULT_COPIES);
         counts.put(CardType.RAINBOW_RALPHING_CAT, DEFAULT_COPIES);
-        counts.put(CardType.BURY, CUSTOM_CARD_COPIES);
+        counts.put(CardType.CONCEAL, CUSTOM_CARD_COPIES);
         counts.put(CardType.DUMPSTER_DIVE, CUSTOM_CARD_COPIES);
         counts.put(CardType.FLIP, CUSTOM_CARD_COPIES);
         counts.put(CardType.DR_YIJI, CUSTOM_CARD_COPIES);

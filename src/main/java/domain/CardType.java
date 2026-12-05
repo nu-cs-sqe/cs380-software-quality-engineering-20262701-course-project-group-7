@@ -13,7 +13,7 @@ public enum CardType {
     HAIRY_POTATO_CAT,
     BEARD_CAT,
     RAINBOW_RALPHING_CAT,
-    BURY,
+    CONCEAL,
     DUMPSTER_DIVE,
     FLIP,
     DR_YIJI,

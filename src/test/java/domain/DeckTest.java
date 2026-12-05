@@ -743,10 +743,10 @@ public class DeckTest {
 
     // BVA Method 6, TC9
     @Test
-    public void createStandardDeck_validRandom_contains1BuryCard() {
+    public void createStandardDeck_validRandom_contains1ConcealCard() {
         Deck deck = createStandardDeck();
 
-        assertEquals(1, deck.count(CardType.BURY));
+        assertEquals(1, deck.count(CardType.CONCEAL));
     }
 
     // BVA Method 6, TC10
