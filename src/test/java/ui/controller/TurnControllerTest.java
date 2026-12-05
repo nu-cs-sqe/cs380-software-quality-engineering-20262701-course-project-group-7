@@ -15,6 +15,8 @@ class TurnControllerTest {
 
     private static final ResourceBundle ENGLISH =
             ResourceBundle.getBundle("message", Locale.ENGLISH);
+    private static final ResourceBundle CHINESE =
+            ResourceBundle.getBundle("message", Locale.CHINESE);
 
     // POS-01
     @Test
@@ -108,6 +110,24 @@ class TurnControllerTest {
         EasyMock.replay(view, game);
 
         new TurnController(view, game, ENGLISH);
+
+        EasyMock.verify(view, game);
+    }
+
+    // CTRL-02
+    @Test
+    void constructorShowsTextInTheBundleChosenAtSetup() {
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(CHINESE);
+        view.showTurn("Ana");
+        EasyMock.replay(view, game);
+
+        new TurnController(view, game, CHINESE);
 
         EasyMock.verify(view, game);
     }
