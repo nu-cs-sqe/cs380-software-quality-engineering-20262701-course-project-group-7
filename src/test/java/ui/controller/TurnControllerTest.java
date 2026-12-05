@@ -48,4 +48,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForPositionPastBottomOfEmptyPile() {
         assertFalse(TurnController.isValidPosition("1", 0));
     }
+
+    // POS-08
+    @Test
+    void isValidPositionReturnsFalseForEmptyText() {
+        assertFalse(TurnController.isValidPosition("", 10));
+    }
 }
