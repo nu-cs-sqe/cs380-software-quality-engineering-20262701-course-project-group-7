@@ -51,16 +51,16 @@ Assumptions for the input checks:
 ## Handlers
 
 These cases use a mocked `GameSetupView` (EasyMock to check it's calling expected methods, strict where the order
-matters). The private handlers are reached by capturing the handler the
+matters) and a mocked `ScreenRouter`. The private handlers are reached by capturing the handler the
 constructor registers on the view and running it. "English text" and
 "Chinese text" mean the value of the key in `message.properties` and
 `message_zh.properties`.
 
-### Method under test: `GameSetupController(GameSetupView view, Random random)`
+### Method under test: `GameSetupController(GameSetupView view, Random random, ScreenRouter router)`
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | New controller with a mocked view | In order: `setOnLocaleChanged`, `setOnPlayerCountSelected`, `setOnStart`, then `updateText` with the English bundle (`setup.title` is "Exploding Kittens") | :white_check_mark: |
+| CTRL-01 | New controller with a mocked view | In order: `setOnLocaleChanged`, `setOnPlayerCountSelected`, `setOnStart`, `setOnBegin`, then `updateText` with the English bundle (`setup.title` is "Exploding Kittens") | :x: |
 
 ### Method under test: `handlePlayerCountSelected(int count)` (via `setOnPlayerCountSelected`)
 
@@ -90,3 +90,14 @@ constructor registers on the view and running it. "English text" and
 `handleStart()` step 5 (`Game.setup()` throws `IllegalStateException`) cannot
 be reached with a standard deck and a new `Game` on every Start, but should exist to notify the user instead of failing silently.
 So it has no test case. This causes coverage issues and is listed under README's Exceptions.
+
+### Method under test: `handleBegin()` (via `setOnBegin`)
+
+The Begin button is only shown with the player list, after a successful Start,
+so Begin is never pressed before a game is set up. These cases press Start with
+valid names first, then Begin.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| BEGIN-01 | English; Start pressed with `["Ana", "Ben"]`, then Begin | `router.showTurn` with the set-up game (players Ana and Ben, `isSetUp()` true) and the English bundle | :x: |
+| BEGIN-02 | Chinese selected; Start pressed with `["Ana", "Ben"]`, then Begin | `router.showTurn` with the Chinese bundle (`setup.title` is "爆炸猫") | :x: |
