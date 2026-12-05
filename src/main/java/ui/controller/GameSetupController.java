@@ -22,15 +22,18 @@ public class GameSetupController {
 
     private final GameSetupView view;
     private final Random random;
+    private final ScreenRouter router;
     private ResourceBundle bundle;
+    private Game game;
 
     public GameSetupController(GameSetupView view, Random random, ScreenRouter router) {
         this.view = view;
         this.random = random;
+        this.router = router;
         view.setOnLocaleChanged(this::handleLocaleChanged);
         view.setOnPlayerCountSelected(this::handlePlayerCountSelected);
         view.setOnStart(this::handleStart);
-        view.setOnBegin(() -> {});
+        view.setOnBegin(this::handleBegin);
         bundle = ResourceBundle.getBundle(BUNDLE_NAME, Locale.ENGLISH);
         view.updateText(bundle);
     }
@@ -76,9 +79,13 @@ public class GameSetupController {
         }
     }
 
+    private void handleBegin() {
+        router.showTurn(game, bundle);
+    }
+
     private void startGame(List<String> names) {
         try {
-            Game game = new Game(Deck.createStandardDeck(random), names);
+            game = new Game(Deck.createStandardDeck(random), names);
             game.setup();
             view.showPlayers(playerNames(game), game.getCurrentPlayer().getName());
         } catch (IllegalStateException e) {

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import domain.Game;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
@@ -344,5 +345,36 @@ class GameSetupControllerTest {
         startHandler.getValue().run();
 
         EasyMock.verify(view);
+    }
+
+    // BEGIN-01
+    @Test
+    void beginHandlerShowsTurnScreenWithSetUpGameInEnglish() {
+        GameSetupView view = EasyMock.createStrictMock(GameSetupView.class);
+        view.setOnLocaleChanged(EasyMock.anyObject());
+        view.setOnPlayerCountSelected(EasyMock.anyObject());
+        Capture<Runnable> startHandler = EasyMock.newCapture();
+        view.setOnStart(EasyMock.capture(startHandler));
+        Capture<Runnable> beginHandler = EasyMock.newCapture();
+        view.setOnBegin(EasyMock.capture(beginHandler));
+        view.updateText(EasyMock.anyObject());
+        EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ben"));
+        view.clearError();
+        view.showPlayers(List.of("Ana", "Ben"), "Ana");
+        ScreenRouter router = EasyMock.createMock(ScreenRouter.class);
+        Capture<Game> game = EasyMock.newCapture();
+        Capture<ResourceBundle> bundle = EasyMock.newCapture();
+        router.showTurn(EasyMock.capture(game), EasyMock.capture(bundle));
+        EasyMock.replay(view, router);
+        new GameSetupController(view, new Random(0), router);
+        startHandler.getValue().run();
+
+        beginHandler.getValue().run();
+
+        EasyMock.verify(view, router);
+        assertTrue(game.getValue().isSetUp());
+        assertEquals("Ana", game.getValue().getPlayers().get(0).getName());
+        assertEquals("Ben", game.getValue().getPlayers().get(1).getName());
+        assertEquals("Exploding Kittens", bundle.getValue().getString("setup.title"));
     }
 }
