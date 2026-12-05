@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import domain.CardType;
+import domain.DrawResult;
 import domain.Game;
 import domain.Player;
 import java.util.List;
@@ -189,6 +190,30 @@ class TurnControllerTest {
         new TurnController(view, game, ENGLISH);
 
         revealHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // DRAW-01
+    @Test
+    void drawThatAddsOneCardStartsNextPlayersTurn() {
+        Player ana = new Player("Ana");
+        Player ben = new Player("Ben");
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).andReturn(ben);
+        EasyMock.expect(game.drawCard()).andReturn(DrawResult.CARD_ADDED);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        Capture<Runnable> drawHandler = EasyMock.newCapture();
+        view.setOnDraw(EasyMock.capture(drawHandler));
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showTurn("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        drawHandler.getValue().run();
 
         EasyMock.verify(view, game);
     }

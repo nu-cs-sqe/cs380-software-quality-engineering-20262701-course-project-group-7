@@ -13,7 +13,7 @@ public class TurnController {
         this.view = view;
         this.game = game;
         view.setOnRevealHand(this::handleRevealHand);
-        view.setOnDraw(() -> {});
+        view.setOnDraw(this::handleDraw);
         view.setOnReinsert(() -> {});
         view.updateText(bundle);
         view.showTurn(game.getCurrentPlayer().getName());
@@ -30,5 +30,10 @@ public class TurnController {
 
     private void handleRevealHand() {
         view.showHand(game.getCurrentPlayer().getHand());
+    }
+
+    private void handleDraw() {
+        game.drawCard();
+        view.showTurn(game.getCurrentPlayer().getName());
     }
 }
