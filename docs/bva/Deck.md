@@ -42,10 +42,10 @@ each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | Deck [SKIP], `add(ATTACK, -1)` | throws IllegalArgumentException; size = 1; draw = SKIP | yes |
-| TC2 | empty deck, `add(ATTACK, 0)` | size = 0 | yes |
-| TC3 | empty deck, `add(ATTACK, 1)` | size = 1; draw = ATTACK | yes |
-| TC4 | Deck [SKIP], `add(DEFUSE, 3)` | size = 4; draws = SKIP, DEFUSE, DEFUSE, DEFUSE | yes |
+| TC1 | Deck [SKIP], `add(DR_YIJI, -1)` | throws IllegalArgumentException; size = 1; draw = SKIP | no |
+| TC2 | empty deck, `add(UNCLE_BOB, 0)` | size = 0 | no |
+| TC3 | empty deck, `add(CONCEAL, 1)` | size = 1; draw = CONCEAL | no |
+| TC4 | Deck [SKIP], `add(FLIP, 3)` | size = 4; draws = SKIP, FLIP, FLIP, FLIP | no |
 | TC5 | empty deck, `add(EXPLODING_KITTEN, 4)` | size = 4; count(EXPLODING_KITTEN) = 4 | yes |
 | TC6 | Deck [ATTACK], `add(DEFUSE, 6)` | size = 7; count(DEFUSE) = 6; first draw = ATTACK | yes |
 | TC7 | Deck [SKIP, FAVOR], `add(ATTACK, 4)` | size = 6; count(ATTACK) = 4; first draw = SKIP | yes |
@@ -53,7 +53,7 @@ each-choice
 | TC9 | Deck [CATTERMELON], `add(FAVOR, 4)` | size = 5; count(FAVOR) = 4; first draw = CATTERMELON | yes |
 | TC10 | Deck [DEFUSE, DEFUSE], `add(SHUFFLE, 4)` | size = 6; count(SHUFFLE) = 4; first draw = DEFUSE | yes |
 | TC11 | empty deck, `add(SEE_THE_FUTURE, 5)` | size = 5; count(SEE_THE_FUTURE) = 5 | yes |
-| TC12 | Deck [TACOCAT], `add(SEE_THE_FUTURE, 5)` | size = 6; count(SEE_THE_FUTURE) = 5; first draw = TACOCAT | yes |
+| TC12 | Deck [TACOCAT], `add(DUMPSTER_DIVE, 5)` | size = 6; count(DUMPSTER_DIVE) = 5; first draw = TACOCAT | no |
 | TC13 | Deck [ATTACK, SKIP, FAVOR], `add(TACOCAT, 4)` | size = 7; count(TACOCAT) = 4; first draw = ATTACK | yes |
 | TC14 | empty deck, `add(CATTERMELON, 4)` | size = 4; count(CATTERMELON) = 4 | yes |
 | TC15 | Deck [BEARD_CAT], `add(HAIRY_POTATO_CAT, 4)` | size = 5; count(HAIRY_POTATO_CAT) = 4; first draw = BEARD_CAT | yes |
@@ -100,13 +100,13 @@ each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | empty deck, `count(DEFUSE)` | 0 | yes |
-| TC2 | Deck [DEFUSE], `count(DEFUSE)` | 1 | yes |
+| TC1 | empty deck, `count(FLIP)` | 0 | no |
+| TC2 | Deck [CONCEAL], `count(CONCEAL)` | 1 | no |
 | TC3 | Deck [ATTACK, SKIP], `count(DEFUSE)` | 0 | yes |
-| TC4 | Deck [DEFUSE, ATTACK, SKIP], `count(DEFUSE)` | 1 | yes |
-| TC5 | Deck [ATTACK, SKIP, DEFUSE], `count(DEFUSE)` | 1 | yes |
+| TC4 | Deck [DR_YIJI, ATTACK, SKIP], `count(DR_YIJI)` | 1 | no |
+| TC5 | Deck [ATTACK, SKIP, UNCLE_BOB], `count(UNCLE_BOB)` | 1 | no |
 | TC6 | Deck [DEFUSE, ATTACK, DEFUSE], `count(DEFUSE)` | 2 | yes |
-| TC7 | Deck [DEFUSE, DEFUSE, DEFUSE], `count(DEFUSE)` | 3 | yes |
+| TC7 | Deck [DUMPSTER_DIVE, DUMPSTER_DIVE, DUMPSTER_DIVE], `count(DUMPSTER_DIVE)` | 3 | no |
 | TC8 | Deck [EXPLODING_KITTEN, DEFUSE], `count(EXPLODING_KITTEN)` | 1 | yes |
 | TC9 | Deck [ATTACK, DEFUSE, DEFUSE], `count(DEFUSE)` | 2 | yes |
 | TC10 | Deck [ATTACK], `count(ATTACK)` | 1 | yes |
@@ -136,15 +136,15 @@ each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | empty deck, `removeAll(DEFUSE)` | 0; size = 0 | yes |
-| TC2 | Deck [DEFUSE], `removeAll(DEFUSE)` | 1; size = 0 | yes |
+| TC1 | empty deck, `removeAll(FLIP)` | 0; size = 0 | no |
+| TC2 | Deck [CONCEAL], `removeAll(CONCEAL)` | 1; size = 0 | no |
 | TC3 | Deck [ATTACK, SKIP], `removeAll(DEFUSE)` | 0; draws = ATTACK, SKIP | yes |
-| TC4 | Deck [DEFUSE, ATTACK, SKIP], `removeAll(DEFUSE)` | 1; draws = ATTACK, SKIP | yes |
-| TC5 | Deck [ATTACK, SKIP, DEFUSE], `removeAll(DEFUSE)` | 1; draws = ATTACK, SKIP | yes |
+| TC4 | Deck [DR_YIJI, ATTACK, SKIP], `removeAll(DR_YIJI)` | 1; draws = ATTACK, SKIP | no |
+| TC5 | Deck [ATTACK, SKIP, UNCLE_BOB], `removeAll(UNCLE_BOB)` | 1; draws = ATTACK, SKIP | no |
 | TC6 | Deck [DEFUSE, ATTACK, DEFUSE, SKIP, DEFUSE], `removeAll(DEFUSE)` | 3; draws = ATTACK, SKIP | yes |
 | TC7 | Deck [ATTACK, DEFUSE, DEFUSE, SKIP], `removeAll(DEFUSE)` | 2; draws = ATTACK, SKIP | yes |
 | TC8 | Deck [DEFUSE, DEFUSE, ATTACK], `removeAll(DEFUSE)` | 2; draws = ATTACK | yes |
-| TC9 | Deck [DEFUSE, DEFUSE], `removeAll(DEFUSE)` | 2; size = 0 | yes |
+| TC9 | Deck [DUMPSTER_DIVE, DUMPSTER_DIVE], `removeAll(DUMPSTER_DIVE)` | 2; size = 0 | no |
 | TC10 | Deck [EXPLODING_KITTEN, DEFUSE], `removeAll(EXPLODING_KITTEN)` | 1; draws = DEFUSE | yes |
 | TC11 | Deck [DEFUSE, ATTACK, DEFUSE], `removeAll(DEFUSE)` | 2; draws = ATTACK | yes |
 | TC12 | Deck [ATTACK], `removeAll(ATTACK)` | 1; size = 0 | yes |
