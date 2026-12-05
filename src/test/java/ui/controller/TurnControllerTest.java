@@ -30,4 +30,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForNegativePosition() {
         assertFalse(TurnController.isValidPosition("-1", 10));
     }
+
+    // POS-05
+    @Test
+    void isValidPositionReturnsFalseForPositionPastBottomOfPile() {
+        assertFalse(TurnController.isValidPosition("11", 10));
+    }
 }
