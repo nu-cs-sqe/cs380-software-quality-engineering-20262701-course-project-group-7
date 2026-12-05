@@ -16,9 +16,9 @@ public class TurnController {
         this.game = game;
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
-        view.setOnReinsert(() -> {});
+        view.setOnReinsert(this::handleReinsert);
         view.updateText(bundle);
-        view.showTurn(game.getCurrentPlayer().getName());
+        showCurrentPlayersTurn();
     }
 
     public static boolean isValidPosition(String text, int drawPileSize) {
@@ -44,10 +44,21 @@ public class TurnController {
             if (game.isGameOver()) {
                 view.showWinner(game.getWinner().getName());
             } else {
-                view.showTurn(game.getCurrentPlayer().getName());
+                showCurrentPlayersTurn();
             }
         } else {
-            view.showTurn(game.getCurrentPlayer().getName());
+            showCurrentPlayersTurn();
         }
+    }
+
+    private void handleReinsert() {
+        String text = view.getEnteredPosition();
+        view.clearError();
+        game.reinsertExplodingKitten(Integer.parseInt(text));
+        showCurrentPlayersTurn();
+    }
+
+    private void showCurrentPlayersTurn() {
+        view.showTurn(game.getCurrentPlayer().getName());
     }
 }

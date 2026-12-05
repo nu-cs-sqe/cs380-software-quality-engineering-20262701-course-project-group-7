@@ -294,4 +294,31 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // REINSERT-01
+    @Test
+    void reinsertAtTopReinsertsKittenThenStartsNextTurn() {
+        Player ana = new Player("Ana");
+        Player ben = new Player("Ben");
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        game.reinsertExplodingKitten(0);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ben);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        Capture<Runnable> reinsertHandler = EasyMock.newCapture();
+        view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getEnteredPosition()).andReturn("0");
+        view.clearError();
+        view.showTurn("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        reinsertHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }
