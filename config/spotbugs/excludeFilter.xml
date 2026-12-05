@@ -19,7 +19,10 @@
 
     <!-- JavaFX views have to hand their root node to the Scene, so getRoot() returns the internal layout on purpose. -->
     <Match>
-        <Class name="ui.view.GameSetupView"/>
+        <Or>
+            <Class name="ui.view.GameSetupView"/>
+            <Class name="ui.view.TurnView"/>
+        </Or>
         <Method name="getRoot"/>
         <Bug pattern="EI_EXPOSE_REP"/>
     </Match>
