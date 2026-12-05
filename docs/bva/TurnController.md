@@ -47,3 +47,21 @@ Assumptions for the input check:
 | POS-11 | `"2.5"`, 10 (decimal) | `false` | :white_check_mark: |
 | POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :white_check_mark: |
 | POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :white_check_mark: |
+
+## Handlers
+
+These cases use a mocked `TurnView` (EasyMock, strict where the order matters)
+and a mocked `Game`, to check that the controller calls the expected methods.
+The private handlers are reached by capturing the handler the constructor
+registers on the view and running it. `Player`s are real objects (e.g.
+`new Player("Ana")`) returned by the mocked `Game` since we only need it for data, not behavior.
+
+### Method under test: `TurnController(TurnView view, Game game, ResourceBundle bundle)`
+
+The view needs the bundle before it can show any text, so the constructor
+passes it to `updateText` before starting the first turn.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
+| CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :x: |
