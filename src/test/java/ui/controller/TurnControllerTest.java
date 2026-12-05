@@ -3,10 +3,13 @@ package ui.controller;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import domain.CardType;
 import domain.Game;
 import domain.Player;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import org.easymock.Capture;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 import ui.view.TurnView;
@@ -128,6 +131,38 @@ class TurnControllerTest {
         EasyMock.replay(view, game);
 
         new TurnController(view, game, CHINESE);
+
+        EasyMock.verify(view, game);
+    }
+
+    // REVEAL-01
+    @Test
+    void revealHandShowsCurrentPlayersWholeHandInOrder() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.DEFUSE);
+        ana.addToHand(CardType.TACOCAT);
+        ana.addToHand(CardType.TACOCAT);
+        ana.addToHand(CardType.ATTACK);
+        ana.addToHand(CardType.SKIP);
+        ana.addToHand(CardType.FAVOR);
+        ana.addToHand(CardType.SHUFFLE);
+        ana.addToHand(CardType.FLIP);
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana).times(2);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        Capture<Runnable> revealHandler = EasyMock.newCapture();
+        view.setOnRevealHand(EasyMock.capture(revealHandler));
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showHand(List.of(CardType.DEFUSE, CardType.TACOCAT, CardType.TACOCAT,
+                CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
+                CardType.FLIP));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        revealHandler.getValue().run();
 
         EasyMock.verify(view, game);
     }

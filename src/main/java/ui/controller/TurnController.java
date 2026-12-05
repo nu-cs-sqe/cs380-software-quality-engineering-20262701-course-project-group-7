@@ -6,8 +6,13 @@ import ui.view.TurnView;
 
 public class TurnController {
 
+    private final TurnView view;
+    private final Game game;
+
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
-        view.setOnRevealHand(() -> {});
+        this.view = view;
+        this.game = game;
+        view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(() -> {});
         view.setOnReinsert(() -> {});
         view.updateText(bundle);
@@ -21,5 +26,9 @@ public class TurnController {
         } catch (NumberFormatException e) {
             return false;
         }
+    }
+
+    private void handleRevealHand() {
+        view.showHand(game.getCurrentPlayer().getHand());
     }
 }

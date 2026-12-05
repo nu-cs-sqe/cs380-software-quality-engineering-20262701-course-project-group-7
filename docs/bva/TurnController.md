@@ -75,5 +75,5 @@ it only checks whose hand is shown.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| REVEAL-01 | Current player Ana holds `[DEFUSE, TACOCAT, TACOCAT, ATTACK, SKIP, FAVOR, SHUFFLE, FLIP]` (8 cards after setup, with a duplicate) | `showHand` with that hand, in the same order | :x: |
+| REVEAL-01 | Current player Ana holds `[DEFUSE, TACOCAT, TACOCAT, ATTACK, SKIP, FAVOR, SHUFFLE, FLIP]` (8 cards after setup, with a duplicate) | `showHand` with that hand, in the same order | :white_check_mark: |
 | REVEAL-02 | Ana and Ben are players; Ben is the current player and holds `[DEFUSE, BEARD_CAT]`, Ana holds `[SKIP]` | `showHand([DEFUSE, BEARD_CAT])`; the current player's hand is shown, not another player's | :x: |
