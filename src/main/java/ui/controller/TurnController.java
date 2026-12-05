@@ -1,5 +1,6 @@
 package ui.controller;
 
+import domain.DrawResult;
 import domain.Game;
 import java.util.ResourceBundle;
 import ui.view.TurnView;
@@ -33,7 +34,11 @@ public class TurnController {
     }
 
     private void handleDraw() {
-        game.drawCard();
-        view.showTurn(game.getCurrentPlayer().getName());
+        DrawResult result = game.drawCard();
+        if (result == DrawResult.DEFUSE_NEEDED) {
+            view.showReinsertPrompt(game.getDrawPileSize());
+        } else {
+            view.showTurn(game.getCurrentPlayer().getName());
+        }
     }
 }

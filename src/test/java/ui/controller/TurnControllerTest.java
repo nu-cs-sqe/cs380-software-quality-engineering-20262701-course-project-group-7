@@ -217,4 +217,27 @@ class TurnControllerTest {
 
         EasyMock.verify(view, game);
     }
+
+    // DRAW-02
+    @Test
+    void drawThatNeedsDefuseShowsReinsertPrompt() {
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.drawCard()).andReturn(DrawResult.DEFUSE_NEEDED);
+        EasyMock.expect(game.getDrawPileSize()).andReturn(20);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        Capture<Runnable> drawHandler = EasyMock.newCapture();
+        view.setOnDraw(EasyMock.capture(drawHandler));
+        view.setOnReinsert(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        view.showReinsertPrompt(20);
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        drawHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
 }
