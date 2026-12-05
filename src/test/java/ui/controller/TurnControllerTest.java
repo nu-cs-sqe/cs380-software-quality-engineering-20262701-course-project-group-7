@@ -60,4 +60,10 @@ class TurnControllerTest {
     void isValidPositionReturnsFalseForBlankText() {
         assertFalse(TurnController.isValidPosition(" ", 10));
     }
+
+    // POS-10
+    @Test
+    void isValidPositionReturnsFalseForNonNumericText() {
+        assertFalse(TurnController.isValidPosition("abc", 10));
+    }
 }
