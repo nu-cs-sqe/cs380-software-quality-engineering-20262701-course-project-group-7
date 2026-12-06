@@ -53,10 +53,13 @@ Every other case is its own test method, since each flow checks different result
 
 ## Not covered here
 
+These are covered by the `TurnController` tests (`docs/bva/TurnController.md`):
+
 - **Main flow steps 1 to 4** (announcing the player, Show Hand, prompting to
-  draw) only involve `TurnController` and `TurnView`, so they will be covered by
-  the `TurnController` unit tests.
+  draw) only involve `TurnController` and `TurnView`, so they are covered by
+  CTRL-01, CTRL-02, REVEAL-01 and REVEAL-02.
 - **Alternative flow 7.c** (invalid insertion position) is validated by
-  `TurnController.isValidPosition`, so it will be covered by that method's unit tests.
-- **The UI path from a button press to `Game`** will be covered by a `TurnController`
-  test that uses the real `Game`, `Deck` and `Player` with a mocked view.
+  `TurnController.isValidPosition`, so it is covered by POS-01 to POS-13, and
+  the error and new prompt by REINSERT-03 to REINSERT-05.
+- **The UI path from a button press to `Game`** is covered by FLOW-01, which uses
+  the real `Game`, `Deck` and `Player` with a mocked view.
