@@ -7,14 +7,14 @@ before drawing, and the cards they are designed for.
 The cards in this phase are the 12 Original Edition card types other than Nope
 and the 5 invented card types. Exploding Kitten and Defuse were implemented in
 the One Turn phase; this phase adds the other 10 Original Edition cards, the 3
-invented cards and the invented win condition (Section 9).
+invented cards and the invented win condition (Section 8).
 
 ## 1. Deck for this game
 
 The game uses the Original Edition deck with **Nope removed**. The 5 Nope cards
 are replaced by 5 invented cards, so the deck keeps 56 cards and the setup
 phase is unchanged. `CardType`, `Deck.createStandardDeck` and rule 1 of
-`game-setup-phase.md` are updated to this deck by issue #59, before this phase.
+`game-setup-phase.md` were updated to this deck by #62, before this phase.
 
 | Card | `CardType` | Count | Phase |
 |------|------------|-------|-------|
@@ -46,7 +46,7 @@ The Original Edition cards follow the rules linked in
 `docs/requirements/game-rules.md`, except that the Special Combos of those
 rules (two of any matching cards, three of a kind, five different cards) are
 not part of this game: the only pairs are two cat cards of the same type, and
-Dr. Yiji with Uncle Bob. The invented cards are described in Section 9.
+Dr. Yiji with Uncle Bob. The invented cards are described in Section 8.
 
 | Card | Effect when played |
 |------|--------------------|
@@ -64,8 +64,8 @@ Dr. Yiji with Uncle Bob. The invented cards are described in Section 9.
 Exploding Kitten and Defuse cannot be played with Play. A Defuse is only used
 when the player draws an Exploding Kitten, as in the One Turn phase: the
 System discards it and asks where to reinsert the Exploding Kitten. The
-reinsert prompt tells the player that they drew an Exploding Kitten and that
-a Defuse was used (Section 7.1).
+reinsert prompt already tells the player that they drew an Exploding Kitten
+and that a Defuse was used (One Turn phase).
 Favor and cat pairs cannot be played when every other remaining player has an
 empty hand: the player is told there is no target, and the cards stay in the
 hand.
@@ -80,153 +80,88 @@ applied.
 
 ## 3. Capabilities and the cards that need them
 
-Following the One Turn design, every new method exists because a card needs it.
+`Game` keeps the game state (players, turns, draw pile, discard pile) and
+offers a small set of general operations on it. They are named by what they do
+to the state, not by the card that uses them, so `Game` has no method per card.
+Each card's rule (how many cards See the Future shows, which positions Conceal
+and Flip move, how many turns Attack gives, which card Dumpster Dive takes) is
+in that card's own class, which combines these operations.
 
-| Capability | Method | Class | Needed by |
-|------------|--------|-------|-----------|
-| Take more than one turn | `getTurnsRemaining()`, `endTurn()` *(changed)*, `eliminate(Player)` *(changed)*, `attackNextPlayer()` | `Game` | Attack |
-| End a turn without drawing | `endTurn()` (exists) | `Game` | Skip |
-| Look at the top cards | `peekTop(int)` | `Deck` | See the Future |
+| Capability | Method | Class | Used by |
+|------------|--------|-------|---------|
+| Discard a played card | `discardFromHand(CardType)` (exists, made public) | `Game` | every played card |
+| End one turn without drawing | `endTurn()` *(changed)* | `Game` | Skip |
+| Give the next player several turns | `getTurnsOwed()`, `giveTurnsToNextPlayer(int)`, `endTurn()` *(changed)*, `eliminate(Player)` *(changed)* | `Game` | Attack |
+| Look at the top cards of the draw pile | `peekTop(int)` | `Deck` | See the Future |
 | | `peekDrawPile(int)` | `Game` | See the Future |
 | Shuffle the draw pile | `shuffle()` (exists) | `Deck` | Shuffle |
 | | `shuffleDrawPile()` | `Game` | Shuffle |
-| Take a chosen card from a hand | `takeCardFrom(Player, CardType)` | `Game` | Favor |
-| Take a random card from a hand | `removeCardAt(int)` | `Player` | cat pairs |
-| | `Game(Deck, List<String>, Random)` *(changed)*, `takeRandomCard(Player)` | `Game` | cat pairs |
-| Move the top card to the bottom | `moveTopToBottom()` | `Deck` | Conceal |
-| | `moveTopDrawCardToBottom()` | `Game` | Conceal |
-| Swap the top two cards | `swapTopTwo()` | `Deck` | Flip |
-| | `swapTopTwoDrawCards()` | `Game` | Flip |
-| Take a card back from the discard pile | `remove(CardType)` | `DiscardPile` | Dumpster Dive |
-| | `isInDiscardPile(CardType)`, `takeFromDiscardPile(CardType)` | `Game` | Dumpster Dive |
-| Win before the other players are eliminated | `winGame()` | `Game` | Dr. Yiji and Uncle Bob |
-| Discard a played card | `discardFromHand(CardType)` (exists, made public) | `Game` | every played card |
-| Play each card | `play(...)` | one class per card (Section 5.5) | one card each |
+| Move a card within the draw pile | `moveCard(int, int)` | `Deck` | Conceal, Flip |
+| | `moveDrawPileCard(int, int)`, `getDrawPileSize()` (exists) | `Game` | Conceal, Flip |
+| Take a chosen card from another player | `takeCardFrom(Player, CardType)` | `Game` | Favor |
+| Take a random card from another player | `Game(Deck, List<String>, Random)` *(changed)*, `takeRandomCardFrom(Player)` | `Game` | cat pairs |
+| Take a card from the discard pile | `remove(CardType)` | `DiscardPile` | Dumpster Dive |
+| | `takeFromDiscardPile(CardType)` | `Game` | Dumpster Dive |
+| End the game with the current player as winner | `winGame()` | `Game` | Dr. Yiji and Uncle Bob |
+| Play each card | `play(...)` | one class per card (Section 4.4) | one card each |
 
 Each card's effect is its own class in package `domain`, so each class has one
 responsibility and each team member owns their card's class, test class and
-BVA file. `Game` keeps the game state (players, turns, draw pile, discard pile)
-and offers the small public operations above; the card classes change the
-state only through them. `Game` does not hand out its `Deck` or `DiscardPile`,
-and the card classes do not call methods on objects they get from `Game`
-(Law of Demeter, *Clean Code* Ch. 6). A card class only calls methods on the
-`Game` it holds and reads the players it receives as parameters.
+BVA file. The card classes change the game state only through the operations
+above. `Game` does not hand out its `Deck` or `DiscardPile`, and the card
+classes do not call methods on objects they get from `Game` (Law of Demeter,
+*Clean Code* Ch. 6). A card class only calls methods on the `Game` it holds and
+reads the players it receives as parameters.
 
-## 4. Work order and ownership
+## 4. Classes
 
-The card PRs are developed in parallel, so everything two or more PRs need is
-merged first, and each card PR only adds its own methods and classes.
+`CardType` and `Deck.createStandardDeck` were updated to the deck in Section 1
+by #62. This phase does not change them, and `Player` needs no new methods:
+`removeFromHand`, `addToHand`, `getHand` and `getHandSize` already exist.
 
-| Order | Work | Contents |
-|-------|------|----------|
-| 1 | One Turn phase UI | `TurnView`, `TurnController` and `ScreenRouter` from `one-turn-design.md`, Section 5 and 6. This phase changes them, so they must be merged first. |
-| 2 | Issue #59 | `CardType` and `Deck.createStandardDeck` with the deck in Section 1, and rule 1 of `game-setup-phase.md`. |
-| 3 | Shared `Game` PR | `discardFromHand` made public, so every card class can discard the played card. |
-| 4 | Shared UI PR | The Play button and card selection (`setOnPlayCard`, `getSelectedCards`), `isPlayable`, `availableTargets`, and the checks in `handlePlayCard` that show an error for a selection that cannot be played or has no target; the `showReinsertPrompt` change (Section 7.1). |
-| 5 | One PR per card | The card's class, test class and BVA file; the `Deck`, `Player`, `DiscardPile` and `Game` methods only that card needs (Section 3); the card's branch in `handlePlayCard`, its private methods in `TurnController` and the `TurnView` methods only that card needs. |
-
-The shared PRs follow the same BVA and TDD rules as the card PRs. The team
-names one owner for each shared PR before it starts.
-
-Each field and method is added by the first PR whose tests need it, never
-earlier. A field nothing reads yet, or an empty method waiting for a later PR,
-cannot be driven by a failing test (code style standards, Section 3) and is
-unused code (Section 4).
-
-The cat pairs PR changes the `Game` constructor to take a `Random` and updates
-every `new Game(...)` call: `GameSetupController` passes the `Random` it
-already has, and the tests pass a mocked `Random`. The other PRs rebase on it
-once it is merged.
-
-The methods each card PR adds:
-
-| Card PR | Methods |
-|---------|---------|
-| Attack | The fields `turnsRemaining` and `isUnderAttack`, `Game.attackNextPlayer`, `Game.getTurnsRemaining`, the `endTurn` and `eliminate` changes; `TurnController.startTurn` and the `handleDraw` and `handleReinsert` changes; `TurnView.showTurnsRemaining` |
-| Skip | No new `Game` methods: `SkipCard` calls the existing `endTurn()`, which also handles attacked turns once the Attack PR is merged |
-| See the Future | `Deck.peekTop`, `Game.peekDrawPile`, `TurnView.showFuture` |
-| Shuffle | `Game.shuffleDrawPile` |
-| Favor | `Game.takeCardFrom`, the pass and give prompts of `TurnView` and their handlers |
-| Cat pairs | `Player.removeCardAt`, the `Random` in the `Game` constructor, `Game.takeRandomCard`, the steal prompt of `TurnView` and its handler |
-| Conceal | `Deck.moveTopToBottom`, `Game.moveTopDrawCardToBottom` |
-| Flip | `Deck.swapTopTwo`, `Game.swapTopTwoDrawCards` |
-| Dumpster Dive | `DiscardPile.remove`, `Game.isInDiscardPile`, `Game.takeFromDiscardPile` |
-| Dr. Yiji and Uncle Bob | `Game.winGame` |
-
-Some methods are needed by more than one card PR. `showReceivedCard` is used
-by Favor, cat pairs and Dumpster Dive. The target prompt (`showTargetPrompt`,
-`setOnTargetChosen`, `getChosenTarget`, `handleTargetChosen` and
-`chosenTarget`) is used by Favor and cat pairs. Each is added by the first of
-these PRs to be merged, and the others rebase on it.
-
-## 5. Classes
-
-`CardType` and `Deck.createStandardDeck` are updated to the deck in Section 1
-by issue #59. This phase does not change them.
-
-### 5.1 `Deck` (additions)
+### 4.1 `Deck` (additions)
 
 | Member | Description |
 |--------|-------------|
 | `+ List<CardType> peekTop(int count)` | Returns the top `count` cards, top first, without removing them; fewer if the deck has fewer cards. Unmodifiable copy. |
-| `+ void moveTopToBottom()` | Moves the top card to the bottom; the other cards keep their order. Does nothing if the deck has fewer than 2 cards. |
-| `+ void swapTopTwo()` | Swaps the top two cards. Does nothing if the deck has fewer than 2 cards. |
+| `+ void moveCard(int from, int to)` | Removes the card at position `from` (0 is the top) and inserts it at position `to` of the remaining cards; the other cards keep their order. Callers only pass positions from 0 to `size() - 1`. |
 
-### 5.2 `Player` (additions)
-
-| Member | Description |
-|--------|-------------|
-| `+ CardType removeCardAt(int index)` | Removes and returns the card at `index` in the hand. `Game` only passes an index from 0 to `getHandSize() - 1`. |
-
-### 5.3 `DiscardPile` (additions)
+### 4.2 `DiscardPile` (additions)
 
 | Member | Description |
 |--------|-------------|
-| `+ void remove(CardType card)` | Removes one copy of `card`. The caller only calls it when the pile holds `card`. |
+| `+ boolean remove(CardType card)` | Removes one copy of `card` and returns true, or returns false if the pile has no `card`. |
 
-### 5.4 `Game` (additions and changes)
+### 4.3 `Game` (additions and changes)
 
 | Member | Description |
 |--------|-------------|
 | `- final Random random` | Injected for picking the card a cat pair takes, so tests can pass an EasyMock mock of `Random`. |
-| `+ Game(Deck deck, List<String> playerNames, Random random)` *(changed)* | As before, and stores `random`. Storing a parameter adds no logic, so the change adds no BVA or tests. |
-| `- int turnsRemaining` | Turns the current player still has to take, including the current one; 1 after setup. |
-| `- static final int ATTACK_TURNS = 2` | Turns an Attack gives the next player. |
-| `- boolean isUnderAttack` | True while the current player is taking turns given by an Attack, including the last of them; false after setup. Needed because `turnsRemaining` is 1 both on a normal turn and on the last attacked turn. Read only by `attackNextPlayer()`. |
-| `+ int getTurnsRemaining()` | Returns `turnsRemaining`. |
-| `+ void endTurn()` *(changed)* | If `turnsRemaining` is more than 1, decrements it and the same player continues; otherwise passes the turn to the next remaining player with 1 turn and `isUnderAttack` false. |
-| `+ void attackNextPlayer()` | Passes the turn to the next remaining player, who takes `ATTACK_TURNS` turns, plus the current player's `turnsRemaining` if `isUnderAttack` is true. The next player has `isUnderAttack` true. |
-| `+ void eliminate(Player player)` *(changed)* | As before; the next player starts with 1 turn and `isUnderAttack` false. |
+| `+ Game(Deck deck, List<String> playerNames, Random random)` *(changed)* | As before, and stores `random`. Storing a parameter adds no logic, so the change adds no BVA or tests. Every `new Game(...)` call is updated: `GameSetupController` passes the `Random` it already has, and the tests pass a mocked `Random`. |
+| `- int turnsOwed` | Turns the current player was given by another player and has not finished, including the current one; 0 on a normal turn and after setup. |
+| `+ int getTurnsOwed()` | Returns `turnsOwed`. |
+| `+ void endTurn()` *(changed)* | If `turnsOwed` is more than 1, decrements it and the same player continues; otherwise passes the turn to the next remaining player with `turnsOwed` 0. |
+| `+ void giveTurnsToNextPlayer(int turns)` | Ends all of the current player's turns and passes the turn to the next remaining player with `turnsOwed` set to `turns`. |
+| `+ void eliminate(Player player)` *(changed)* | As before; the next player starts with `turnsOwed` 0. |
 | `+ void discardFromHand(CardType card)` *(changed)* | As before (removes `card` from the current player's hand and adds it to the discard pile), now public: the card classes are in `domain`, but `TurnControllerTest` (package `ui.controller`) must expect the calls they make on a mocked `Game`. |
-| `+ void shuffleDrawPile()` | Shuffles the draw pile with `Deck.shuffle()`. |
+| `+ void shuffleDrawPile()` | Calls `deck.shuffle()`. |
 | `+ List<CardType> peekDrawPile(int count)` | Returns `deck.peekTop(count)`. |
+| `+ void moveDrawPileCard(int from, int to)` | Calls `deck.moveCard(from, to)`. |
 | `+ void takeCardFrom(Player target, CardType card)` | Removes one `card` from `target`'s hand and adds it to the current player's hand. |
-| `+ CardType takeRandomCard(Player target)` | Removes the card at `random.nextInt(target.getHandSize())` from `target`'s hand with `removeCardAt`, adds it to the current player's hand and returns it. |
-| `+ void moveTopDrawCardToBottom()` | Calls `deck.moveTopToBottom()`. |
-| `+ void swapTopTwoDrawCards()` | Calls `deck.swapTopTwo()`. |
-| `+ boolean isInDiscardPile(CardType card)` | True if the discard pile holds at least one `card`. |
-| `+ void takeFromDiscardPile(CardType card)` | Removes one `card` from the discard pile and adds it to the current player's hand. Only called when `isInDiscardPile(card)` is true. |
+| `+ CardType takeRandomCardFrom(Player target)` | Picks the card at `random.nextInt(target.getHandSize())` in `target`'s hand, moves it with `takeCardFrom` and returns it. |
+| `+ boolean takeFromDiscardPile(CardType card)` | If the discard pile has a `card`, removes one and adds it to the current player's hand and returns true; otherwise returns false and nothing changes. |
 | `+ void winGame()` | Removes every other player from the remaining players, so the current player is the only one left. `isGameOver()` and `getWinner()` do not change: they already report the end of the game and the winner when one player remains. |
 
-The BVA of `Game.endTurn` includes the case where `turnsRemaining` is 1 and
-`isUnderAttack` is true: the turn passes to the next player, who has 1 turn and
-`isUnderAttack` false.
-
-The BVA of `Game.attackNextPlayer` includes at least these cases for the
-number of turns the next player takes:
-
-| Current player | `isUnderAttack` | `turnsRemaining` | Next player's turns |
-|----------------|-----------------|------------------|---------------------|
-| Normal turn | false | 1 | 2 |
-| First of 2 attacked turns | true | 2 | 4 |
-| Second of 2 attacked turns | true | 1 | 3 |
-| First of 4 attacked turns | true | 4 | 6 |
+`turnsOwed` is 0 on a normal turn instead of 1 so that the last turn given by
+an Attack (1 owed) can be told apart from a normal turn (0 owed), as the
+Attack rule needs (Section 2). The BVA of `Game.endTurn` includes `turnsOwed`
+0, 1 and 2.
 
 The draw pile always holds at least one Exploding Kitten while two or more
 players remain (one fewer than the remaining players), so it is never empty
 while the game is not over.
 
-### 5.5 Card classes (package `domain`)
+### 4.4 Card classes (package `domain`)
 
 Each class takes the `Game` in a simple constructor (no BVA or tests, per the
 code style standards) and has one `play` method with the inputs its card needs.
@@ -240,16 +175,29 @@ current player.
 
 | Class | Members | Effect of `play` |
 |-------|---------|------------------|
-| `AttackCard` | `+ AttackCard(Game game)`; `+ void play()` | Discards an `ATTACK` and calls `game.attackNextPlayer()`. |
+| `AttackCard` | `- static final int ATTACK_TURNS = 2`; `+ AttackCard(Game game)`; `+ void play()` | Discards an `ATTACK` and calls `game.giveTurnsToNextPlayer(game.getTurnsOwed() + ATTACK_TURNS)`. |
 | `SkipCard` | `+ SkipCard(Game game)`; `+ void play()` | Discards a `SKIP` and calls `game.endTurn()`. |
 | `FavorCard` | `+ FavorCard(Game game)`; `+ void play(Player target, CardType card)` | Discards a `FAVOR` and calls `game.takeCardFrom(target, card)`. `card` is the card `target` chose in the UI. |
 | `ShuffleCard` | `+ ShuffleCard(Game game)`; `+ void play()` | Discards a `SHUFFLE` and calls `game.shuffleDrawPile()`. |
 | `SeeTheFutureCard` | `- static final int SEE_THE_FUTURE_COUNT = 3`; `+ SeeTheFutureCard(Game game)`; `+ List<CardType> play()` | Discards a `SEE_THE_FUTURE` and returns `game.peekDrawPile(SEE_THE_FUTURE_COUNT)`. |
-| `CatPairCard` | `+ CatPairCard(Game game)`; `+ CardType play(CardType cat, Player target)` | Discards two cards of `cat` and returns `game.takeRandomCard(target)`, so the UI can show what was taken. One class serves all 5 cat types. |
-| `ConcealCard` | `+ ConcealCard(Game game)`; `+ void play()` | Discards a `CONCEAL` and calls `game.moveTopDrawCardToBottom()`. |
-| `FlipCard` | `+ FlipCard(Game game)`; `+ void play()` | Discards a `FLIP` and calls `game.swapTopTwoDrawCards()`. |
-| `DumpsterDiveCard` | `+ DumpsterDiveCard(Game game)`; `+ boolean play()` | Discards a `DUMPSTER_DIVE`. If `game.isInDiscardPile(DEFUSE)`, calls `game.takeFromDiscardPile(DEFUSE)` and returns true; otherwise returns false, so the UI only shows a received card when there is one. |
+| `CatPairCard` | `+ CatPairCard(Game game)`; `+ CardType play(CardType cat, Player target)` | Discards two cards of `cat` and returns `game.takeRandomCardFrom(target)`, so the UI can show what was taken. One class serves all 5 cat types. |
+| `ConcealCard` | `+ ConcealCard(Game game)`; `+ void play()` | Discards a `CONCEAL`. If the draw pile has at least 2 cards, calls `game.moveDrawPileCard(0, game.getDrawPileSize() - 1)`, which moves the top card to the bottom; otherwise does nothing more. |
+| `FlipCard` | `+ FlipCard(Game game)`; `+ void play()` | Discards a `FLIP`. If the draw pile has at least 2 cards, calls `game.moveDrawPileCard(0, 1)`, which swaps the top two cards; otherwise does nothing more. |
+| `DumpsterDiveCard` | `+ DumpsterDiveCard(Game game)`; `+ boolean play()` | Discards a `DUMPSTER_DIVE` and returns `game.takeFromDiscardPile(DEFUSE)`, so the UI only shows a received card when a Defuse was taken. |
 | `WinPairCard` | `+ WinPairCard(Game game)`; `+ void play()` | Discards a `DR_YIJI` and an `UNCLE_BOB` and calls `game.winGame()`. |
+
+The BVA of `AttackCard.play` includes at least these cases for the number of
+turns the next player is given:
+
+| Current player | `getTurnsOwed()` | Next player's turns |
+|----------------|------------------|---------------------|
+| Normal turn | 0 | 2 |
+| First of 2 attacked turns | 2 | 4 |
+| Second of 2 attacked turns | 1 | 3 |
+| First of 4 attacked turns | 4 | 6 |
+
+The BVA of `ConcealCard.play` and `FlipCard.play` includes draw piles of 0, 1,
+2 and more than 2 cards.
 
 As in the One Turn phase, the card classes trust their only caller,
 `TurnController`, to call `play` only when it is valid: the current player
@@ -257,7 +205,7 @@ holds the card (two of the same cat for `CatPairCard`, Dr. Yiji and Uncle Bob
 for `WinPairCard`), `target` is another remaining player with at least one
 card, and `card` is in `target`'s hand.
 
-## 6. Playing a card
+## 5. Playing a card
 
 | Step | Action |
 |------|--------|
@@ -266,7 +214,7 @@ card, and `card` is in `target`'s hand.
 | 3 | Cards with no extra input are played right away, for example `new AttackCard(game).play()`: Attack, Skip, Shuffle, See the Future, Conceal, Flip, Dumpster Dive, and Dr. Yiji with Uncle Bob. |
 | 4 | Favor and cat pairs first ask for a target among `availableTargets()`. A cat pair then shows the target's cards face down, and when the player picks one, calls `CatPairCard.play`, which takes a random card. Favor needs the target to act, so the device is passed (Step 4a). |
 | 4a | Favor: the screen hides every hand and asks the player to pass the device to the target. When the target confirms, it shows the target's hand and the target chooses a card to give. The controller calls `FavorCard.play`, hides the target's hand and asks the target to pass the device back. When the player confirms, it shows the card the player received. |
-| 5 | After Attack or Skip, the controller starts the next turn with `startTurn()`. After Dr. Yiji and Uncle Bob, it shows the winner with `view.showWinner(...)` and play ends. After any other card, it shows the updated hand, and the player can play again or draw. |
+| 5 | After Attack or Skip, the controller starts the next turn with `showCurrentPlayersTurn()`. After Dr. Yiji and Uncle Bob, it shows the winner with `view.showWinner(...)` and play ends. After any other card, it shows the updated hand, and the player can play again or draw. |
 
 Once Play is pressed for a selection that can be played, the play is completed;
 there is no cancel while choosing a target or a card.
@@ -278,19 +226,21 @@ of another one.
 
 A draw that returns `DEFUSE_NEEDED` is handled as in the One Turn phase: the
 controller shows the reinsert prompt, and `game.reinsertExplodingKitten`
-discards the Defuse once the position is entered. The prompt tells the player
-that they drew an Exploding Kitten and that a Defuse was used.
+discards the Defuse once the position is entered.
 
-## 7. UI (MVC with JavaFX)
+## 6. UI (MVC with JavaFX)
 
-### 7.1 `TurnView` (additions)
+The One Turn phase added `TurnView` and `TurnController` (#64). This phase
+adds to them; the members not listed here stay as they are.
+
+### 6.1 `TurnView` (additions)
 
 | Member | Description |
 |--------|-------------|
 | `+ void showTurn(String playerName)` *(changed)* | As in the One Turn phase, and also hides the See the Future cards, the received card and any prompt, so nothing private is left on screen for the next player. |
-| `+ void showHand(List<CardType> hand)` *(changed)* | As in the One Turn phase, and also shows the Play button next to Draw. |
-| `+ void showReinsertPrompt(int maxPosition)` *(changed)* | As in the One Turn phase, and also says that an Exploding Kitten was drawn and a Defuse was used, and hides Play and Draw, so only the position can be entered. |
-| `+ void showWinner(String playerName)` *(changed)* | As in the One Turn phase, and also hides Play and Draw. |
+| `+ void showHand(List<CardType> hand)` *(changed)* | As in the One Turn phase, and also shows the Play button next to Draw. Each card in the hand can now be selected and unselected by clicking it; the One Turn phase only shows them as labels. |
+| `+ void showReinsertPrompt(int maxPosition)` *(changed)* | As in the One Turn phase (which already hides Draw and says that an Exploding Kitten was drawn and a Defuse was used), and also hides Play, so only the position can be entered. |
+| `+ void showWinner(String playerName)` *(changed)* | As in the One Turn phase (which already hides Draw), and also hides Play. |
 | `+ void setOnPlayCard(Runnable handler)` | Called when Play is pressed. |
 | `+ List<CardType> getSelectedCards()` | The cards selected in the hand. Each card in the hand can be selected at most once. |
 | `+ void showTurnsRemaining(int turns)` | Shows how many turns the current player has left. The controller only calls it when there is more than 1. |
@@ -311,17 +261,18 @@ The view keeps the selected cards, the chosen target and the given card until
 the next `showHand` or `showTurn`, so the controller reads them from the view
 at each step of a play instead of storing them.
 
-Each card type is shown with its own color and image, loaded from
-`src/main/resources/`. The view maps each `CardType` to its image; the 5 cat
-cards each have their own.
+Cards are shown as in the One Turn phase: a bordered label with the card's
+name from the bundle. The `card.<CardType>` keys already exist for all 17
+card types in both bundles, so `showFuture`, `showGivePrompt` and
+`showReceivedCard` use the same names.
 
-### 7.2 `TurnController` (additions)
+### 6.2 `TurnController` (additions)
 
 | Member | Description |
 |--------|-------------|
-| `- void handleDraw()` *(changed)* | As in the One Turn phase, and starts each new turn with `startTurn()`. |
-| `- void handleReinsert()` *(changed)* | As in the One Turn phase, and starts the next turn with `startTurn()`. |
-| `- void handlePlayCard()` | Shows an error if `isPlayable(view.getSelectedCards())` is false. For Favor or a cat pair, shows an error if `availableTargets()` is empty, and otherwise shows the target prompt with the names in `availableTargets()`. Any other playable selection is played right away (Section 6, step 3 and 5). |
+| `+ TurnController(TurnView view, Game game, ResourceBundle bundle)` *(changed)* | As in the One Turn phase, and also registers the handlers below and reads the cannot-play and no-target messages from the bundle, like `invalidPositionMessage`. |
+| `- void showCurrentPlayersTurn()` *(changed)* | As in the One Turn phase (`view.showTurn(...)`), and also calls `view.showTurnsRemaining(...)` with `game.getTurnsOwed()` when it is more than 1. Every new turn already starts through it (constructor, `handleDraw`, `handleReinsert`), so those do not change; Attack and Skip use it too, including when the same player takes their next attacked turn. |
+| `- void handlePlayCard()` | Shows an error if `isPlayable(view.getSelectedCards())` is false. For Favor or a cat pair, shows an error if `availableTargets()` is empty, and otherwise shows the target prompt with the names in `availableTargets()`. Any other playable selection is played right away (Section 5, step 3 and 5). |
 | `- void handleTargetChosen()` | For Favor (read from `view.getSelectedCards()`), calls `view.showPassToTargetPrompt(target name)`. For a cat pair, shows the steal prompt. |
 | `- void handlePassedToTarget()` | Shows the give prompt with `chosenTarget()`'s hand. |
 | `- void handleCardGiven()` | Calls `new FavorCard(game).play(chosenTarget(), view.getGivenCard())` and `view.showPassBackPrompt(player name)`. |
@@ -329,26 +280,25 @@ cards each have their own.
 | `- void handleStealChosen()` | Calls `new CatPairCard(game).play(cat type, chosenTarget())`, with the cat type read from `view.getSelectedCards()`, and shows the received card and the updated hand. |
 | `- Player chosenTarget()` | The remaining player named `view.getChosenTarget()`. Names are unique (checked at setup), so there is exactly one. It searches all remaining players, not only `availableTargets()`, so it still finds a target whose hand became empty during the play. |
 | `+ static boolean isPlayable(List<CardType> selected)` | True if `selected` is exactly one of: one `ATTACK`, `SKIP`, `FAVOR`, `SHUFFLE`, `SEE_THE_FUTURE`, `CONCEAL`, `FLIP` or `DUMPSTER_DIVE`; two cat cards of the same type; or one `DR_YIJI` and one `UNCLE_BOB`, in either order. Everything else is false, including a single `DEFUSE`, a single cat card, a single `DR_YIJI` or `UNCLE_BOB`, and three or more cards. The view only lets each card in the hand be selected once, so the selected cards are always in the hand. `EXPLODING_KITTEN` is never in a hand, so it is not checked. |
-| `- void startTurn()` | Starts a turn with `view.showTurn(...)`, and calls `view.showTurnsRemaining(...)` when `game.getTurnsRemaining()` is more than 1. Used wherever a new turn starts, including when the same player takes their next attacked turn. |
 | `- List<Player> availableTargets()` | The other remaining players who have at least one card. When it is empty, Favor and cat pairs cannot be played. |
 
-All controller methods will have BVA and will be tested with a mocked view and a mocked `Game`.
+All new and changed controller methods will have BVA (added to `docs/bva/TurnController.md`) and will be tested with a mocked view and a mocked `Game`, like the One Turn cases.
 The card classes are tested on their own, each with its own test class and BVA file.
 The controller creates the card classes itself (for example `new AttackCard(game).play()`), so a
 controller test that plays a card expects the `Game` calls that card makes (for Attack:
-`discardFromHand(ATTACK)` and `attackNextPlayer()`). Injecting the card classes
+`discardFromHand(ATTACK)`, `getTurnsOwed()` and `giveTurnsToNextPlayer(...)`). Injecting the card classes
 instead would give the controller more than 3 constructor parameters. The cost is that a change to
 the `Game` calls of a card class also changes the controller tests for that card.
 
-## 8. i18n
+## 7. i18n
 
 All new prompts, buttons and messages (Play, choose a target, pass the device,
-give a card, choose a face-down card, turns remaining, cannot play this card, no player to target, an
-Exploding Kitten was drawn and a Defuse was used) and the names of the
-invented cards are looked up from the resource
-bundles, in both `message.properties` and `message_zh.properties`.
+give a card, choose a face-down card, turns remaining, cannot play this card,
+no player to target) are looked up from the resource
+bundles, in both `message.properties` and `message_zh.properties`. The card
+names, including the invented cards, were added in the One Turn phase.
 
-## 9. Invented cards and win condition
+## 8. Invented cards and win condition
 
 Three team members each invented one card, and the fourth invented the win
 condition. The deck has 1 copy of each invented card type (Section 1). Their
@@ -361,18 +311,20 @@ rules are in Section 2.
 | Dumpster Dive | `DUMPSTER_DIVE` | Graciela | Takes a Defuse back from the discard pile |
 | Dr. Yiji and Uncle Bob | `DR_YIJI`, `UNCLE_BOB` | Fiona | Played together, the player wins (the invented win condition) |
 
-## 10. Changes to the One Turn design
+## 9. Changes to the One Turn design
 
-This phase changes these parts of `one-turn-design.md`, which must be updated
-to match by its author:
+This phase changes these parts of `one-turn-design.md` and the `Game`
+constructor in `game-setup-phase.md`, which must be updated to match by their
+authors:
 
 | Part | Change |
 |------|--------|
-| Section 3.5, `endTurn()` | Takes `turnsRemaining` and `isUnderAttack` into account (Section 5.4). |
-| Section 3.5, `eliminate(Player)` | The next player starts with 1 turn and `isUnderAttack` false. |
-| Section 3.5, `discardFromHand` | Public instead of private. |
-| Section 5.1, `showTurn`, `showHand`, `showReinsertPrompt`, `showWinner` | Changed as in Section 7.1. |
-| Section 5.2, `handleDraw`, `handleReinsert` | Changed as in Section 7.2. |
+| `game-setup-phase.md` Section 4, constructor | Takes a `Random` (Section 4.3). |
+| Section 3.5, `endTurn()` | Takes `turnsOwed` into account (Section 4.3). |
+| Section 3.5, `eliminate(Player)` | The next player starts with `turnsOwed` 0. |
+| Section 3.5, `discardFromHand` | Public instead of package-private. |
+| Section 5.1, `showTurn`, `showHand`, `showReinsertPrompt`, `showWinner` | Changed as in Section 6.1. |
+| Section 5.2, constructor | Changed as in Section 6.2. |
 
 # User Story
 As a player of Exploding Kittens,
