@@ -36,3 +36,4 @@ Following the TDD procedure for integration tests, the case file with test desig
 | Feature | File | Test class | Matching use case |
 |---------|------|------------|-------------------|
 | F1: Game setup | `F1-game-setup.md` | `F1Tests.java` | Use Case 1: Start New Game |
+| F2: One turn | `F2-one-turn.md` | `F2Tests.java` | Use Case 2: Play One Turn |

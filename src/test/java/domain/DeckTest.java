@@ -46,7 +46,7 @@ public class DeckTest {
     public void add_zeroCards_leavesDeckEmpty() {
         Deck deck = createDeckWith();
 
-        deck.add(CardType.ATTACK, 0);
+        deck.add(CardType.UNCLE_BOB, 0);
 
         assertEquals(0, deck.size());
     }
@@ -63,9 +63,9 @@ public class DeckTest {
     // BVA Method 3, TC2
     @Test
     public void draw_oneCard_returnsItAndEmptiesDeck() {
-        Deck deck = createDeckWith(CardType.NOPE);
+        Deck deck = createDeckWith(CardType.FAVOR);
 
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
         assertEquals(0, deck.size());
     }
 
@@ -105,10 +105,10 @@ public class DeckTest {
     public void add_oneCardToEmptyDeck_drawReturnsThatCard() {
         Deck deck = createDeckWith();
 
-        deck.add(CardType.ATTACK, 1);
+        deck.add(CardType.CONCEAL, 1);
 
         assertEquals(1, deck.size());
-        assertEquals(CardType.ATTACK, deck.draw());
+        assertEquals(CardType.CONCEAL, deck.draw());
     }
 
     // BVA Method 2, TC4
@@ -116,13 +116,13 @@ public class DeckTest {
     public void add_threeCardsToNonEmptyDeck_addsThemToTheBottom() {
         Deck deck = createDeckWith(CardType.SKIP);
 
-        deck.add(CardType.DEFUSE, 3);
+        deck.add(CardType.FLIP, 3);
 
         assertEquals(4, deck.size());
         assertEquals(CardType.SKIP, deck.draw());
-        assertEquals(CardType.DEFUSE, deck.draw());
-        assertEquals(CardType.DEFUSE, deck.draw());
-        assertEquals(CardType.DEFUSE, deck.draw());
+        assertEquals(CardType.FLIP, deck.draw());
+        assertEquals(CardType.FLIP, deck.draw());
+        assertEquals(CardType.FLIP, deck.draw());
     }
 
     // BVA Method 2, TC1
@@ -131,7 +131,7 @@ public class DeckTest {
         Deck deck = createDeckWith(CardType.SKIP);
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-                () -> deck.add(CardType.ATTACK, -1));
+                () -> deck.add(CardType.DR_YIJI, -1));
         assertEquals("Number of cards must not be negative.", exception.getMessage());
         assertEquals(1, deck.size());
         assertEquals(CardType.SKIP, deck.draw());
@@ -142,15 +142,15 @@ public class DeckTest {
     public void count_emptyDeck_returnsZero() {
         Deck deck = createDeckWith();
 
-        assertEquals(0, deck.count(CardType.DEFUSE));
+        assertEquals(0, deck.count(CardType.FLIP));
     }
 
     // BVA Method 4, TC2
     @Test
     public void count_oneMatchingCard_returnsOne() {
-        Deck deck = createDeckWith(CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.CONCEAL);
 
-        assertEquals(1, deck.count(CardType.DEFUSE));
+        assertEquals(1, deck.count(CardType.CONCEAL));
     }
 
     // BVA Method 4, TC3
@@ -164,17 +164,17 @@ public class DeckTest {
     // BVA Method 4, TC4
     @Test
     public void count_matchOnTop_returnsOne() {
-        Deck deck = createDeckWith(CardType.DEFUSE, CardType.ATTACK, CardType.SKIP);
+        Deck deck = createDeckWith(CardType.DR_YIJI, CardType.ATTACK, CardType.SKIP);
 
-        assertEquals(1, deck.count(CardType.DEFUSE));
+        assertEquals(1, deck.count(CardType.DR_YIJI));
     }
 
     // BVA Method 4, TC5
     @Test
     public void count_matchAtBottom_returnsOne() {
-        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.UNCLE_BOB);
 
-        assertEquals(1, deck.count(CardType.DEFUSE));
+        assertEquals(1, deck.count(CardType.UNCLE_BOB));
     }
 
     // BVA Method 4, TC6
@@ -188,9 +188,10 @@ public class DeckTest {
     // BVA Method 4, TC7
     @Test
     public void count_everyCardMatches_returnsDeckSize() {
-        Deck deck = createDeckWith(CardType.DEFUSE, CardType.DEFUSE, CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.DUMPSTER_DIVE, CardType.DUMPSTER_DIVE,
+                CardType.DUMPSTER_DIVE);
 
-        assertEquals(3, deck.count(CardType.DEFUSE));
+        assertEquals(3, deck.count(CardType.DUMPSTER_DIVE));
     }
 
     // BVA Method 4, TC8
@@ -220,7 +221,7 @@ public class DeckTest {
     // BVA Method 4, TC11
     @Test
     public void count_threeSkips_returnsThree() {
-        Deck deck = createDeckWith(CardType.SKIP, CardType.NOPE, CardType.SKIP, CardType.SKIP);
+        Deck deck = createDeckWith(CardType.SKIP, CardType.FAVOR, CardType.SKIP, CardType.SKIP);
 
         assertEquals(3, deck.count(CardType.SKIP));
     }
@@ -236,7 +237,7 @@ public class DeckTest {
     // BVA Method 4, TC13
     @Test
     public void count_shuffleAtBottom_returnsOne() {
-        Deck deck = createDeckWith(CardType.NOPE, CardType.SHUFFLE);
+        Deck deck = createDeckWith(CardType.FAVOR, CardType.SHUFFLE);
 
         assertEquals(1, deck.count(CardType.SHUFFLE));
     }
@@ -251,10 +252,10 @@ public class DeckTest {
 
     // BVA Method 4, TC15
     @Test
-    public void count_noNopeInEmptyDeck_returnsZero() {
+    public void count_noShuffleInEmptyDeck_returnsZero() {
         Deck deck = createDeckWith();
 
-        assertEquals(0, deck.count(CardType.NOPE));
+        assertEquals(0, deck.count(CardType.SHUFFLE));
     }
 
     // BVA Method 4, TC16
@@ -339,13 +340,13 @@ public class DeckTest {
     // BVA Method 2, TC9
     @Test
     public void add_officialCountOfFavorToNonEmptyDeck_addsAllCards() {
-        Deck deck = createDeckWith(CardType.NOPE);
+        Deck deck = createDeckWith(CardType.CATTERMELON);
 
         deck.add(CardType.FAVOR, 4);
 
         assertEquals(5, deck.size());
         assertEquals(4, deck.count(CardType.FAVOR));
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.CATTERMELON, deck.draw());
     }
 
     // BVA Method 2, TC10
@@ -373,13 +374,13 @@ public class DeckTest {
 
     // BVA Method 2, TC12
     @Test
-    public void add_officialCountOfNopeToNonEmptyDeck_addsAllCards() {
+    public void add_fiveDumpsterDivesToNonEmptyDeck_addsAllCards() {
         Deck deck = createDeckWith(CardType.TACOCAT);
 
-        deck.add(CardType.NOPE, 5);
+        deck.add(CardType.DUMPSTER_DIVE, 5);
 
         assertEquals(6, deck.size());
-        assertEquals(5, deck.count(CardType.NOPE));
+        assertEquals(5, deck.count(CardType.DUMPSTER_DIVE));
         assertEquals(CardType.TACOCAT, deck.draw());
     }
 
@@ -421,13 +422,13 @@ public class DeckTest {
     // BVA Method 2, TC16
     @Test
     public void add_officialCountOfBeardCatToNonEmptyDeck_addsAllCards() {
-        Deck deck = createDeckWith(CardType.NOPE, CardType.NOPE);
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.ATTACK);
 
         deck.add(CardType.BEARD_CAT, 4);
 
         assertEquals(6, deck.size());
         assertEquals(4, deck.count(CardType.BEARD_CAT));
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.ATTACK, deck.draw());
     }
 
     // BVA Method 2, TC17
@@ -468,16 +469,16 @@ public class DeckTest {
     public void removeAll_emptyDeck_returnsZero() {
         Deck deck = createDeckWith();
 
-        assertEquals(0, deck.removeAll(CardType.DEFUSE));
+        assertEquals(0, deck.removeAll(CardType.FLIP));
         assertEquals(0, deck.size());
     }
 
     // BVA Method 5, TC2
     @Test
     public void removeAll_onlyCardMatches_emptiesDeck() {
-        Deck deck = createDeckWith(CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.CONCEAL);
 
-        assertEquals(1, deck.removeAll(CardType.DEFUSE));
+        assertEquals(1, deck.removeAll(CardType.CONCEAL));
         assertEquals(0, deck.size());
     }
 
@@ -495,9 +496,9 @@ public class DeckTest {
     // BVA Method 5, TC4
     @Test
     public void removeAll_matchOnTop_removesIt() {
-        Deck deck = createDeckWith(CardType.DEFUSE, CardType.ATTACK, CardType.SKIP);
+        Deck deck = createDeckWith(CardType.DR_YIJI, CardType.ATTACK, CardType.SKIP);
 
-        assertEquals(1, deck.removeAll(CardType.DEFUSE));
+        assertEquals(1, deck.removeAll(CardType.DR_YIJI));
         assertEquals(2, deck.size());
         assertEquals(CardType.ATTACK, deck.draw());
         assertEquals(CardType.SKIP, deck.draw());
@@ -506,9 +507,9 @@ public class DeckTest {
     // BVA Method 5, TC5
     @Test
     public void removeAll_matchAtBottom_removesIt() {
-        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.UNCLE_BOB);
 
-        assertEquals(1, deck.removeAll(CardType.DEFUSE));
+        assertEquals(1, deck.removeAll(CardType.UNCLE_BOB));
         assertEquals(2, deck.size());
         assertEquals(CardType.ATTACK, deck.draw());
         assertEquals(CardType.SKIP, deck.draw());
@@ -551,9 +552,9 @@ public class DeckTest {
     // BVA Method 5, TC9
     @Test
     public void removeAll_everyCardMatches_emptiesDeck() {
-        Deck deck = createDeckWith(CardType.DEFUSE, CardType.DEFUSE);
+        Deck deck = createDeckWith(CardType.DUMPSTER_DIVE, CardType.DUMPSTER_DIVE);
 
-        assertEquals(2, deck.removeAll(CardType.DEFUSE));
+        assertEquals(2, deck.removeAll(CardType.DUMPSTER_DIVE));
         assertEquals(0, deck.size());
     }
 
@@ -589,11 +590,11 @@ public class DeckTest {
     // BVA Method 5, TC13
     @Test
     public void removeAll_skip_removesEveryCopy() {
-        Deck deck = createDeckWith(CardType.SKIP, CardType.NOPE, CardType.SKIP, CardType.SKIP);
+        Deck deck = createDeckWith(CardType.SKIP, CardType.FAVOR, CardType.SKIP, CardType.SKIP);
 
         assertEquals(3, deck.removeAll(CardType.SKIP));
         assertEquals(1, deck.size());
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
     }
 
     // BVA Method 5, TC14
@@ -610,11 +611,11 @@ public class DeckTest {
     // BVA Method 5, TC15
     @Test
     public void removeAll_shuffle_removesEveryCopy() {
-        Deck deck = createDeckWith(CardType.NOPE, CardType.SHUFFLE);
+        Deck deck = createDeckWith(CardType.FAVOR, CardType.SHUFFLE);
 
         assertEquals(1, deck.removeAll(CardType.SHUFFLE));
         assertEquals(1, deck.size());
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
     }
 
     // BVA Method 5, TC16
@@ -628,10 +629,10 @@ public class DeckTest {
 
     // BVA Method 5, TC17
     @Test
-    public void removeAll_nope_removesEveryCopy() {
+    public void removeAll_noShuffleInEmptyDeck_returnsZero() {
         Deck deck = createDeckWith();
 
-        assertEquals(0, deck.removeAll(CardType.NOPE));
+        assertEquals(0, deck.removeAll(CardType.SHUFFLE));
         assertEquals(0, deck.size());
     }
 
@@ -673,7 +674,7 @@ public class DeckTest {
         Deck deck = createDeckWith(CardType.values());
 
         assertEquals(1, deck.removeAll(CardType.RAINBOW_RALPHING_CAT));
-        assertEquals(12, deck.size());
+        assertEquals(CardType.values().length - 1, deck.size());
         assertEquals(0, deck.count(CardType.RAINBOW_RALPHING_CAT));
     }
 
@@ -743,10 +744,10 @@ public class DeckTest {
 
     // BVA Method 6, TC9
     @Test
-    public void createStandardDeck_validRandom_contains5NopeCards() {
+    public void createStandardDeck_validRandom_contains1ConcealCard() {
         Deck deck = createStandardDeck();
 
-        assertEquals(5, deck.count(CardType.NOPE));
+        assertEquals(1, deck.count(CardType.CONCEAL));
     }
 
     // BVA Method 6, TC10
@@ -787,6 +788,38 @@ public class DeckTest {
         Deck deck = createStandardDeck();
 
         assertEquals(4, deck.count(CardType.RAINBOW_RALPHING_CAT));
+    }
+
+    // BVA Method 6, TC15
+    @Test
+    public void createStandardDeck_validRandom_contains1DumpsterDiveCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.DUMPSTER_DIVE));
+    }
+
+    // BVA Method 6, TC16
+    @Test
+    public void createStandardDeck_validRandom_contains1FlipCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.FLIP));
+    }
+
+    // BVA Method 6, TC17
+    @Test
+    public void createStandardDeck_validRandom_contains1DrYijiCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.DR_YIJI));
+    }
+
+    // BVA Method 6, TC18
+    @Test
+    public void createStandardDeck_validRandom_contains1UncleBobCard() {
+        Deck deck = createStandardDeck();
+
+        assertEquals(1, deck.count(CardType.UNCLE_BOB));
     }
 
     // BVA Method 2, TC19
@@ -852,11 +885,11 @@ public class DeckTest {
     // BVA Method 7, TC2
     @Test
     public void shuffle_oneCard_keepsThatCard() {
-        Deck deck = createDeckWith(CardType.NOPE);
+        Deck deck = createDeckWith(CardType.FAVOR);
 
         deck.shuffle();
 
-        assertEquals(CardType.NOPE, deck.draw());
+        assertEquals(CardType.FAVOR, deck.draw());
     }
 
     // BVA Method 7, TC3

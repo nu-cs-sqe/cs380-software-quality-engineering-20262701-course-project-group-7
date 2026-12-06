@@ -9,8 +9,8 @@ for.
 The game uses the Original Edition deck with **Nope removed**. The 5 Nope
 cards are replaced by 5 invented cards, so the deck keeps 56 cards.
 The setup phase is therefore unchanged.
-This deck will be applied when the invented card types are added in the
-Cards phase and `game-setup-phase.md` rule 1 is updated at the same time.
+`CardType`, `Deck.createStandardDeck` and `game-setup-phase.md` rule 1 use this deck.
+The effects of the invented cards are added in the Cards phase.
 
 | Card | Count |
 |------|-------|
@@ -22,9 +22,12 @@ Cards phase and `game-setup-phase.md` rule 1 is updated at the same time.
 | Favor | 4 |
 | Shuffle | 4 |
 | Cat cards (Tacocat, Cattermelon, Hairy Potato Cat, Beard Cat, Rainbow-Ralphing Cat) | 4 each (20) |
-| Custom win condition card (invented) | 2 |
-| Three other invented cards (TBD) | 1 each (3) |
+| Win Condition Cards (invented, `DR_YIJI` and `UNCLE_BOB`) | 1 each (2) |
+| Conceal, Dumpster Dive, Flip (invented, `CONCEAL`, `DUMPSTER_DIVE`, `FLIP`) | 1 each (3) |
 | **Total** | **56** |
+
+Dr. Yiji and Uncle Bob are two halves of one custom win condition. A player holding both can play
+them together to win the game.
 
 ## 2. Capabilities and the cards that need them
 

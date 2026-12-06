@@ -27,6 +27,7 @@ public class GameSetupView {
     private static final String START_KEY = "setup.start";
     private static final String TURN_ORDER_KEY = "setup.turnOrder";
     private static final String GOES_FIRST_KEY = "setup.goesFirst";
+    private static final String BEGIN_KEY = "setup.begin";
     private static final int MIN_PLAYERS = 2;
     private static final int MAX_PLAYERS = 5;
     private static final double SPACING = 10;
@@ -45,7 +46,10 @@ public class GameSetupView {
     private final Label errorLabel = new Label();
     private final Label turnOrderLabel = new Label();
     private final VBox playerRows = new VBox(SPACING);
-    private final VBox playerSection = new VBox(SPACING, turnOrderLabel, playerRows);
+    private final Button beginButton = new Button();
+    private final VBox playerSection =
+            new VBox(SPACING, turnOrderLabel, playerRows, beginButton);
+    private final VBox setupSection;
     private final VBox root;
     private String playerNamePattern = "";
     private String goesFirstPattern = "";
@@ -57,8 +61,9 @@ public class GameSetupView {
         setShown(startButton, false);
         setShown(errorLabel, false);
         setShown(playerSection, false);
-        root = new VBox(SPACING, createLanguageRow(), titleLabel, chooseCountLabel,
-                createCountRow(), nameRows, startButton, errorLabel, playerSection);
+        setupSection = new VBox(SPACING, chooseCountLabel, createCountRow(), nameRows,
+                startButton, errorLabel);
+        root = new VBox(SPACING, createLanguageRow(), titleLabel, setupSection, playerSection);
         root.setPadding(new Insets(PADDING));
     }
 
@@ -79,6 +84,10 @@ public class GameSetupView {
 
     public void setOnStart(Runnable handler) {
         startButton.setOnAction(event -> handler.run());
+    }
+
+    public void setOnBegin(Runnable handler) {
+        beginButton.setOnAction(event -> handler.run());
     }
 
     public void showNameFields(int count) {
@@ -113,6 +122,7 @@ public class GameSetupView {
         shownPlayers = List.copyOf(names);
         shownCurrentPlayer = currentPlayerName;
         renderPlayers();
+        setShown(setupSection, false);
         setShown(playerSection, true);
     }
 
@@ -127,6 +137,7 @@ public class GameSetupView {
         }
         turnOrderLabel.setText(bundle.getString(TURN_ORDER_KEY));
         goesFirstPattern = bundle.getString(GOES_FIRST_KEY);
+        beginButton.setText(bundle.getString(BEGIN_KEY));
         renderPlayers();
     }
 

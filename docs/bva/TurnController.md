@@ -1,0 +1,129 @@
+# TurnController BVA Analysis
+
+## Scope
+
+The design is in `docs/design/one-turn-design.md` (Section 5.2).
+`TurnController` has two purposes:
+
+1. **Validate user input:** `isValidPosition` checks the position the player
+   types when reinserting an Exploding Kitten. This is the only place in the
+   turn UI where user input is validated. See below for assumptions.
+2. **Connect the view to the model:** the constructor and the handlers call the
+   right view and `Game` methods in the right order. They will be tested with
+   mocks to ensure that they call the correct methods.
+
+Assumptions for the input check:
+
+- The text for reinsert position comes from a JavaFX text field, so it is never `null`.
+- `drawPileSize` comes from `Game.getDrawPileSize()`, so it is never negative.
+  It can be 0 though, with 2 players, the drawn Exploding Kitten may have been the last
+  card in the draw pile.
+- The text is not trimmed, so surrounding spaces make it invalid.
+
+## Method under test: `static boolean isValidPosition(String text, int drawPileSize)`
+
+### Step 1–3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | The typed text, the size of the draw pile | Whether the text is a whole number from 0 to `drawPileSize` |
+| Step 2 | Text: String. `drawPileSize`: Count. Position (the number in the text): Interval [0, `drawPileSize`] | Boolean |
+| Step 3 | Text: empty, blank, not a number, a decimal, a number with a space around it, a number too large for an `int`. `drawPileSize`: 0, >0. Position: −1, 0, middle, `drawPileSize`, `drawPileSize` + 1 | `true`, `false` |
+
+### Step 4: Test cases (each-choice)
+
+| ID | Input (text, drawPileSize) | Expected output | Implemented? |
+|----|----------------------------|-----------------|--------------|
+| POS-01 | `"0"`, 10 (top of the pile) | `true` | :white_check_mark: |
+| POS-02 | `"10"`, 10 (bottom of the pile) | `true` | :white_check_mark: |
+| POS-03 | `"5"`, 10 (middle) | `true` | :white_check_mark: |
+| POS-04 | `"-1"`, 10 (one below the top) | `false` | :white_check_mark: |
+| POS-05 | `"11"`, 10 (one below the bottom) | `false` | :white_check_mark: |
+| POS-06 | `"0"`, 0 (empty draw pile; the only position) | `true` | :white_check_mark: |
+| POS-07 | `"1"`, 0 (empty draw pile; one below the bottom) | `false` | :white_check_mark: |
+| POS-08 | `""`, 10 (empty) | `false` | :white_check_mark: |
+| POS-09 | `" "`, 10 (blank) | `false` | :white_check_mark: |
+| POS-10 | `"abc"`, 10 (not a number) | `false` | :white_check_mark: |
+| POS-11 | `"2.5"`, 10 (decimal) | `false` | :white_check_mark: |
+| POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :white_check_mark: |
+| POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :white_check_mark: |
+
+## Handlers
+
+These cases use a mocked `TurnView` (EasyMock, strict where the order matters)
+and a mocked `Game`, to check that the controller calls the expected methods.
+The private handlers are reached by capturing the handler the constructor
+registers on the view and running it. `Player`s are real objects (e.g.
+`new Player("Ana")`) returned by the mocked `Game` since we only need it for data, not behavior.
+
+### Method under test: `TurnController(TurnView view, Game game, ResourceBundle bundle)`
+
+The view needs the bundle before it can show any text, so the constructor
+passes it to `updateText` before starting the first turn.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
+
+### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
+
+The hand of the current player is never empty in this phase (every player
+starts with 8 cards, and only a used Defuse leaves a hand before the player is
+eliminated) so an empty hand is not tested. REVEAL-02 uses shortened hands because
+it only checks whose hand is shown.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| REVEAL-01 | Current player Ana holds `[DEFUSE, TACOCAT, TACOCAT, ATTACK, SKIP, FAVOR, SHUFFLE, FLIP]` (8 cards after setup, with a duplicate) | `showHand` with that hand, in the same order | :white_check_mark: |
+| REVEAL-02 | Ana and Ben are players; Ben is the current player and holds `[DEFUSE, BEARD_CAT]`, Ana holds `[SKIP]` | `showHand([DEFUSE, BEARD_CAT])`; the current player's hand is shown, not another player's | :white_check_mark: |
+
+### Method under test: `handleDraw()` (via `setOnDraw`)
+
+`Game` decides what happens when a card is drawn and returns it as a
+`DrawResult`, and the controller only shows the result. The cases cover each
+`DrawResult` value, and for `PLAYER_ELIMINATED` both values of
+`game.isGameOver()`. The eliminated player is the player who drew, so the
+controller reads the current player before calling `drawCard()`. After an
+elimination or a card added, `game.getCurrentPlayer()` is already the next
+player.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | `showTurn("Ben")` | :white_check_mark: |
+| DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :white_check_mark: |
+| DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :white_check_mark: |
+| DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :white_check_mark: |
+
+### Method under test: `handleReinsert()` (via `setOnReinsert`)
+
+Called when the player confirms a reinsert position after `DEFUSE_NEEDED`. The
+input is checked with `isValidPosition` against `game.getDrawPileSize()`, so
+the cases only need one valid and one invalid position of each kind that
+changes what the handler does. The position boundaries are covered by `isValidPosition` tests. 
+Every attempt first clears the previous error. "English text" and
+"Chinese text" mean the value of `turn.position.invalid` in
+`message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| REINSERT-01 | Ana is the current player; entered `"0"` (top); `getDrawPileSize()` is 20; Ben is the current player afterwards | In order: `getEnteredPosition()`, `clearError()`, `game.reinsertExplodingKitten(0)`, `showTurn("Ben")` | :white_check_mark: |
+| REINSERT-02 | Entered `"20"` (bottom); `getDrawPileSize()` is 20 | `game.reinsertExplodingKitten(20)` | :white_check_mark: |
+| REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :white_check_mark: |
+| REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :white_check_mark: |
+| REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :white_check_mark: |
+
+## Integration with the real domain classes
+
+The cases above use a mocked `Game`. This case uses the real `Game`, `Deck` 
+and `Player` with a mocked view (like START-06 for `GameSetupController`), and presses all three 
+buttons available in this phase.  It covers "the UI path from a button press to `Game`" listed under "Not
+covered here" in `docs/integration_test/F2-one-turn.md`.
+
+The game is set up with `Deck.createStandardDeck(new Random(0))`, and an
+Exploding Kitten is put on top of the draw pile with `insertAt`. After setup, a 2 player 
+game has 35 cards in the draw pile and every player holds a Defuse.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :white_check_mark: |
