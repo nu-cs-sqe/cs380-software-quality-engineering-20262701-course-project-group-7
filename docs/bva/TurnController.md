@@ -87,7 +87,7 @@ Assumptions for the input check:
 | PLAYABLE-14 | `[CATTERMELON, CATTERMELON]` | `true` | :white_check_mark: |
 | PLAYABLE-15 | `[HAIRY_POTATO_CAT, HAIRY_POTATO_CAT]` | `true` | :white_check_mark: |
 | PLAYABLE-16 | `[BEARD_CAT, BEARD_CAT]` | `true` | :white_check_mark: |
-| PLAYABLE-17 | `[RAINBOW_RALPHING_CAT, RAINBOW_RALPHING_CAT]` | `true` | :x: |
+| PLAYABLE-17 | `[RAINBOW_RALPHING_CAT, RAINBOW_RALPHING_CAT]` | `true` | :white_check_mark: |
 | PLAYABLE-18 | `[TACOCAT, BEARD_CAT]` (two different cat cards) | `false` | :x: |
 | PLAYABLE-19 | `[TACOCAT, ATTACK]` (a cat card and another card) | `false` | :x: |
 | PLAYABLE-20 | `[SKIP, SKIP]` (two of the same non-cat card) | `false` | :x: |

@@ -201,6 +201,13 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.BEARD_CAT, CardType.BEARD_CAT)));
     }
 
+    // PLAYABLE-17
+    @Test
+    void isPlayableReturnsTrueForTwoRainbowRalphingCats() {
+        assertTrue(TurnController.isPlayable(
+                List.of(CardType.RAINBOW_RALPHING_CAT, CardType.RAINBOW_RALPHING_CAT)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
