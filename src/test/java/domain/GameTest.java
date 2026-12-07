@@ -805,6 +805,28 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    // Method 16 (playWinPair), TC3
+    @Test
+    void playWinPairAddsBothCardsAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.ATTACK);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.DR_YIJI);
+        a.addToHand(CardType.UNCLE_BOB);
+
+        game.playWinPair();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.DR_YIJI, CardType.UNCLE_BOB),
+                game.getDiscardedCards());
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(a, game.getWinner());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);

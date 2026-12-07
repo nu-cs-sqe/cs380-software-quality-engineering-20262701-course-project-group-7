@@ -359,6 +359,6 @@ cards, so a hand without them is not tested.
 |-------------|------------------|-----------------|--------------|
 | TC1 | Players `[A, B]`, `A` is current and holds `[DR_YIJI, UNCLE_BOB]`, discard pile empty | `A`'s hand empty; discard pile `[DR_YIJI, UNCLE_BOB]`; remaining players `[A]`; `isGameOver()` true; `getWinner()` and `getCurrentPlayer()` are `A` | y |
 | TC2 | `A` holds `[UNCLE_BOB, SKIP, DR_YIJI]` (`UNCLE_BOB` first, another card in between) | `A`'s hand `[SKIP]`; discard pile `[DR_YIJI, UNCLE_BOB]` | y |
-| TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | n |
+| TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | n |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | n |
