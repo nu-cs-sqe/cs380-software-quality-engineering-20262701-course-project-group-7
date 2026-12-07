@@ -51,7 +51,7 @@ public class TurnController {
             return selected.containsAll(WIN_PAIR)
                     || (PAIR_CARDS.contains(selected.get(0)) && selected.get(1) == selected.get(0));
         }
-        return SINGLE_PLAY_CARDS.contains(selected.get(0));
+        return !selected.isEmpty() && SINGLE_PLAY_CARDS.contains(selected.get(0));
     }
 
     private void handleRevealHand() {
