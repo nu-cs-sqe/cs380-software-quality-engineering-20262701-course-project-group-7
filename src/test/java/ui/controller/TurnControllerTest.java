@@ -134,6 +134,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.SEE_THE_FUTURE)));
     }
 
+    // PLAYABLE-06
+    @Test
+    void isPlayableReturnsTrueForSingleConceal() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.CONCEAL)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
