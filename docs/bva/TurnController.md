@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -162,6 +162,23 @@ Every attempt first clears the previous error. "English text" and
 | REINSERT-03 | Entered `"21"`; `getDrawPileSize()` is 20 | In order: `getEnteredPosition()`, `clearError()`, `showError(English text)`, `showReinsertPrompt(20)`; `reinsertExplodingKitten` and `showTurn` not called | :white_check_mark: |
 | REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :white_check_mark: |
 | REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :white_check_mark: |
+
+### Method under test: `handlePlayCard()` (via `setOnPlayCard`)
+
+Called when Play is pressed. The selection is read with `getSelectedCards()`
+and checked with `isPlayable`, whose cases above cover every kind of
+selection, so the cases only need one selection that cannot be played and each
+card that the controller plays. Shuffle is the first card played here, the
+other cards are added in later PRs once their `Game` method is merged, and
+until then Play does nothing for them. Every attempt first clears the previous
+error. "English text" and "Chinese text" mean the value of `turn.play.invalid`
+in `message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| PLAY-01 | Selected `[DEFUSE]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; no `Game` play method and `showHand` not called, so the cards stay in the hand | :x: |
+| PLAY-02 | Chinese bundle; selected `[DEFUSE]` | `showError(Chinese text)` | :x: |
+| PLAY-03 | Ana is the current player; selected `[SHUFFLE]`; Ana holds `[DEFUSE, TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playShuffle()`, `showHand([DEFUSE, TACOCAT])` | :x: |
 
 ## Integration with the real domain classes
 
