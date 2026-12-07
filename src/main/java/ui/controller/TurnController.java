@@ -47,7 +47,7 @@ public class TurnController {
 
     public static boolean isPlayable(List<CardType> selected) {
         if (selected.size() == PAIR_SIZE) {
-            return PAIR_CARDS.contains(selected.get(0));
+            return PAIR_CARDS.contains(selected.get(0)) && selected.get(1) == selected.get(0);
         }
         return SINGLE_PLAY_CARDS.contains(selected.get(0));
     }
