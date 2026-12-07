@@ -128,6 +128,10 @@ The controller will be implemented with tests check that order.
 
 The turn screen follows the same MVC structure as the setup UI.
 
+The Cards phase changes some of these members (`showTurn`, `showHand`,
+`showReinsertPrompt`, `showWinner` and the `TurnController` constructor) and
+adds new ones. Their current behavior is in `cards-phase-design.md`, Section 6.
+
 ### 5.1 `TurnView` (class, package `ui.view`)
 
 | Member | Description |
