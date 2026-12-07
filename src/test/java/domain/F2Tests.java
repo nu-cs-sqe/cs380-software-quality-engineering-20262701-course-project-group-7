@@ -19,7 +19,7 @@ class F2Tests {
     @ValueSource(longs = {0, 7})
     void drawingNormalCardAddsItAndPassesTurn(long seed) {
         Deck deck = Deck.createStandardDeck(new Random(seed));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(seed));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         Player first = game.getPlayers().get(0);
@@ -43,7 +43,7 @@ class F2Tests {
     @Test
     void fullRoundOfNormalDrawsReturnsToFirstPlayer() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(5));
+        Game game = new Game(deck, namesFor(5), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         List<Player> players = game.getPlayers();
@@ -70,7 +70,7 @@ class F2Tests {
     @Test
     void defusedKittenReinsertedAtTop() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         Player first = game.getPlayers().get(0);
@@ -99,7 +99,7 @@ class F2Tests {
     @Test
     void defusedKittenReinsertedAtBottom() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         Player first = game.getPlayers().get(0);
@@ -128,7 +128,7 @@ class F2Tests {
     @Test
     void eliminationWithPlayersLeftPassesTurn() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(3));
+        Game game = new Game(deck, namesFor(3), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         Player first = game.getPlayers().get(0);
@@ -159,7 +159,7 @@ class F2Tests {
     @Test
     void eliminatingLastPlayerInOrderWrapsToFirst() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(5));
+        Game game = new Game(deck, namesFor(5), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         for (int turn = 0; turn < 4; turn++) {
@@ -190,7 +190,7 @@ class F2Tests {
     @Test
     void eliminationLeavingOnePlayerEndsGame() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         Player first = game.getPlayers().get(0);
@@ -216,7 +216,7 @@ class F2Tests {
     @Test
     void kittenReinsertedAtTopEliminatesNextPlayer() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         game.setup();
         final int totalAfterSetup = totalCards(game, deck);
         final Player first = game.getPlayers().get(0);

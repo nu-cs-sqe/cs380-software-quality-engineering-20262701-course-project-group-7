@@ -27,7 +27,7 @@ class F1Tests {
             int totalDefuses, int deckSize) {
         Deck deck = Deck.createStandardDeck(new Random(seed));
         List<String> names = namesFor(players);
-        Game game = new Game(deck, names);
+        Game game = new Game(deck, names, new Random(seed));
 
         game.setup();
 

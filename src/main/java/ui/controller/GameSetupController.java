@@ -85,7 +85,7 @@ public class GameSetupController {
 
     private void startGame(List<String> names) {
         try {
-            game = new Game(Deck.createStandardDeck(random), names);
+            game = new Game(Deck.createStandardDeck(random), names, random);
             game.setup();
             view.showPlayers(playerNames(game), game.getCurrentPlayer().getName());
         } catch (IllegalStateException e) {

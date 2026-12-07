@@ -443,7 +443,7 @@ class TurnControllerTest {
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, List.of("Ana", "Ben"));
+        Game game = new Game(deck, List.of("Ana", "Ben"), new Random(0));
         game.setup();
         deck.insertAt(CardType.EXPLODING_KITTEN, 0);
         TurnView view = EasyMock.createStrictMock(TurnView.class);

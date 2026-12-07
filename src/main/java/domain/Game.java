@@ -2,6 +2,7 @@ package domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Game {
 
@@ -13,14 +14,16 @@ public class Game {
     private static final String NOT_SET_UP_MESSAGE = "Game has not been set up.";
 
     private final Deck deck;
+    private final Random random;
     private final List<Player> players;
     private final DiscardPile discardPile;
     private boolean isSetUp = false;
     private List<Player> remainingPlayers;
     private int currentPlayerIndex;
 
-    public Game(Deck deck, List<String> playerNames) {
+    public Game(Deck deck, List<String> playerNames, Random random) {
         this.deck = deck;
+        this.random = random;
         this.players = createPlayers(playerNames);
         this.discardPile = new DiscardPile();
     }
