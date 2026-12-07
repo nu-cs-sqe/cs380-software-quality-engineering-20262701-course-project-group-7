@@ -117,6 +117,7 @@ public class Game {
         discardFromHand(CardType.UNCLE_BOB);
         Player winner = getCurrentPlayer();
         remainingPlayers.removeIf(player -> player != winner);
+        currentPlayerIndex = 0;
     }
 
     private List<Player> createPlayers(List<String> names) {

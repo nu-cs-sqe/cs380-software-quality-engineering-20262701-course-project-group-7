@@ -827,6 +827,32 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    // Method 16 (playWinPair), TC4
+    @Test
+    void playWinPairByMiddlePlayerLeavesOnlyThatPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        Player c = game.getCurrentPlayer();
+        removeCards(c, CardType.DEFUSE, 1);
+        removeCards(c, CardType.ATTACK, 7);
+        c.addToHand(CardType.DR_YIJI);
+        c.addToHand(CardType.UNCLE_BOB);
+        List<Player> players = game.getPlayers();
+        final List<List<CardType>> otherHands = List.of(players.get(0).getHand(),
+                players.get(1).getHand(), players.get(3).getHand(), players.get(4).getHand());
+
+        game.playWinPair();
+
+        assertSame(players.get(2), c);
+        assertEquals(List.of(c), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(c, game.getWinner());
+        assertSame(c, game.getCurrentPlayer());
+        assertEquals(otherHands, List.of(players.get(0).getHand(),
+                players.get(1).getHand(), players.get(3).getHand(), players.get(4).getHand()));
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
