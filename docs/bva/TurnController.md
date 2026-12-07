@@ -91,7 +91,7 @@ Assumptions for the input check:
 | PLAYABLE-18 | `[TACOCAT, BEARD_CAT]` (two different cat cards) | `false` | :white_check_mark: |
 | PLAYABLE-19 | `[TACOCAT, ATTACK]` (a cat card and another card) | `false` | :white_check_mark: |
 | PLAYABLE-20 | `[SKIP, SKIP]` (two of the same non-cat card) | `false` | :white_check_mark: |
-| PLAYABLE-21 | `[DR_YIJI, UNCLE_BOB]` | `true` | :x: |
+| PLAYABLE-21 | `[DR_YIJI, UNCLE_BOB]` | `true` | :white_check_mark: |
 | PLAYABLE-22 | `[UNCLE_BOB, DR_YIJI]` | `true` | :x: |
 | PLAYABLE-23 | `[DR_YIJI, SKIP]` | `false` | :x: |
 | PLAYABLE-24 | `[]` (nothing selected) | `false` | :x: |
