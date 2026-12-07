@@ -18,7 +18,8 @@ public class TurnController {
             CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
     private static final int PAIR_SIZE = 2;
     private static final Set<CardType> PAIR_CARDS = EnumSet.of(
-            CardType.TACOCAT, CardType.CATTERMELON, CardType.HAIRY_POTATO_CAT);
+            CardType.TACOCAT, CardType.CATTERMELON, CardType.HAIRY_POTATO_CAT,
+            CardType.BEARD_CAT);
 
     private final TurnView view;
     private final Game game;

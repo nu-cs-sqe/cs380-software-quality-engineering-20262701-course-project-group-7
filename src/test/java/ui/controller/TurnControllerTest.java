@@ -195,6 +195,12 @@ class TurnControllerTest {
                 List.of(CardType.HAIRY_POTATO_CAT, CardType.HAIRY_POTATO_CAT)));
     }
 
+    // PLAYABLE-16
+    @Test
+    void isPlayableReturnsTrueForTwoBeardCats() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.BEARD_CAT, CardType.BEARD_CAT)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
