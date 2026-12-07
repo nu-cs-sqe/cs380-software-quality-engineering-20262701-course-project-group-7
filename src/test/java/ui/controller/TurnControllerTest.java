@@ -220,6 +220,12 @@ class TurnControllerTest {
         assertFalse(TurnController.isPlayable(List.of(CardType.TACOCAT, CardType.ATTACK)));
     }
 
+    // PLAYABLE-20
+    @Test
+    void isPlayableReturnsFalseForTwoSkips() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.SKIP, CardType.SKIP)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
