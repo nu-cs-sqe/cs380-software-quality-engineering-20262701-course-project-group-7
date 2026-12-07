@@ -764,6 +764,95 @@ class GameTest {
         assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
     }
 
+    // Method 15 (playShuffle), TC1
+    @Test
+    void playShuffleDiscardsShuffleAndShufflesDrawPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC2
+    @Test
+    void playShuffleRemovesOnlyOneOfDuplicateShuffles() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        a.addToHand(CardType.SHUFFLE);
+        a.addToHand(CardType.ATTACK);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(List.of(CardType.SHUFFLE, CardType.ATTACK), a.getHand());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC3
+    @Test
+    void playShuffleRemovesLastCardAndAddsItAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.ATTACK);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.SHUFFLE);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(List.of(CardType.DEFUSE, CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC4
+    @Test
+    void playShuffleDiscardsCurrentPlayersShuffleNotAnotherPlayers() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        Player b = game.getPlayers().get(1);
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SHUFFLE);
+        game.endTurn();
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.SHUFFLE), a.getHand());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
     // Method 16 (playWinPair), TC1
     @Test
     void playWinPairDiscardsBothCardsAndCurrentPlayerWins() {

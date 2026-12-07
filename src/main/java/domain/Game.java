@@ -112,6 +112,11 @@ public class Game {
         return discardPile.getCards();
     }
 
+    public void playShuffle() {
+        discardFromHand(CardType.SHUFFLE);
+        deck.shuffle();
+    }
+
     public void playWinPair() {
         discardFromHand(CardType.DR_YIJI);
         discardFromHand(CardType.UNCLE_BOB);
