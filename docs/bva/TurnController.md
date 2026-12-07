@@ -140,7 +140,7 @@ player. Every draw first clears the previous error, such as one left by Play on 
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | In order: `clearError()`, `showTurn("Ben")` | :x: |
+| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | In order: `clearError()`, `showTurn("Ben")` | :white_check_mark: |
 | DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :white_check_mark: |
 | DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :white_check_mark: |
 | DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :white_check_mark: |
@@ -194,4 +194,4 @@ game has 35 cards in the draw pile and every player holds a Defuse.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `clearError()`, `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :x: |
+| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `clearError()`, `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :white_check_mark: |

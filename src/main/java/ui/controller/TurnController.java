@@ -74,6 +74,7 @@ public class TurnController {
     }
 
     private void handleDraw() {
+        view.clearError();
         Player drawer = game.getCurrentPlayer();
         DrawResult result = game.drawCard();
         if (result == DrawResult.DEFUSE_NEEDED) {

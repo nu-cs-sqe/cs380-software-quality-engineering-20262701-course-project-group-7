@@ -378,6 +378,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showTurn("Ben");
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
@@ -402,6 +403,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showReinsertPrompt(20);
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
@@ -429,6 +431,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showEliminated("Ana");
         view.showTurn("Ben");
         EasyMock.replay(view, game);
@@ -457,6 +460,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showEliminated("Ana");
         view.showWinner("Ben");
         EasyMock.replay(view, game);
@@ -731,6 +735,7 @@ class TurnControllerTest {
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(game.getPlayers().get(0).getHand());
+        view.clearError();
         view.showReinsertPrompt(35);
         EasyMock.expect(view.getEnteredPosition()).andReturn("0");
         view.clearError();
