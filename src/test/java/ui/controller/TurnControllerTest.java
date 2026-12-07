@@ -636,6 +636,30 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // PLAY-02
+    @Test
+    void playUnplayableSelectionShowsErrorInChosenLanguage() {
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        TurnView view = EasyMock.createMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(CHINESE);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DEFUSE));
+        view.clearError();
+        view.showError(CHINESE.getString("turn.play.invalid"));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, CHINESE);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {
