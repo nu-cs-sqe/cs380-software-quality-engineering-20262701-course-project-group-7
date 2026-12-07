@@ -146,6 +146,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.FLIP)));
     }
 
+    // PLAYABLE-08
+    @Test
+    void isPlayableReturnsTrueForSingleDumpsterDive() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.DUMPSTER_DIVE)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
