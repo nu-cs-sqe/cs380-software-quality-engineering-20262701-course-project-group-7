@@ -16,6 +16,8 @@ public class TurnController {
     private static final Set<CardType> SINGLE_PLAY_CARDS = EnumSet.of(
             CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
             CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
+    private static final int PAIR_SIZE = 2;
+    private static final Set<CardType> PAIR_CARDS = EnumSet.of(CardType.TACOCAT);
 
     private final TurnView view;
     private final Game game;
@@ -42,6 +44,9 @@ public class TurnController {
     }
 
     public static boolean isPlayable(List<CardType> selected) {
+        if (selected.size() == PAIR_SIZE) {
+            return PAIR_CARDS.contains(selected.get(0));
+        }
         return SINGLE_PLAY_CARDS.contains(selected.get(0));
     }
 

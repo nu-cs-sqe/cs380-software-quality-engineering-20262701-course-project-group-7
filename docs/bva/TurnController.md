@@ -83,7 +83,7 @@ Assumptions for the input check:
 | PLAYABLE-10 | `[TACOCAT]` (a single cat card case) | `false` | :white_check_mark: |
 | PLAYABLE-11 | `[DR_YIJI]` | `false` | :white_check_mark: |
 | PLAYABLE-12 | `[UNCLE_BOB]` | `false` | :white_check_mark: |
-| PLAYABLE-13 | `[TACOCAT, TACOCAT]` | `true` | :x: |
+| PLAYABLE-13 | `[TACOCAT, TACOCAT]` | `true` | :white_check_mark: |
 | PLAYABLE-14 | `[CATTERMELON, CATTERMELON]` | `true` | :x: |
 | PLAYABLE-15 | `[HAIRY_POTATO_CAT, HAIRY_POTATO_CAT]` | `true` | :x: |
 | PLAYABLE-16 | `[BEARD_CAT, BEARD_CAT]` | `true` | :x: |
