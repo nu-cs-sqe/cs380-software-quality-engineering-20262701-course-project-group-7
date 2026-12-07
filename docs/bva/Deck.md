@@ -245,7 +245,7 @@ In the table, A = ATTACK, S = SKIP, F = FAVOR. Order is top first.
 
 | Case | Initial deck and move | Expected draw order (size unchanged) | Implemented? |
 |------|-----------------------|--------------------------------------|--------------|
-| MOVE1 | [A], 0 to 0 | [A] | no |
-| MOVE2 | [A, S, F], 0 to 2 | [S, F, A] | no |
-| MOVE3 | [A, S, F], 2 to 1 | [A, F, S] | no |
-| MOVE4 | [A, S, F], 1 to 0 | [S, A, F] | no |
+| MOVE1 | [A], 0 to 0 | [A] | yes (`moveCardPreservesAllOtherCards`) |
+| MOVE2 | [A, S, F], 0 to 2 | [S, F, A] | yes (`moveCardPreservesAllOtherCards`) |
+| MOVE3 | [A, S, F], 2 to 1 | [A, F, S] | yes (`moveCardPreservesAllOtherCards`) |
+| MOVE4 | [A, S, F], 1 to 0 | [S, A, F] | yes (`moveCardPreservesAllOtherCards`) |

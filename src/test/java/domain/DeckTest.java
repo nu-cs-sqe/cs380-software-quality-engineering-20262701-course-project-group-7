@@ -7,6 +7,8 @@ import java.util.Random;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class DeckTest {
 
@@ -1007,6 +1009,27 @@ public class DeckTest {
             deck.draw();
         }
         assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "ATTACK, 0, 0, ATTACK",
+        "ATTACK SKIP FAVOR, 0, 2, SKIP FAVOR ATTACK",
+        "ATTACK SKIP FAVOR, 2, 1, ATTACK FAVOR SKIP",
+        "ATTACK SKIP FAVOR, 1, 0, SKIP ATTACK FAVOR"
+    })
+    void moveCardPreservesAllOtherCards(String initial, int from, int to, String expected) {
+        Deck deck = createDeckWith();
+        for (String name : initial.split(" ")) {
+            deck.add(CardType.valueOf(name), 1);
+        }
+
+        deck.moveCard(from, to);
+
+        for (String name : expected.split(" ")) {
+            assertEquals(CardType.valueOf(name), deck.draw());
+        }
+        assertEquals(0, deck.size());
     }
 
     private Deck createDeckWith(CardType... cardsFromTop) {
