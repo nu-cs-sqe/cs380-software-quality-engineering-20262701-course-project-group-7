@@ -20,6 +20,7 @@ public class TurnController {
     private static final Set<CardType> PAIR_CARDS = EnumSet.of(
             CardType.TACOCAT, CardType.CATTERMELON, CardType.HAIRY_POTATO_CAT,
             CardType.BEARD_CAT, CardType.RAINBOW_RALPHING_CAT);
+    private static final Set<CardType> WIN_PAIR = EnumSet.of(CardType.DR_YIJI, CardType.UNCLE_BOB);
 
     private final TurnView view;
     private final Game game;
@@ -47,8 +48,7 @@ public class TurnController {
 
     public static boolean isPlayable(List<CardType> selected) {
         if (selected.size() == PAIR_SIZE) {
-            return selected.get(0) == CardType.DR_YIJI
-                    || selected.get(0) == CardType.UNCLE_BOB
+            return selected.containsAll(WIN_PAIR)
                     || (PAIR_CARDS.contains(selected.get(0)) && selected.get(1) == selected.get(0));
         }
         return SINGLE_PLAY_CARDS.contains(selected.get(0));
