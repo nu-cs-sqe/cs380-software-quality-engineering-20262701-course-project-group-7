@@ -827,6 +827,32 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    // Method 15 (playShuffle), TC4
+    @Test
+    void playShuffleDiscardsCurrentPlayersShuffleNotAnotherPlayers() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        Player b = game.getPlayers().get(1);
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SHUFFLE);
+        game.endTurn();
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.SHUFFLE), a.getHand());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
