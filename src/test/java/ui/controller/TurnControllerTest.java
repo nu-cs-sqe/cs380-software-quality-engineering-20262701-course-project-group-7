@@ -104,6 +104,12 @@ class TurnControllerTest {
         assertFalse(TurnController.isValidPosition("99999999999", 10));
     }
 
+    // PLAYABLE-01
+    @Test
+    void isPlayableReturnsTrueForSingleAttack() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.ATTACK)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {

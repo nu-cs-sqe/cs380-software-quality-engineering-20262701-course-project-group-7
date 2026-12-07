@@ -71,7 +71,7 @@ Assumptions for the input check:
 
 | ID | Input (selected) | Expected output | Implemented? |
 |----|------------------|-----------------|--------------|
-| PLAYABLE-01 | `[ATTACK]` | `true` | :x: |
+| PLAYABLE-01 | `[ATTACK]` | `true` | :white_check_mark: |
 | PLAYABLE-02 | `[SKIP]` | `true` | :x: |
 | PLAYABLE-03 | `[FAVOR]` | `true` | :x: |
 | PLAYABLE-04 | `[SHUFFLE]` | `true` | :x: |

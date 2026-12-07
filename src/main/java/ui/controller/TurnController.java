@@ -1,8 +1,10 @@
 package ui.controller;
 
+import domain.CardType;
 import domain.DrawResult;
 import domain.Game;
 import domain.Player;
+import java.util.List;
 import java.util.ResourceBundle;
 import ui.view.TurnView;
 
@@ -32,6 +34,10 @@ public class TurnController {
         } catch (NumberFormatException e) {
             return false;
         }
+    }
+
+    public static boolean isPlayable(List<CardType> selected) {
+        return true;
     }
 
     private void handleRevealHand() {
