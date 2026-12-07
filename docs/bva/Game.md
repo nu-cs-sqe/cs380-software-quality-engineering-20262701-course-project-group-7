@@ -361,3 +361,13 @@ cases check that `deck.shuffle()` is called with a mocked `Deck`.
 | TC2 | `A` holds `[SHUFFLE, SHUFFLE, ATTACK]` | `A`'s hand `[SHUFFLE, ATTACK]`; discard pile `[SHUFFLE]` | y |
 | TC3 | `A` holds `[DEFUSE, SKIP, SHUFFLE]`; discard pile `[ATTACK]` | `A`'s hand `[DEFUSE, SKIP]`; discard pile `[ATTACK, SHUFFLE]` | y |
 | TC4 | Players `[A, B]`, `B` is current and holds `[SHUFFLE]`; `A` holds `[SHUFFLE]` | `B`'s hand empty; `A`'s hand still `[SHUFFLE]`; discard pile `[SHUFFLE]` | y |
+
+## Method 16: `public CardType playCatPair(CardType cat, Player target)`
+
+Each-choice cases for cards-phase design section 4.3. The controller supplies a
+matching pair and a different remaining player with a nonempty hand.
+
+| Case | System under test | Expected output | Implemented? |
+|------|-------------------|-----------------|--------------|
+| CP1 | For each of the five cat types, A holds only the pair; B holds only SKIP | Return SKIP; A holds SKIP, B is empty, both cats are discarded, A remains current | n |
+| CP2 | B is current with three TACOCATs; A is not targeted; C holds DEFUSE, ATTACK, SKIP. Discard pile already contains ATTACK. Random index is first (0) or last (2) | Return and transfer only the selected card from C to B. B keeps one TACOCAT, A is unchanged, both cats follow ATTACK in the discard pile, B remains current | n |
