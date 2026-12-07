@@ -2,6 +2,7 @@ package ui.view;
 
 import domain.CardType;
 import java.text.MessageFormat;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -28,13 +30,12 @@ public class TurnView {
     private static final String CARD_KEY_PREFIX = "card.";
     private static final double SPACING = 10;
     private static final double PADDING = 20;
-    private static final String CARD_STYLE =
-            "-fx-border-color: gray; -fx-border-radius: 4; -fx-padding: 6;";
     private static final String ERROR_STYLE = "-fx-text-fill: red;";
 
     private final Label turnLabel = new Label();
     private final Button showHandButton = new Button();
     private final FlowPane handPane = new FlowPane(SPACING, SPACING);
+    private final List<ToggleButton> cardButtons = new ArrayList<>();
     private final Button drawButton = new Button();
     private final Label reinsertLabel = new Label();
     private final TextField positionField = new TextField();
@@ -103,6 +104,16 @@ public class TurnView {
         setShown(handPane, true);
         setShown(drawButton, true);
         setShown(eliminatedLabel, false);
+    }
+
+    public List<CardType> getSelectedCards() {
+        List<CardType> selected = new ArrayList<>();
+        for (int i = 0; i < cardButtons.size(); i++) {
+            if (cardButtons.get(i).isSelected()) {
+                selected.add(shownHand.get(i));
+            }
+        }
+        return selected;
     }
 
     public void showReinsertPrompt(int maxPosition) {
@@ -180,10 +191,11 @@ public class TurnView {
 
     private void renderHand() {
         handPane.getChildren().clear();
+        cardButtons.clear();
         for (CardType card : shownHand) {
-            Label cardLabel = new Label(cardNames.get(card));
-            cardLabel.setStyle(CARD_STYLE);
-            handPane.getChildren().add(cardLabel);
+            ToggleButton cardButton = new ToggleButton(cardNames.get(card));
+            cardButtons.add(cardButton);
+            handPane.getChildren().add(cardButton);
         }
     }
 
