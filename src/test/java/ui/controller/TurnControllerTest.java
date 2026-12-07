@@ -257,6 +257,13 @@ class TurnControllerTest {
                 List.of(CardType.TACOCAT, CardType.TACOCAT, CardType.TACOCAT)));
     }
 
+    // PLAYABLE-26
+    @Test
+    void isPlayableReturnsFalseForSkipAndWinPair() {
+        assertFalse(TurnController.isPlayable(
+                List.of(CardType.SKIP, CardType.DR_YIJI, CardType.UNCLE_BOB)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
