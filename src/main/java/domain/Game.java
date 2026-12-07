@@ -117,6 +117,14 @@ public class Game {
         deck.shuffle();
     }
 
+    public void playWinPair() {
+        discardFromHand(CardType.DR_YIJI);
+        discardFromHand(CardType.UNCLE_BOB);
+        Player winner = getCurrentPlayer();
+        remainingPlayers.removeIf(player -> player != winner);
+        currentPlayerIndex = 0;
+    }
+
     private List<Player> createPlayers(List<String> names) {
         List<Player> newPlayers = new ArrayList<>();
         for (String name : names) {

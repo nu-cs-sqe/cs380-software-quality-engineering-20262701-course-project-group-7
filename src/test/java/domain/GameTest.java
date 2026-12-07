@@ -853,6 +853,118 @@ class GameTest {
         assertSame(b, game.getCurrentPlayer());
     }
 
+    // Method 16 (playWinPair), TC1
+    @Test
+    void playWinPairDiscardsBothCardsAndCurrentPlayerWins() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.DR_YIJI);
+        a.addToHand(CardType.UNCLE_BOB);
+
+        game.playWinPair();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB), game.getDiscardedCards());
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(a, game.getWinner());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 16 (playWinPair), TC2
+    @Test
+    void playWinPairDiscardsBothCardsInAnyOrderAndKeepsOtherCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.UNCLE_BOB);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.DR_YIJI);
+
+        game.playWinPair();
+
+        assertEquals(List.of(CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB), game.getDiscardedCards());
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(a, game.getWinner());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 16 (playWinPair), TC3
+    @Test
+    void playWinPairAddsBothCardsAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.ATTACK);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.DR_YIJI);
+        a.addToHand(CardType.UNCLE_BOB);
+
+        game.playWinPair();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.DR_YIJI, CardType.UNCLE_BOB),
+                game.getDiscardedCards());
+        assertEquals(List.of(a), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(a, game.getWinner());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 16 (playWinPair), TC4
+    @Test
+    void playWinPairByMiddlePlayerLeavesOnlyThatPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        Player c = game.getCurrentPlayer();
+        removeCards(c, CardType.DEFUSE, 1);
+        removeCards(c, CardType.ATTACK, 7);
+        c.addToHand(CardType.DR_YIJI);
+        c.addToHand(CardType.UNCLE_BOB);
+        List<Player> players = game.getPlayers();
+        final List<List<CardType>> otherHands = List.of(players.get(0).getHand(),
+                players.get(1).getHand(), players.get(3).getHand(), players.get(4).getHand());
+
+        game.playWinPair();
+
+        assertSame(players.get(2), c);
+        assertEquals(List.of(c), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(c, game.getWinner());
+        assertSame(c, game.getCurrentPlayer());
+        assertEquals(otherHands, List.of(players.get(0).getHand(),
+                players.get(1).getHand(), players.get(3).getHand(), players.get(4).getHand()));
+    }
+
+    // Method 16 (playWinPair), TC5
+    @Test
+    void playWinPairByLastPlayerInOrderLeavesOnlyThatPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        Player e = game.getCurrentPlayer();
+        removeCards(e, CardType.DEFUSE, 1);
+        removeCards(e, CardType.ATTACK, 7);
+        e.addToHand(CardType.DR_YIJI);
+        e.addToHand(CardType.UNCLE_BOB);
+
+        game.playWinPair();
+
+        assertSame(game.getPlayers().get(4), e);
+        assertEquals(List.of(e), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(e, game.getWinner());
+        assertSame(e, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
