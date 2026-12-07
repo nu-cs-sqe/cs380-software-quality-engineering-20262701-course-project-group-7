@@ -358,6 +358,6 @@ cases check that `deck.shuffle()` is called with a mocked `Deck`.
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
 | TC1 | Players `[A, B]`, `A` is current and holds `[SHUFFLE]`, discard pile empty | `A`'s hand empty; discard pile `[SHUFFLE]`; `deck.shuffle()` called once; `A` is still the current player | y |
-| TC2 | `A` holds `[SHUFFLE, SHUFFLE, ATTACK]` | `A`'s hand `[SHUFFLE, ATTACK]`; discard pile `[SHUFFLE]` | n |
+| TC2 | `A` holds `[SHUFFLE, SHUFFLE, ATTACK]` | `A`'s hand `[SHUFFLE, ATTACK]`; discard pile `[SHUFFLE]` | y |
 | TC3 | `A` holds `[DEFUSE, SKIP, SHUFFLE]`; discard pile `[ATTACK]` | `A`'s hand `[DEFUSE, SKIP]`; discard pile `[ATTACK, SHUFFLE]` | n |
 | TC4 | Players `[A, B]`, `B` is current and holds `[SHUFFLE]`; `A` holds `[SHUFFLE]` | `B`'s hand empty; `A`'s hand still `[SHUFFLE]`; discard pile `[SHUFFLE]` | n |
