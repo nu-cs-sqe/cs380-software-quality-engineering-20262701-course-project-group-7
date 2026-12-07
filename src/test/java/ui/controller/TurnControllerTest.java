@@ -110,6 +110,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.ATTACK)));
     }
 
+    // PLAYABLE-02
+    @Test
+    void isPlayableReturnsTrueForSingleSkip() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.SKIP)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
