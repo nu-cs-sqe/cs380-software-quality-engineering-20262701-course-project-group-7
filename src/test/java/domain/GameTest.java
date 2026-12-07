@@ -14,6 +14,7 @@ import java.util.Random;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class GameTest {
@@ -851,6 +852,31 @@ class GameTest {
         assertEquals(List.of(CardType.SHUFFLE), a.getHand());
         assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
         assertSame(b, game.getCurrentPlayer());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = CardType.class, names = {"TACOCAT", "CATTERMELON", "HAIRY_POTATO_CAT",
+        "BEARD_CAT", "RAINBOW_RALPHING_CAT"})
+    void eachMatchingCatPairTakesTheOnlyTargetCard(CardType cat) {
+        Game game = setUpGameWithMockDeck(2);
+        Player current = game.getCurrentPlayer();
+        Player target = game.getPlayers().get(1);
+        setHand(current, cat, cat);
+        setHand(target, CardType.SKIP);
+
+        assertEquals(CardType.SKIP, game.playCatPair(cat, target));
+
+        assertEquals(List.of(CardType.SKIP), current.getHand());
+        assertEquals(List.of(), target.getHand());
+        assertEquals(List.of(cat, cat), game.getDiscardedCards());
+        assertSame(current, game.getCurrentPlayer());
+    }
+
+    private void setHand(Player player, CardType... cards) {
+        player.discardHand();
+        for (CardType card : cards) {
+            player.addToHand(card);
+        }
     }
 
     private void assertInitialDeck(Deck deck, List<Player> players) {

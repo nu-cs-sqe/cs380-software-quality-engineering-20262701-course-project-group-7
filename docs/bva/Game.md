@@ -369,5 +369,5 @@ matching pair and a different remaining player with a nonempty hand.
 
 | Case | System under test | Expected output | Implemented? |
 |------|-------------------|-----------------|--------------|
-| CP1 | For each of the five cat types, A holds only the pair; B holds only SKIP | Return SKIP; A holds SKIP, B is empty, both cats are discarded, A remains current | n |
+| CP1 | For each of the five cat types, A holds only the pair; B holds only SKIP | Return SKIP; A holds SKIP, B is empty, both cats are discarded, A remains current | y (`eachMatchingCatPairTakesTheOnlyTargetCard`) |
 | CP2 | B is current with three TACOCATs; A is not targeted; C holds DEFUSE, ATTACK, SKIP. Discard pile already contains ATTACK. Random index is first (0) or last (2) | Return and transfer only the selected card from C to B. B keeps one TACOCAT, A is unchanged, both cats follow ATTACK in the discard pile, B remains current | n |

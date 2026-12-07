@@ -117,6 +117,19 @@ public class Game {
         deck.shuffle();
     }
 
+    public CardType playCatPair(CardType cat, Player target) {
+        discardFromHand(cat);
+        discardFromHand(cat);
+        CardType taken = target.getHand().get(0);
+        takeCardFrom(target, taken);
+        return taken;
+    }
+
+    private void takeCardFrom(Player target, CardType card) {
+        target.removeFromHand(card);
+        getCurrentPlayer().addToHand(card);
+    }
+
     private List<Player> createPlayers(List<String> names) {
         List<Player> newPlayers = new ArrayList<>();
         for (String name : names) {
