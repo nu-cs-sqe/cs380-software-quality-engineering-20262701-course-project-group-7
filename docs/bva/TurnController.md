@@ -2,11 +2,13 @@
 
 ## Scope
 
-The design is in `docs/design/one-turn-design.md` (Section 5.2).
+The design is in `docs/design/one-turn-design.md` (Section 5.2), with the Cards
+phase additions in `docs/design/cards-phase-design.md` (Section 6.2).
 `TurnController` has two purposes:
 
 1. **Validate user input:** `isValidPosition` checks the position the player
-   types when reinserting an Exploding Kitten. This is the only place in the
+   types when reinserting an Exploding Kitten, and `isPlayable` checks the cards
+   the player selects before pressing Play. These are the only places in the
    turn UI where user input is validated. See below for assumptions.
 2. **Connect the view to the model:** the constructor and the handlers call the
    right view and `Game` methods in the right order. They will be tested with
@@ -47,6 +49,54 @@ Assumptions for the input check:
 | POS-11 | `"2.5"`, 10 (decimal) | `false` | :white_check_mark: |
 | POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :white_check_mark: |
 | POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :white_check_mark: |
+
+## Method under test: `static boolean isPlayable(List<CardType> selected)`
+
+- `selected` comes from `TurnView.getSelectedCards()`, so it is never `null`,
+  it only holds cards in the current player's hand, and each card in the hand
+  is in it at most once.
+- `EXPLODING_KITTEN` is never in a hand, so it is never selected and not tested.
+- There is one copy of each invented card, so two of the same cannot be
+  selected and is not tested.
+
+### Step 1–3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | The selected cards | Whether they form one play (cards-phase design, Section 2) |
+| Step 2 | Selected cards: Collection. Each card: Cases | Boolean |
+| Step 3 | Size: 0, 1, 2, 3. One card: each of the 8 single-play cards, `DEFUSE`, a cat card, `DR_YIJI`, `UNCLE_BOB`. Two cards: the same cat card (each of the 5 cat types), two different cat cards, a cat card and another card, two of the same non-cat card, `DR_YIJI` and `UNCLE_BOB` (both orders), `DR_YIJI` and another card. Three cards: three of the same cat card, `DR_YIJI` and `UNCLE_BOB` and another card | `true`, `false` |
+
+### Step 4: Test cases (each-choice)
+
+| ID | Input (selected) | Expected output | Implemented? |
+|----|------------------|-----------------|--------------|
+| PLAYABLE-01 | `[ATTACK]` | `true` | :x: |
+| PLAYABLE-02 | `[SKIP]` | `true` | :x: |
+| PLAYABLE-03 | `[FAVOR]` | `true` | :x: |
+| PLAYABLE-04 | `[SHUFFLE]` | `true` | :x: |
+| PLAYABLE-05 | `[SEE_THE_FUTURE]` | `true` | :x: |
+| PLAYABLE-06 | `[CONCEAL]` | `true` | :x: |
+| PLAYABLE-07 | `[FLIP]` | `true` | :x: |
+| PLAYABLE-08 | `[DUMPSTER_DIVE]` | `true` | :x: |
+| PLAYABLE-09 | `[DEFUSE]` | `false` (a Defuse is only used when an Exploding Kitten is drawn) | :x: |
+| PLAYABLE-10 | `[TACOCAT]` (a single cat card case) | `false` | :x: |
+| PLAYABLE-11 | `[DR_YIJI]` | `false` | :x: |
+| PLAYABLE-12 | `[UNCLE_BOB]` | `false` | :x: |
+| PLAYABLE-13 | `[TACOCAT, TACOCAT]` | `true` | :x: |
+| PLAYABLE-14 | `[CATTERMELON, CATTERMELON]` | `true` | :x: |
+| PLAYABLE-15 | `[HAIRY_POTATO_CAT, HAIRY_POTATO_CAT]` | `true` | :x: |
+| PLAYABLE-16 | `[BEARD_CAT, BEARD_CAT]` | `true` | :x: |
+| PLAYABLE-17 | `[RAINBOW_RALPHING_CAT, RAINBOW_RALPHING_CAT]` | `true` | :x: |
+| PLAYABLE-18 | `[TACOCAT, BEARD_CAT]` (two different cat cards) | `false` | :x: |
+| PLAYABLE-19 | `[TACOCAT, ATTACK]` (a cat card and another card) | `false` | :x: |
+| PLAYABLE-20 | `[SKIP, SKIP]` (two of the same non-cat card) | `false` | :x: |
+| PLAYABLE-21 | `[DR_YIJI, UNCLE_BOB]` | `true` | :x: |
+| PLAYABLE-22 | `[UNCLE_BOB, DR_YIJI]` | `true` | :x: |
+| PLAYABLE-23 | `[DR_YIJI, SKIP]` | `false` | :x: |
+| PLAYABLE-24 | `[]` (nothing selected) | `false` | :x: |
+| PLAYABLE-25 | `[TACOCAT, TACOCAT, TACOCAT]` | `false` | :x: |
+| PLAYABLE-26 | `[DR_YIJI, UNCLE_BOB, SKIP]` | `false` | :x: |
 
 ## Handlers
 
