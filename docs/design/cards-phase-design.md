@@ -279,6 +279,13 @@ rules are in Section 2.
 | Dumpster Dive | `DUMPSTER_DIVE` | Graciela | Takes a Defuse back from the discard pile |
 | Dr. Yiji and Uncle Bob | `DR_YIJI`, `UNCLE_BOB` | Fiona | Played together, the player wins (the invented win condition) |
 
+Dr. Yiji and Uncle Bob are dealt like any other card, a player can therefore be dealt 
+both in their starting hand and win on their first turn. It is
+accepted as a lucky deal since keeping the two cards out of the starting hands would
+change `Game.setup()` and its tests, and unless that player goes first, the
+players before them can still take one of the two cards with Favor or a cat
+pair.
+
 ## 9. Changes to the One Turn design
 
 This phase changes these parts of `one-turn-design.md` and the `Game`
