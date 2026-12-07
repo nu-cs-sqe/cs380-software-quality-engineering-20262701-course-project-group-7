@@ -11,7 +11,7 @@ deck is neither drawn from nor revealed.
 |------|----------------|-------------------------|--------------|
 | CON1 | 0 or 1 | No move | yes (`concealStillDiscardsWhenThePileIsTooSmall`) |
 | CON2 | 2 or 4 | Move index 0 to index 1 or 3 respectively | yes (`concealMovesOnlyTheTopCardToTheBottom`) |
-| CON3 | Mock deck of size 1 at the movement threshold | Read the size but do not call `moveCard(0, 0)` | no |
+| CON3 | Mock deck of size 1 at the movement threshold | Read the size but do not call `moveCard(0, 0)` | yes (`concealDoesNotMoveTheOnlyCard`) |
 
 ## Setup Notes
 
