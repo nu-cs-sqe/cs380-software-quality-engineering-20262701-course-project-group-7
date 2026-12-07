@@ -22,13 +22,34 @@ class GameTest {
     @ValueSource(ints = {0, 1})
     void concealStillDiscardsWhenThePileIsTooSmall(int size) {
         Game game = setUpConcealGame();
-        Player current = game.getCurrentPlayer();
+        final Player current = game.getCurrentPlayer();
         deck.add(CardType.SKIP, size);
 
         game.playConceal();
 
         assertEquals(size, deck.size());
         assertEquals(size, deck.count(CardType.SKIP));
+        assertConcealDiscard(game, current);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {2, 4})
+    void concealMovesOnlyTheTopCardToTheBottom(int size) {
+        Game game = setUpConcealGame();
+        final Player current = game.getCurrentPlayer();
+        List<CardType> cards = List.of(CardType.SKIP, CardType.FAVOR,
+                CardType.FLIP, CardType.ATTACK).subList(0, size);
+        for (CardType card : cards) {
+            deck.add(card, 1);
+        }
+
+        game.playConceal();
+
+        assertEquals(size, deck.size());
+        for (CardType card : cards.subList(1, size)) {
+            assertEquals(card, deck.draw());
+        }
+        assertEquals(cards.get(0), deck.draw());
         assertConcealDiscard(game, current);
     }
 
