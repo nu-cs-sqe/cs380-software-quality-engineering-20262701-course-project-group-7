@@ -164,6 +164,12 @@ class TurnControllerTest {
         assertFalse(TurnController.isPlayable(List.of(CardType.TACOCAT)));
     }
 
+    // PLAYABLE-11
+    @Test
+    void isPlayableReturnsFalseForSingleDrYiji() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.DR_YIJI)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
