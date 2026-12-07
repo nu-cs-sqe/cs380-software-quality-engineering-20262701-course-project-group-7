@@ -1,5 +1,19 @@
 # BVA Analysis for Game Class
 
+## Method: `public void playConceal()`
+
+The current player holds CONCEAL and another card, and the discard pile
+already contains ATTACK. In every case, only CONCEAL leaves the hand, it
+follows ATTACK in the discard pile, and the same player continues. The
+deck is neither drawn from nor revealed.
+
+| Case | Draw pile size | Expected deck operation | Implemented? |
+|------|----------------|-------------------------|--------------|
+| CON1 | 0 or 1 | No move | no |
+| CON2 | 2 or 4 | Move index 0 to index 1 or 3 respectively | no |
+
+## Setup Notes
+
 Notes:
 - The specification is `docs/design/game-setup-phase.md`. The UI validates the
   player count (2 to 5) and non-blank, case-sensitive unique names before

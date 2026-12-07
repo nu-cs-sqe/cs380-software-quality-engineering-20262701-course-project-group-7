@@ -237,3 +237,15 @@ each-choice
 | TC4 | Deck [ATTACK, SKIP, FAVOR], `insertAt(EXPLODING_KITTEN, 0)` | draws = EXPLODING_KITTEN, ATTACK, SKIP, FAVOR | yes |
 | TC5 | Deck [ATTACK, SKIP, FAVOR], `insertAt(EXPLODING_KITTEN, 3)` | draws = ATTACK, SKIP, FAVOR, EXPLODING_KITTEN | yes |
 | TC6 | standard deck after one `draw` (55 cards), `insertAt(EXPLODING_KITTEN, 55)` | size = 56; count(EXPLODING_KITTEN) = 4; last draw = EXPLODING_KITTEN | yes |
+
+## Method: `public void moveCard(int from, int to)`
+
+Positions are valid indices; `to` is the final index after removal.
+In the table, A = ATTACK, S = SKIP, F = FAVOR. Order is top first.
+
+| Case | Initial deck and move | Expected draw order (size unchanged) | Implemented? |
+|------|-----------------------|--------------------------------------|--------------|
+| MOVE1 | [A], 0 to 0 | [A] | no |
+| MOVE2 | [A, S, F], 0 to 2 | [S, F, A] | no |
+| MOVE3 | [A, S, F], 2 to 1 | [A, F, S] | no |
+| MOVE4 | [A, S, F], 1 to 0 | [S, A, F] | no |
