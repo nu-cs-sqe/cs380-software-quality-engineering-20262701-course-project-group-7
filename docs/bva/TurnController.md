@@ -65,7 +65,7 @@ Assumptions for the input check:
 |------|-------|--------|
 | Step 1 | The selected cards | Whether they form one play (cards-phase design, Section 2) |
 | Step 2 | Selected cards: Collection. Each card: Cases | Boolean |
-| Step 3 | Size: 0, 1, 2, 3. One card: each of the 8 single-play cards, `DEFUSE`, a cat card, `DR_YIJI`, `UNCLE_BOB`. Two cards: the same cat card (each of the 5 cat types), two different cat cards, a cat card and another card, two of the same non-cat card, `DR_YIJI` and `UNCLE_BOB` (both orders), `DR_YIJI` and another card. Three cards: three of the same cat card, `DR_YIJI` and `UNCLE_BOB` and another card | `true`, `false` |
+| Step 3 | Size: 0, 1, 2, 3. One card: each of the 8 single-play cards, `DEFUSE`, a cat card, `DR_YIJI`, `UNCLE_BOB`. Two cards: the same cat card (each of the 5 cat types), two different cat cards, a cat card and another card, two of the same non-cat card, `DR_YIJI` and `UNCLE_BOB` (both orders), `DR_YIJI` and another card. Three cards: three of the same cat card, a single-play card followed by `DR_YIJI` and `UNCLE_BOB` | `true`, `false` |
 
 ### Step 4: Test cases (each-choice)
 
@@ -96,7 +96,7 @@ Assumptions for the input check:
 | PLAYABLE-23 | `[DR_YIJI, SKIP]` | `false` | :white_check_mark: |
 | PLAYABLE-24 | `[]` (nothing selected) | `false` | :white_check_mark: |
 | PLAYABLE-25 | `[TACOCAT, TACOCAT, TACOCAT]` | `false` | :x: |
-| PLAYABLE-26 | `[DR_YIJI, UNCLE_BOB, SKIP]` | `false` | :x: |
+| PLAYABLE-26 | `[SKIP, DR_YIJI, UNCLE_BOB]` (starts with a single-play card) | `false` | :x: |
 
 ## Handlers
 
