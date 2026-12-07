@@ -152,6 +152,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.DUMPSTER_DIVE)));
     }
 
+    // PLAYABLE-09
+    @Test
+    void isPlayableReturnsFalseForSingleDefuse() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.DEFUSE)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {

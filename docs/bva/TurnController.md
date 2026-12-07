@@ -79,7 +79,7 @@ Assumptions for the input check:
 | PLAYABLE-06 | `[CONCEAL]` | `true` | :white_check_mark: |
 | PLAYABLE-07 | `[FLIP]` | `true` | :white_check_mark: |
 | PLAYABLE-08 | `[DUMPSTER_DIVE]` | `true` | :white_check_mark: |
-| PLAYABLE-09 | `[DEFUSE]` | `false` (a Defuse is only used when an Exploding Kitten is drawn) | :x: |
+| PLAYABLE-09 | `[DEFUSE]` | `false` (a Defuse is only used when an Exploding Kitten is drawn) | :white_check_mark: |
 | PLAYABLE-10 | `[TACOCAT]` (a single cat card case) | `false` | :x: |
 | PLAYABLE-11 | `[DR_YIJI]` | `false` | :x: |
 | PLAYABLE-12 | `[UNCLE_BOB]` | `false` | :x: |

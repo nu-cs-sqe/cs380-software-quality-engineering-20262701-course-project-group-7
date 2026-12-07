@@ -4,13 +4,18 @@ import domain.CardType;
 import domain.DrawResult;
 import domain.Game;
 import domain.Player;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 import ui.view.TurnView;
 
 public class TurnController {
 
     private static final String INVALID_POSITION_KEY = "turn.position.invalid";
+    private static final Set<CardType> SINGLE_PLAY_CARDS = EnumSet.of(
+            CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
+            CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
 
     private final TurnView view;
     private final Game game;
@@ -37,7 +42,7 @@ public class TurnController {
     }
 
     public static boolean isPlayable(List<CardType> selected) {
-        return true;
+        return SINGLE_PLAY_CARDS.contains(selected.get(0));
     }
 
     private void handleRevealHand() {
