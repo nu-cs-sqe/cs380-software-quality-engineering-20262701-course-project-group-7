@@ -140,6 +140,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.CONCEAL)));
     }
 
+    // PLAYABLE-07
+    @Test
+    void isPlayableReturnsTrueForSingleFlip() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.FLIP)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
