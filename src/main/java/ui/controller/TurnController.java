@@ -33,6 +33,7 @@ public class TurnController {
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
+        view.setOnPlayCard(this::handlePlayCard);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -52,6 +53,9 @@ public class TurnController {
                     || (PAIR_CARDS.contains(selected.get(0)) && selected.get(1) == selected.get(0));
         }
         return selected.size() == 1 && SINGLE_PLAY_CARDS.contains(selected.get(0));
+    }
+
+    private void handlePlayCard() {
     }
 
     private void handleRevealHand() {
