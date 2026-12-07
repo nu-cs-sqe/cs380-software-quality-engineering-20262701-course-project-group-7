@@ -116,6 +116,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.SKIP)));
     }
 
+    // PLAYABLE-03
+    @Test
+    void isPlayableReturnsTrueForSingleFavor() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.FAVOR)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
