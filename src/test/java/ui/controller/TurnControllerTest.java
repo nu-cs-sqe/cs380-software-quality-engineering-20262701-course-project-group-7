@@ -232,6 +232,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB)));
     }
 
+    // PLAYABLE-22
+    @Test
+    void isPlayableReturnsTrueForUncleBobThenDrYiji() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.UNCLE_BOB, CardType.DR_YIJI)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
