@@ -95,7 +95,7 @@ Assumptions for the input check:
 | PLAYABLE-22 | `[UNCLE_BOB, DR_YIJI]` | `true` | :white_check_mark: |
 | PLAYABLE-23 | `[DR_YIJI, SKIP]` | `false` | :white_check_mark: |
 | PLAYABLE-24 | `[]` (nothing selected) | `false` | :white_check_mark: |
-| PLAYABLE-25 | `[TACOCAT, TACOCAT, TACOCAT]` | `false` | :x: |
+| PLAYABLE-25 | `[TACOCAT, TACOCAT, TACOCAT]` | `false` | :white_check_mark: |
 | PLAYABLE-26 | `[SKIP, DR_YIJI, UNCLE_BOB]` (starts with a single-play card) | `false` | :x: |
 
 ## Handlers
