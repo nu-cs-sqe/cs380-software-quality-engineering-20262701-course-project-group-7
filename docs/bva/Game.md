@@ -334,3 +334,31 @@ Comment: This was bva as a public method but then was turned into package privat
 | TC7 | Discard pile at max size minus 1, hand `[DEFUSE, ATTACK]`, discard `DEFUSE` | Discard pile at max size | y |
 | TC8 | One test per card type | Card removed from hand; added to discard pile | y |
 
+## Method 16: ```public void playWinPair()```
+
+Method 15 is `playShuffle` (Shuffle card PR).
+
+The specification is `docs/design/cards-phase-design.md`: discards
+a `DR_YIJI` and an `UNCLE_BOB` from the current player's hand, then removes
+every other player from the remaining players, so the current player is the
+only one left and wins. The UI only calls it when the current player holds both
+cards, so a hand without them is not tested.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile, remaining players, index of the current player | Updated hand, updated discard pile, remaining players, game over, winner, current player |
+| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index | Collection. Boolean. Pointer |
+| Step 3 | Hand: only the two cards, other cards too, `DR_YIJI` first, `UNCLE_BOB` first. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1 | Hand size decreases by 2. Discard pile gains `DR_YIJI`, then `UNCLE_BOB`. Remaining players: only the current player. `isGameOver()` true. `getWinner()` and `getCurrentPlayer()` are the current player |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current and holds `[DR_YIJI, UNCLE_BOB]`, discard pile empty | `A`'s hand empty; discard pile `[DR_YIJI, UNCLE_BOB]`; remaining players `[A]`; `isGameOver()` true; `getWinner()` and `getCurrentPlayer()` are `A` | n |
+| TC2 | `A` holds `[UNCLE_BOB, SKIP, DR_YIJI]` (`UNCLE_BOB` first, another card in between) | `A`'s hand `[SKIP]`; discard pile `[DR_YIJI, UNCLE_BOB]` | n |
+| TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | n |
+| TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | n |
+| TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | n |
