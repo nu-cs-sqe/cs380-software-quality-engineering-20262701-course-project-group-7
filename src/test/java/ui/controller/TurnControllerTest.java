@@ -128,6 +128,12 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.SHUFFLE)));
     }
 
+    // PLAYABLE-05
+    @Test
+    void isPlayableReturnsTrueForSingleSeeTheFuture() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.SEE_THE_FUTURE)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
