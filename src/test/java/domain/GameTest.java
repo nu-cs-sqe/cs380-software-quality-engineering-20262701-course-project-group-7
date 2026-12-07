@@ -872,6 +872,35 @@ class GameTest {
         assertSame(current, game.getCurrentPlayer());
     }
 
+    @ParameterizedTest
+    @ValueSource(ints = {0, 2})
+    void matchingCatPairTakesTheRandomlySelectedCard(int index) {
+        Random random = EasyMock.createStrictMock(Random.class);
+        EasyMock.expect(random.nextInt(3)).andReturn(index);
+        EasyMock.replay(random);
+        Game game = setUpGameWithMockDeck(3, random);
+        Player bystander = game.getCurrentPlayer();
+        final List<CardType> originalHand = bystander.getHand();
+        game.endTurn();
+        Player current = game.getCurrentPlayer();
+        Player target = game.getPlayers().get(2);
+        CardType cat = CardType.TACOCAT;
+        game.discardFromHand(CardType.ATTACK);
+        setHand(current, cat, cat, cat);
+        setHand(target, CardType.DEFUSE, CardType.ATTACK, CardType.SKIP);
+        List<CardType> remaining = new ArrayList<>(target.getHand());
+        CardType expected = remaining.remove(index);
+
+        assertEquals(expected, game.playCatPair(cat, target));
+
+        EasyMock.verify(random);
+        assertEquals(List.of(cat, expected), current.getHand());
+        assertEquals(remaining, target.getHand());
+        assertEquals(originalHand, bystander.getHand());
+        assertEquals(List.of(CardType.ATTACK, cat, cat), game.getDiscardedCards());
+        assertSame(current, game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
@@ -947,6 +976,10 @@ class GameTest {
     private Deck deck;
 
     private Game setUpGameWithMockDeck(int playerCount) {
+        return setUpGameWithMockDeck(playerCount, new Random(0));
+    }
+
+    private Game setUpGameWithMockDeck(int playerCount, Random random) {
         deck = EasyMock.createNiceMock(Deck.class);
         EasyMock.expect(deck.count(CardType.DEFUSE)).andReturn(6).anyTimes();
         EasyMock.expect(deck.count(CardType.EXPLODING_KITTEN)).andReturn(4).anyTimes();
@@ -956,7 +989,7 @@ class GameTest {
         EasyMock.expect(deck.draw()).andReturn(CardType.ATTACK).anyTimes();
         EasyMock.replay(deck);
 
-        Game game = new Game(deck, namesFor(playerCount), new Random(0));
+        Game game = new Game(deck, namesFor(playerCount), random);
         game.setup();
         return game;
     }

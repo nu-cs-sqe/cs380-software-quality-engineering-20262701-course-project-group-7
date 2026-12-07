@@ -120,7 +120,8 @@ public class Game {
     public CardType playCatPair(CardType cat, Player target) {
         discardFromHand(cat);
         discardFromHand(cat);
-        CardType taken = target.getHand().get(0);
+        int index = random.nextInt(target.getHandSize());
+        CardType taken = target.getHand().get(index);
         takeCardFrom(target, taken);
         return taken;
     }
