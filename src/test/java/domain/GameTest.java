@@ -853,6 +853,29 @@ class GameTest {
                 players.get(1).getHand(), players.get(3).getHand(), players.get(4).getHand()));
     }
 
+    // Method 16 (playWinPair), TC5
+    @Test
+    void playWinPairByLastPlayerInOrderLeavesOnlyThatPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        Player e = game.getCurrentPlayer();
+        removeCards(e, CardType.DEFUSE, 1);
+        removeCards(e, CardType.ATTACK, 7);
+        e.addToHand(CardType.DR_YIJI);
+        e.addToHand(CardType.UNCLE_BOB);
+
+        game.playWinPair();
+
+        assertSame(game.getPlayers().get(4), e);
+        assertEquals(List.of(e), game.getRemainingPlayers());
+        assertTrue(game.isGameOver());
+        assertSame(e, game.getWinner());
+        assertSame(e, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
