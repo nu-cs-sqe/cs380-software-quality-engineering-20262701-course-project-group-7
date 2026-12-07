@@ -660,6 +660,35 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // PLAY-03
+    @Test
+    void playShuffleShufflesThenShowsUpdatedHand() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.DEFUSE);
+        ana.addToHand(CardType.TACOCAT);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        game.playShuffle();
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SHUFFLE));
+        view.clearError();
+        view.showHand(List.of(CardType.DEFUSE, CardType.TACOCAT));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {

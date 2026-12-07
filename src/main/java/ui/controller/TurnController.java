@@ -59,9 +59,14 @@ public class TurnController {
     }
 
     private void handlePlayCard() {
-        view.getSelectedCards();
+        List<CardType> selected = view.getSelectedCards();
         view.clearError();
-        view.showError(cannotPlayMessage);
+        if (!isPlayable(selected)) {
+            view.showError(cannotPlayMessage);
+        } else if (selected.get(0) == CardType.SHUFFLE) {
+            game.playShuffle();
+            view.showHand(game.getCurrentPlayer().getHand());
+        }
     }
 
     private void handleRevealHand() {
