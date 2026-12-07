@@ -22,7 +22,7 @@ class GameTest {
     void isSetUpRemainsFalseWithoutInspectingDeck() {
         Deck deck = EasyMock.createStrictMock(Deck.class);
         EasyMock.replay(deck);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         assertFalse(game.isSetUp());
         assertFalse(game.isSetUp());
@@ -34,7 +34,7 @@ class GameTest {
     void setupFollowsOfficialRulesForEachPlayerCount(int count) {
         Deck deck = Deck.createStandardDeck(new Random(0));
         List<String> names = namesFor(count);
-        Game game = new Game(deck, names);
+        Game game = new Game(deck, names, new Random(0));
 
         game.setup();
 
@@ -44,7 +44,8 @@ class GameTest {
 
     @Test
     void setupPreservesValidatedNamesExactly() {
-        Game game = new Game(Deck.createStandardDeck(new Random(0)), List.of(" A ", "a"));
+        Game game = new Game(Deck.createStandardDeck(new Random(0)), List.of(" A ", "a"),
+                new Random(0));
 
         game.setup();
 
@@ -55,7 +56,7 @@ class GameTest {
     @Test
     void repeatedSetupPreservesExistingState() {
         Deck deck = Deck.createStandardDeck(new Random(0));
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         game.setup();
         final Player current = game.getCurrentPlayer();
         final List<Player> players = game.getPlayers();
@@ -78,7 +79,7 @@ class GameTest {
 
     @Test
     void queriesRejectAccessBeforeSetup() {
-        Game game = new Game(Deck.createStandardDeck(new Random(0)), namesFor(2));
+        Game game = new Game(Deck.createStandardDeck(new Random(0)), namesFor(2), new Random(0));
 
         assertEquals("Game has not been set up.",
                 assertThrows(IllegalStateException.class, game::getCurrentPlayer).getMessage());
@@ -88,7 +89,7 @@ class GameTest {
 
     @Test
     void playerQueriesDoNotAdvanceTurnOrExposeMutableList() {
-        Game game = new Game(Deck.createStandardDeck(new Random(0)), namesFor(2));
+        Game game = new Game(Deck.createStandardDeck(new Random(0)), namesFor(2), new Random(0));
         game.setup();
         Player first = game.getCurrentPlayer();
 
@@ -102,7 +103,7 @@ class GameTest {
     @Test
     void callerCannotChangeStoredNamesBeforeSetup() {
         List<String> names = namesFor(2);
-        Game game = new Game(Deck.createStandardDeck(new Random(0)), names);
+        Game game = new Game(Deck.createStandardDeck(new Random(0)), names, new Random(0));
 
         names.set(0, "Changed");
         names.clear();
@@ -116,7 +117,7 @@ class GameTest {
     @Test
     void setupCanRetryAfterDeckIsReplenished() {
         Deck deck = customDeck(13, 2, 1);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         assertEquals("Deck does not contain enough cards for setup.",
                 assertThrows(IllegalStateException.class, game::setup).getMessage());
 
@@ -152,7 +153,7 @@ class GameTest {
     @ValueSource(ints = {14, 15})
     void setupAcceptsDrawableCardBoundary(int ordinaryCards) {
         Deck deck = customDeck(ordinaryCards, 2, 1);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         game.setup();
 
@@ -169,7 +170,7 @@ class GameTest {
     @ValueSource(ints = {3, 4})
     void returnedDefusesCountTowardDrawableBoundary(int defuses) {
         Deck deck = customDeck(16 - defuses, defuses, 1);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         game.setup();
 
@@ -196,7 +197,7 @@ class GameTest {
         deck.add(CardType.EXPLODING_KITTEN, 1);
         deck.shuffle();
         EasyMock.replay(deck);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         game.setup();
 
@@ -212,7 +213,7 @@ class GameTest {
         IllegalStateException failure = new IllegalStateException("Simulated draw failure");
         EasyMock.expect(deck.draw()).andThrow(failure);
         EasyMock.replay(deck);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         assertSame(failure, assertThrows(IllegalStateException.class, game::setup));
 
@@ -231,7 +232,7 @@ class GameTest {
         deck.add(CardType.EXPLODING_KITTEN, 1);
         deck.shuffle();
         EasyMock.replay(deck);
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
 
         game.setup();
 
@@ -763,6 +764,95 @@ class GameTest {
         assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
     }
 
+    // Method 15 (playShuffle), TC1
+    @Test
+    void playShuffleDiscardsShuffleAndShufflesDrawPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC2
+    @Test
+    void playShuffleRemovesOnlyOneOfDuplicateShuffles() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        a.addToHand(CardType.SHUFFLE);
+        a.addToHand(CardType.ATTACK);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(List.of(CardType.SHUFFLE, CardType.ATTACK), a.getHand());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC3
+    @Test
+    void playShuffleRemovesLastCardAndAddsItAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.ATTACK);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.SHUFFLE);
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(List.of(CardType.DEFUSE, CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    // Method 15 (playShuffle), TC4
+    @Test
+    void playShuffleDiscardsCurrentPlayersShuffleNotAnotherPlayers() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SHUFFLE);
+        Player b = game.getPlayers().get(1);
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SHUFFLE);
+        game.endTurn();
+        EasyMock.reset(deck);
+        deck.shuffle();
+        EasyMock.replay(deck);
+
+        game.playShuffle();
+
+        EasyMock.verify(deck);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.SHUFFLE), a.getHand());
+        assertEquals(List.of(CardType.SHUFFLE), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
@@ -792,7 +882,7 @@ class GameTest {
     }
 
     private void assertInsufficientDeck(Deck deck) {
-        Game game = new Game(deck, namesFor(2));
+        Game game = new Game(deck, namesFor(2), new Random(0));
         final Map<CardType, Integer> counts = cardCounts(deck);
         final int size = deck.size();
 
@@ -840,7 +930,7 @@ class GameTest {
         EasyMock.expect(deck.draw()).andReturn(CardType.ATTACK).anyTimes();
         EasyMock.replay(deck);
 
-        Game game = new Game(deck, namesFor(playerCount));
+        Game game = new Game(deck, namesFor(playerCount), new Random(0));
         game.setup();
         return game;
     }

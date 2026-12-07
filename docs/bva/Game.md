@@ -3,7 +3,7 @@
 Notes:
 - The specification is `docs/design/game-setup-phase.md`. The UI validates the
   player count (2 to 5) and non-blank, case-sensitive unique names before
-  calling `new Game(deck, playerNames)`, so the domain does not BVA or test
+  calling `new Game(deck, playerNames, random)`, so the domain does not BVA or test
   invalid user input or nulls (team standards).
 - `Game` keeps the given names and their order; `setup()` takes no arguments.
 - Internal exception messages are plain English diagnostics, not locale keys.
@@ -334,3 +334,30 @@ Comment: This was bva as a public method but then was turned into package privat
 | TC7 | Discard pile at max size minus 1, hand `[DEFUSE, ATTACK]`, discard `DEFUSE` | Discard pile at max size | y |
 | TC8 | One test per card type | Card removed from hand; added to discard pile | y |
 
+
+## Method 15: ```public void playShuffle()```
+
+The specification is `docs/design/cards-phase-design.md`: discards
+a `SHUFFLE` from the current player's hand, then shuffles the draw pile with
+`deck.shuffle()`. The UI only calls it when the current player holds a
+`SHUFFLE`, so a hand without one is not tested.
+How the cards are shuffled is covered by `Deck.shuffle()` and tests, so these
+cases check that `deck.shuffle()` is called with a mocked `Deck`.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile, draw pile | Updated hand, updated discard pile, shuffled draw pile, current player |
+| Step 2 | Hand: Collection. Discard pile: Collection. Current player: Pointer | Collection |
+| Step 3 | Hand: one card, more than one card, duplicate `SHUFFLE`s, `SHUFFLE` first, `SHUFFLE` last. Discard pile: empty, not empty. Current player: first player, other player | Hand size decreases by 1. Discard pile gains `SHUFFLE` as its last card. `deck.shuffle()` called once. Current player unchanged |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current and holds `[SHUFFLE]`, discard pile empty | `A`'s hand empty; discard pile `[SHUFFLE]`; `deck.shuffle()` called once; `A` is still the current player | y |
+| TC2 | `A` holds `[SHUFFLE, SHUFFLE, ATTACK]` | `A`'s hand `[SHUFFLE, ATTACK]`; discard pile `[SHUFFLE]` | y |
+| TC3 | `A` holds `[DEFUSE, SKIP, SHUFFLE]`; discard pile `[ATTACK]` | `A`'s hand `[DEFUSE, SKIP]`; discard pile `[ATTACK, SHUFFLE]` | y |
+| TC4 | Players `[A, B]`, `B` is current and holds `[SHUFFLE]`; `A` holds `[SHUFFLE]` | `B`'s hand empty; `A`'s hand still `[SHUFFLE]`; discard pile `[SHUFFLE]` | y |

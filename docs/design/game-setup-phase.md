@@ -68,9 +68,10 @@ for this increment.
 | `- static final String ALREADY_SET_UP_MESSAGE` | Internal diagnostic `Game has already been set up.` |
 | `- static final String NOT_SET_UP_MESSAGE` | Internal diagnostic `Game has not been set up.` |
 | `- final Deck deck` | Non-null collaborator injected by the caller. |
+| `- final Random random` | Injected by the caller. Used by the Cards phase to pick the card a cat pair takes (`cards-phase-design.md`, Section 4.3); setup does not use it. |
 | `- final List<Player> players` | Owned Player entities created from validated names, in input order. |
 | `- boolean isSetUp = false` | Becomes true only after all setup steps succeed. |
-| `+ Game(Deck deck, List<String> playerNames)` | Creates players with empty hands in input order. Does not inspect or mutate the deck. Inputs are non-null and names are already validated by the UI. |
+| `+ Game(Deck deck, List<String> playerNames, Random random)` | Creates players with empty hands in input order and stores `random`. Does not inspect or mutate the deck. Inputs are non-null and names are already validated by the UI. |
 | `+ void setup()` | Runs Section 5 on the players created by the constructor. |
 | `+ Player getCurrentPlayer()` | Returns the first player after setup, without advancing the turn. Throws `IllegalStateException("Game has not been set up.")` before successful setup. |
 | `+ List<Player> getPlayers()` | Returns an unmodifiable copy of the list in input order after setup. The Player objects remain mutable. Throws `IllegalStateException("Game has not been set up.")` before successful setup. |
@@ -216,7 +217,7 @@ switches language, and asks the router for the turn screen when Begin is pressed
 1. Reads `view.getEnteredNames()` and calls `view.clearError()`.
 2. If `hasBlankName(names)`, calls `view.showError(bundle.getString(BLANK_NAME_KEY))` and stops.
 3. Otherwise, if `hasDuplicateName(names)`, calls `view.showError(bundle.getString(DUPLICATE_NAME_KEY))` and stops.
-4. Otherwise, creates `new Game(Deck.createStandardDeck(random), names)`, calls
+4. Otherwise, creates `new Game(Deck.createStandardDeck(random), names, random)`, calls
    `setup()`, keeps it in `game`, and calls `view.showPlayers(...)` with the
    player names in turn order and the current player's name.
 5. If step 4 throws `IllegalStateException`, calls
