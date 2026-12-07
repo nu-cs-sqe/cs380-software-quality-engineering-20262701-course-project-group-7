@@ -3,7 +3,7 @@
 Notes:
 - The specification is `docs/design/game-setup-phase.md`. The UI validates the
   player count (2 to 5) and non-blank, case-sensitive unique names before
-  calling `new Game(deck, playerNames)`, so the domain does not BVA or test
+  calling `new Game(deck, playerNames, random)`, so the domain does not BVA or test
   invalid user input or nulls (team standards).
 - `Game` keeps the given names and their order; `setup()` takes no arguments.
 - Internal exception messages are plain English diagnostics, not locale keys.
