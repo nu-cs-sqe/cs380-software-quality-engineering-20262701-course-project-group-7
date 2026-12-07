@@ -13,6 +13,7 @@ import ui.view.TurnView;
 public class TurnController {
 
     private static final String INVALID_POSITION_KEY = "turn.position.invalid";
+    private static final String CANNOT_PLAY_KEY = "turn.play.invalid";
     private static final Set<CardType> SINGLE_PLAY_CARDS = EnumSet.of(
             CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
             CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
@@ -25,11 +26,13 @@ public class TurnController {
     private final TurnView view;
     private final Game game;
     private final String invalidPositionMessage;
+    private final String cannotPlayMessage;
 
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
         this.view = view;
         this.game = game;
         invalidPositionMessage = bundle.getString(INVALID_POSITION_KEY);
+        cannotPlayMessage = bundle.getString(CANNOT_PLAY_KEY);
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
@@ -56,6 +59,9 @@ public class TurnController {
     }
 
     private void handlePlayCard() {
+        view.getSelectedCards();
+        view.clearError();
+        view.showError(cannotPlayMessage);
     }
 
     private void handleRevealHand() {
