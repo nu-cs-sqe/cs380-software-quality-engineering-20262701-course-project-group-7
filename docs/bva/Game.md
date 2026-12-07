@@ -9,7 +9,7 @@ deck is neither drawn from nor revealed.
 
 | Case | Draw pile size | Expected deck operation | Implemented? |
 |------|----------------|-------------------------|--------------|
-| CON1 | 0 or 1 | No move | no |
+| CON1 | 0 or 1 | No move | yes (`concealStillDiscardsWhenThePileIsTooSmall`) |
 | CON2 | 2 or 4 | Move index 0 to index 1 or 3 respectively | no |
 
 ## Setup Notes
