@@ -188,6 +188,13 @@ class TurnControllerTest {
         assertTrue(TurnController.isPlayable(List.of(CardType.CATTERMELON, CardType.CATTERMELON)));
     }
 
+    // PLAYABLE-15
+    @Test
+    void isPlayableReturnsTrueForTwoHairyPotatoCats() {
+        assertTrue(TurnController.isPlayable(
+                List.of(CardType.HAIRY_POTATO_CAT, CardType.HAIRY_POTATO_CAT)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
