@@ -104,6 +104,166 @@ class TurnControllerTest {
         assertFalse(TurnController.isValidPosition("99999999999", 10));
     }
 
+    // PLAYABLE-01
+    @Test
+    void isPlayableReturnsTrueForSingleAttack() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.ATTACK)));
+    }
+
+    // PLAYABLE-02
+    @Test
+    void isPlayableReturnsTrueForSingleSkip() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.SKIP)));
+    }
+
+    // PLAYABLE-03
+    @Test
+    void isPlayableReturnsTrueForSingleFavor() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.FAVOR)));
+    }
+
+    // PLAYABLE-04
+    @Test
+    void isPlayableReturnsTrueForSingleShuffle() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.SHUFFLE)));
+    }
+
+    // PLAYABLE-05
+    @Test
+    void isPlayableReturnsTrueForSingleSeeTheFuture() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.SEE_THE_FUTURE)));
+    }
+
+    // PLAYABLE-06
+    @Test
+    void isPlayableReturnsTrueForSingleConceal() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.CONCEAL)));
+    }
+
+    // PLAYABLE-07
+    @Test
+    void isPlayableReturnsTrueForSingleFlip() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.FLIP)));
+    }
+
+    // PLAYABLE-08
+    @Test
+    void isPlayableReturnsTrueForSingleDumpsterDive() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.DUMPSTER_DIVE)));
+    }
+
+    // PLAYABLE-09
+    @Test
+    void isPlayableReturnsFalseForSingleDefuse() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.DEFUSE)));
+    }
+
+    // PLAYABLE-10
+    @Test
+    void isPlayableReturnsFalseForSingleTacocat() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.TACOCAT)));
+    }
+
+    // PLAYABLE-11
+    @Test
+    void isPlayableReturnsFalseForSingleDrYiji() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.DR_YIJI)));
+    }
+
+    // PLAYABLE-12
+    @Test
+    void isPlayableReturnsFalseForSingleUncleBob() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.UNCLE_BOB)));
+    }
+
+    // PLAYABLE-13
+    @Test
+    void isPlayableReturnsTrueForTwoTacocats() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.TACOCAT, CardType.TACOCAT)));
+    }
+
+    // PLAYABLE-14
+    @Test
+    void isPlayableReturnsTrueForTwoCattermelons() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.CATTERMELON, CardType.CATTERMELON)));
+    }
+
+    // PLAYABLE-15
+    @Test
+    void isPlayableReturnsTrueForTwoHairyPotatoCats() {
+        assertTrue(TurnController.isPlayable(
+                List.of(CardType.HAIRY_POTATO_CAT, CardType.HAIRY_POTATO_CAT)));
+    }
+
+    // PLAYABLE-16
+    @Test
+    void isPlayableReturnsTrueForTwoBeardCats() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.BEARD_CAT, CardType.BEARD_CAT)));
+    }
+
+    // PLAYABLE-17
+    @Test
+    void isPlayableReturnsTrueForTwoRainbowRalphingCats() {
+        assertTrue(TurnController.isPlayable(
+                List.of(CardType.RAINBOW_RALPHING_CAT, CardType.RAINBOW_RALPHING_CAT)));
+    }
+
+    // PLAYABLE-18
+    @Test
+    void isPlayableReturnsFalseForTwoDifferentCats() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.TACOCAT, CardType.BEARD_CAT)));
+    }
+
+    // PLAYABLE-19
+    @Test
+    void isPlayableReturnsFalseForCatAndAttack() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.TACOCAT, CardType.ATTACK)));
+    }
+
+    // PLAYABLE-20
+    @Test
+    void isPlayableReturnsFalseForTwoSkips() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.SKIP, CardType.SKIP)));
+    }
+
+    // PLAYABLE-21
+    @Test
+    void isPlayableReturnsTrueForDrYijiThenUncleBob() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB)));
+    }
+
+    // PLAYABLE-22
+    @Test
+    void isPlayableReturnsTrueForUncleBobThenDrYiji() {
+        assertTrue(TurnController.isPlayable(List.of(CardType.UNCLE_BOB, CardType.DR_YIJI)));
+    }
+
+    // PLAYABLE-23
+    @Test
+    void isPlayableReturnsFalseForDrYijiAndSkip() {
+        assertFalse(TurnController.isPlayable(List.of(CardType.DR_YIJI, CardType.SKIP)));
+    }
+
+    // PLAYABLE-24
+    @Test
+    void isPlayableReturnsFalseForNothingSelected() {
+        assertFalse(TurnController.isPlayable(List.of()));
+    }
+
+    // PLAYABLE-25
+    @Test
+    void isPlayableReturnsFalseForThreeTacocats() {
+        assertFalse(TurnController.isPlayable(
+                List.of(CardType.TACOCAT, CardType.TACOCAT, CardType.TACOCAT)));
+    }
+
+    // PLAYABLE-26
+    @Test
+    void isPlayableReturnsFalseForSkipAndWinPair() {
+        assertFalse(TurnController.isPlayable(
+                List.of(CardType.SKIP, CardType.DR_YIJI, CardType.UNCLE_BOB)));
+    }
+
     // CTRL-01
     @Test
     void constructorRegistersHandlersThenShowsTextAndFirstTurn() {
@@ -113,6 +273,7 @@ class TurnControllerTest {
         view.setOnRevealHand(EasyMock.anyObject());
         view.setOnDraw(EasyMock.anyObject());
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.replay(view, game);
@@ -131,6 +292,7 @@ class TurnControllerTest {
         view.setOnRevealHand(EasyMock.anyObject());
         view.setOnDraw(EasyMock.anyObject());
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.replay(view, game);
@@ -159,6 +321,7 @@ class TurnControllerTest {
         view.setOnRevealHand(EasyMock.capture(revealHandler));
         view.setOnDraw(EasyMock.anyObject());
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(List.of(CardType.DEFUSE, CardType.TACOCAT, CardType.TACOCAT,
@@ -187,6 +350,7 @@ class TurnControllerTest {
         view.setOnRevealHand(EasyMock.capture(revealHandler));
         view.setOnDraw(EasyMock.anyObject());
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(List.of(CardType.DEFUSE, CardType.BEARD_CAT));
@@ -211,8 +375,10 @@ class TurnControllerTest {
         Capture<Runnable> drawHandler = EasyMock.newCapture();
         view.setOnDraw(EasyMock.capture(drawHandler));
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showTurn("Ben");
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
@@ -234,8 +400,10 @@ class TurnControllerTest {
         Capture<Runnable> drawHandler = EasyMock.newCapture();
         view.setOnDraw(EasyMock.capture(drawHandler));
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showReinsertPrompt(20);
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
@@ -260,8 +428,10 @@ class TurnControllerTest {
         Capture<Runnable> drawHandler = EasyMock.newCapture();
         view.setOnDraw(EasyMock.capture(drawHandler));
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showEliminated("Ana");
         view.showTurn("Ben");
         EasyMock.replay(view, game);
@@ -287,8 +457,10 @@ class TurnControllerTest {
         Capture<Runnable> drawHandler = EasyMock.newCapture();
         view.setOnDraw(EasyMock.capture(drawHandler));
         view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        view.clearError();
         view.showEliminated("Ana");
         view.showWinner("Ben");
         EasyMock.replay(view, game);
@@ -314,6 +486,7 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.anyObject());
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("0");
@@ -342,6 +515,7 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.anyObject());
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("20");
@@ -366,6 +540,7 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.anyObject());
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -391,6 +566,7 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.anyObject());
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -421,6 +597,7 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.anyObject());
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -439,6 +616,107 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // PLAY-01
+    @Test
+    void playUnplayableSelectionShowsError() {
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DEFUSE));
+        view.clearError();
+        view.showError(ENGLISH.getString("turn.play.invalid"));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // PLAY-02
+    @Test
+    void playUnplayableSelectionShowsErrorInChosenLanguage() {
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        TurnView view = EasyMock.createMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(CHINESE);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DEFUSE));
+        view.clearError();
+        view.showError(CHINESE.getString("turn.play.invalid"));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, CHINESE);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // PLAY-03
+    @Test
+    void playShuffleShufflesThenShowsUpdatedHand() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.DEFUSE);
+        ana.addToHand(CardType.TACOCAT);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        game.playShuffle();
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SHUFFLE));
+        view.clearError();
+        view.showHand(List.of(CardType.DEFUSE, CardType.TACOCAT));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // PLAY-04
+    @Test
+    void playSelectionNotPlayedYetDoesNothing() {
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards())
+                .andReturn(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB));
+        view.clearError();
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {
@@ -453,9 +731,11 @@ class TurnControllerTest {
         view.setOnDraw(EasyMock.capture(drawHandler));
         Capture<Runnable> reinsertHandler = EasyMock.newCapture();
         view.setOnReinsert(EasyMock.capture(reinsertHandler));
+        view.setOnPlayCard(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(game.getPlayers().get(0).getHand());
+        view.clearError();
         view.showReinsertPrompt(35);
         EasyMock.expect(view.getEnteredPosition()).andReturn("0");
         view.clearError();

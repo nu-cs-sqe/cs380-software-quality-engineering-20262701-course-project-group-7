@@ -1,26 +1,42 @@
 package ui.controller;
 
+import domain.CardType;
 import domain.DrawResult;
 import domain.Game;
 import domain.Player;
+import java.util.EnumSet;
+import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 import ui.view.TurnView;
 
 public class TurnController {
 
     private static final String INVALID_POSITION_KEY = "turn.position.invalid";
+    private static final String CANNOT_PLAY_KEY = "turn.play.invalid";
+    private static final Set<CardType> SINGLE_PLAY_CARDS = EnumSet.of(
+            CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
+            CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
+    private static final int PAIR_SIZE = 2;
+    private static final Set<CardType> PAIR_CARDS = EnumSet.of(
+            CardType.TACOCAT, CardType.CATTERMELON, CardType.HAIRY_POTATO_CAT,
+            CardType.BEARD_CAT, CardType.RAINBOW_RALPHING_CAT);
+    private static final Set<CardType> WIN_PAIR = EnumSet.of(CardType.DR_YIJI, CardType.UNCLE_BOB);
 
     private final TurnView view;
     private final Game game;
     private final String invalidPositionMessage;
+    private final String cannotPlayMessage;
 
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
         this.view = view;
         this.game = game;
         invalidPositionMessage = bundle.getString(INVALID_POSITION_KEY);
+        cannotPlayMessage = bundle.getString(CANNOT_PLAY_KEY);
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
+        view.setOnPlayCard(this::handlePlayCard);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -34,11 +50,31 @@ public class TurnController {
         }
     }
 
+    public static boolean isPlayable(List<CardType> selected) {
+        if (selected.size() == PAIR_SIZE) {
+            return selected.containsAll(WIN_PAIR)
+                    || (PAIR_CARDS.contains(selected.get(0)) && selected.get(1) == selected.get(0));
+        }
+        return selected.size() == 1 && SINGLE_PLAY_CARDS.contains(selected.get(0));
+    }
+
+    private void handlePlayCard() {
+        List<CardType> selected = view.getSelectedCards();
+        view.clearError();
+        if (!isPlayable(selected)) {
+            view.showError(cannotPlayMessage);
+        } else if (selected.get(0) == CardType.SHUFFLE) {
+            game.playShuffle();
+            view.showHand(game.getCurrentPlayer().getHand());
+        }
+    }
+
     private void handleRevealHand() {
         view.showHand(game.getCurrentPlayer().getHand());
     }
 
     private void handleDraw() {
+        view.clearError();
         Player drawer = game.getCurrentPlayer();
         DrawResult result = game.drawCard();
         if (result == DrawResult.DEFUSE_NEEDED) {

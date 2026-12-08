@@ -2,11 +2,13 @@
 
 ## Scope
 
-The design is in `docs/design/one-turn-design.md` (Section 5.2).
+The design is in `docs/design/one-turn-design.md` (Section 5.2), with the Cards
+phase additions in `docs/design/cards-phase-design.md` (Section 6.2).
 `TurnController` has two purposes:
 
 1. **Validate user input:** `isValidPosition` checks the position the player
-   types when reinserting an Exploding Kitten. This is the only place in the
+   types when reinserting an Exploding Kitten, and `isPlayable` checks the cards
+   the player selects before pressing Play. These are the only places in the
    turn UI where user input is validated. See below for assumptions.
 2. **Connect the view to the model:** the constructor and the handlers call the
    right view and `Game` methods in the right order. They will be tested with
@@ -48,6 +50,54 @@ Assumptions for the input check:
 | POS-12 | `" 3"`, 10 (leading space) | `false`; the text is not trimmed | :white_check_mark: |
 | POS-13 | `"99999999999"`, 10 (too large for an `int`) | `false` | :white_check_mark: |
 
+## Method under test: `static boolean isPlayable(List<CardType> selected)`
+
+- `selected` comes from `TurnView.getSelectedCards()`, so it is never `null`,
+  it only holds cards in the current player's hand, and each card in the hand
+  is in it at most once.
+- `EXPLODING_KITTEN` is never in a hand, so it is never selected and not tested.
+- There is one copy of each invented card, so two of the same cannot be
+  selected and is not tested.
+
+### Step 1–3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | The selected cards | Whether they form one play (cards-phase design, Section 2) |
+| Step 2 | Selected cards: Collection. Each card: Cases | Boolean |
+| Step 3 | Size: 0, 1, 2, 3. One card: each of the 8 single-play cards, `DEFUSE`, a cat card, `DR_YIJI`, `UNCLE_BOB`. Two cards: the same cat card (each of the 5 cat types), two different cat cards, a cat card and another card, two of the same non-cat card, `DR_YIJI` and `UNCLE_BOB` (both orders), `DR_YIJI` and another card. Three cards: three of the same cat card, a single-play card followed by `DR_YIJI` and `UNCLE_BOB` | `true`, `false` |
+
+### Step 4: Test cases (each-choice)
+
+| ID | Input (selected) | Expected output | Implemented? |
+|----|------------------|-----------------|--------------|
+| PLAYABLE-01 | `[ATTACK]` | `true` | :white_check_mark: |
+| PLAYABLE-02 | `[SKIP]` | `true` | :white_check_mark: |
+| PLAYABLE-03 | `[FAVOR]` | `true` | :white_check_mark: |
+| PLAYABLE-04 | `[SHUFFLE]` | `true` | :white_check_mark: |
+| PLAYABLE-05 | `[SEE_THE_FUTURE]` | `true` | :white_check_mark: |
+| PLAYABLE-06 | `[CONCEAL]` | `true` | :white_check_mark: |
+| PLAYABLE-07 | `[FLIP]` | `true` | :white_check_mark: |
+| PLAYABLE-08 | `[DUMPSTER_DIVE]` | `true` | :white_check_mark: |
+| PLAYABLE-09 | `[DEFUSE]` | `false` (a Defuse is only used when an Exploding Kitten is drawn) | :white_check_mark: |
+| PLAYABLE-10 | `[TACOCAT]` (a single cat card case) | `false` | :white_check_mark: |
+| PLAYABLE-11 | `[DR_YIJI]` | `false` | :white_check_mark: |
+| PLAYABLE-12 | `[UNCLE_BOB]` | `false` | :white_check_mark: |
+| PLAYABLE-13 | `[TACOCAT, TACOCAT]` | `true` | :white_check_mark: |
+| PLAYABLE-14 | `[CATTERMELON, CATTERMELON]` | `true` | :white_check_mark: |
+| PLAYABLE-15 | `[HAIRY_POTATO_CAT, HAIRY_POTATO_CAT]` | `true` | :white_check_mark: |
+| PLAYABLE-16 | `[BEARD_CAT, BEARD_CAT]` | `true` | :white_check_mark: |
+| PLAYABLE-17 | `[RAINBOW_RALPHING_CAT, RAINBOW_RALPHING_CAT]` | `true` | :white_check_mark: |
+| PLAYABLE-18 | `[TACOCAT, BEARD_CAT]` (two different cat cards) | `false` | :white_check_mark: |
+| PLAYABLE-19 | `[TACOCAT, ATTACK]` (a cat card and another card) | `false` | :white_check_mark: |
+| PLAYABLE-20 | `[SKIP, SKIP]` (two of the same non-cat card) | `false` | :white_check_mark: |
+| PLAYABLE-21 | `[DR_YIJI, UNCLE_BOB]` | `true` | :white_check_mark: |
+| PLAYABLE-22 | `[UNCLE_BOB, DR_YIJI]` | `true` | :white_check_mark: |
+| PLAYABLE-23 | `[DR_YIJI, SKIP]` | `false` | :white_check_mark: |
+| PLAYABLE-24 | `[]` (nothing selected) | `false` | :white_check_mark: |
+| PLAYABLE-25 | `[TACOCAT, TACOCAT, TACOCAT]` | `false` | :white_check_mark: |
+| PLAYABLE-26 | `[SKIP, DR_YIJI, UNCLE_BOB]` (starts with a single-play card) | `false` | :white_check_mark: |
+
 ## Handlers
 
 These cases use a mocked `TurnView` (EasyMock, strict where the order matters)
@@ -63,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -86,11 +136,11 @@ it only checks whose hand is shown.
 `game.isGameOver()`. The eliminated player is the player who drew, so the
 controller reads the current player before calling `drawCard()`. After an
 elimination or a card added, `game.getCurrentPlayer()` is already the next
-player.
+player. Every draw first clears the previous error, such as one left by Play on invalid cards.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | `showTurn("Ben")` | :white_check_mark: |
+| DRAW-01 | Ana is the current player; `drawCard()` returns `CARD_ADDED`; Ben is the current player afterwards | In order: `clearError()`, `showTurn("Ben")` | :white_check_mark: |
 | DRAW-02 | Ana is the current player; `drawCard()` returns `DEFUSE_NEEDED`; `getDrawPileSize()` is 20 | `showReinsertPrompt(20)`; `showTurn` not called | :white_check_mark: |
 | DRAW-03 | Ana, Ben and Cy are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is false; Ben is the current player afterwards | In order: `showEliminated("Ana")`, `showTurn("Ben")` | :white_check_mark: |
 | DRAW-04 | Ana and Ben are players; Ana is the current player; `drawCard()` returns `PLAYER_ELIMINATED`; `isGameOver()` is true; `getWinner()` is Ben | In order: `showEliminated("Ana")`, `showWinner("Ben")`; `showTurn` not called | :white_check_mark: |
@@ -113,6 +163,24 @@ Every attempt first clears the previous error. "English text" and
 | REINSERT-04 | Chinese bundle; entered `"21"`; `getDrawPileSize()` is 20 | `showError(Chinese text)` | :white_check_mark: |
 | REINSERT-05 | Entered `"21"`, then `"5"` on the next attempt; `getDrawPileSize()` is 20 | First attempt: `showError(English text)`, `showReinsertPrompt(20)`. Second attempt: `clearError()`, `game.reinsertExplodingKitten(5)`, `showTurn` of the next player; the error from the first attempt is cleared | :white_check_mark: |
 
+### Method under test: `handlePlayCard()` (via `setOnPlayCard`)
+
+Called when Play is pressed. The selection is read with `getSelectedCards()`
+and checked with `isPlayable`, whose cases above cover every kind of
+selection, so the cases only need one selection that cannot be played and each
+card that the controller plays. Shuffle is the first card played here, the
+other cards are added in later PRs once their `Game` method is merged, and
+until then Play does nothing for them. Every attempt first clears the previous
+error. "English text" and "Chinese text" mean the value of `turn.play.invalid`
+in `message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| PLAY-01 | Selected `[DEFUSE]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; no `Game` play method and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
+| PLAY-02 | Chinese bundle; selected `[DEFUSE]` | `showError(Chinese text)` | :white_check_mark: |
+| PLAY-03 | Ana is the current player; selected `[SHUFFLE]`; Ana holds `[DEFUSE, TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playShuffle()`, `showHand([DEFUSE, TACOCAT])` | :white_check_mark: |
+| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]` (can be played, but not played in this PR) | In order: `getSelectedCards()`, `clearError()`; no `Game` play method, `showError` or `showHand` called | :white_check_mark: |
+
 ## Integration with the real domain classes
 
 The cases above use a mocked `Game`. This case uses the real `Game`, `Deck` 
@@ -126,4 +194,4 @@ game has 35 cards in the draw pile and every player holds a Defuse.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :white_check_mark: |
+| FLOW-01 | Real game with Ana and Ben, set up; Exploding Kitten put on top of the draw pile; Ana is the current player. Show Hand is pressed, then Draw, then the position `"0"` is confirmed | In order: `showTurn("Ana")`; `showHand` with Ana's hand; `clearError()`, `showReinsertPrompt(35)` (the Kitten was drawn, so the pile is back to 35); `getEnteredPosition()`, `clearError()`, `showTurn("Ben")`. Afterwards Ben is the current player and the draw pile has 36 cards | :white_check_mark: |
