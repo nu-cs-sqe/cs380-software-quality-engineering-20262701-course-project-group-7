@@ -853,6 +853,90 @@ class GameTest {
         assertSame(b, game.getCurrentPlayer());
     }
 
+    // Method 17 (playCatPair), TC1
+    @Test
+    void tacocatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.TACOCAT);
+    }
+
+    // Method 17 (playCatPair), TC2
+    @Test
+    void cattermelonPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.CATTERMELON);
+    }
+
+    // Method 17 (playCatPair), TC3
+    @Test
+    void hairyPotatoCatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.HAIRY_POTATO_CAT);
+    }
+
+    // Method 17 (playCatPair), TC4
+    @Test
+    void beardCatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.BEARD_CAT);
+    }
+
+    // Method 17 (playCatPair), TC5
+    @Test
+    void rainbowRalphingCatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.RAINBOW_RALPHING_CAT);
+    }
+
+    // Method 17 (playCatPair), TC6
+    @Test
+    void catPairTakesTheCardAtTheFirstRandomIndex() {
+        assertPairTakesCardAtIndex(0);
+    }
+
+    // Method 17 (playCatPair), TC7
+    @Test
+    void catPairTakesTheCardAtTheLastRandomIndex() {
+        assertPairTakesCardAtIndex(2);
+    }
+
+    private void assertPairTakesOnlyTargetCard(CardType cat) {
+        Game game = setUpGameWithMockDeck(2);
+        Player current = game.getCurrentPlayer();
+        Player target = game.getPlayers().get(1);
+        setHand(current, cat, cat);
+        setHand(target, CardType.SKIP);
+
+        assertEquals(CardType.SKIP, game.playCatPair(cat, target));
+
+        assertEquals(List.of(CardType.SKIP), current.getHand());
+        assertEquals(List.of(), target.getHand());
+        assertEquals(List.of(cat, cat), game.getDiscardedCards());
+        assertSame(current, game.getCurrentPlayer());
+    }
+
+    private void assertPairTakesCardAtIndex(int index) {
+        Random random = EasyMock.createStrictMock(Random.class);
+        EasyMock.expect(random.nextInt(3)).andReturn(index);
+        EasyMock.replay(random);
+        Game game = setUpGameWithMockDeck(3, random);
+        Player bystander = game.getCurrentPlayer();
+        final List<CardType> originalHand = bystander.getHand();
+        game.endTurn();
+        Player current = game.getCurrentPlayer();
+        Player target = game.getPlayers().get(2);
+        CardType cat = CardType.TACOCAT;
+        game.discardFromHand(CardType.ATTACK);
+        setHand(current, cat, cat, cat);
+        setHand(target, CardType.DEFUSE, CardType.ATTACK, CardType.SKIP);
+        List<CardType> remaining = new ArrayList<>(target.getHand());
+        CardType expected = remaining.remove(index);
+
+        assertEquals(expected, game.playCatPair(cat, target));
+
+        EasyMock.verify(random);
+        assertEquals(List.of(cat, expected), current.getHand());
+        assertEquals(remaining, target.getHand());
+        assertEquals(originalHand, bystander.getHand());
+        assertEquals(List.of(CardType.ATTACK, cat, cat), game.getDiscardedCards());
+        assertSame(current, game.getCurrentPlayer());
+    }
+
     // Method 16 (playWinPair), TC1
     @Test
     void playWinPairDiscardsBothCardsAndCurrentPlayerWins() {
@@ -1049,6 +1133,13 @@ class GameTest {
         assertSame(b, game.getCurrentPlayer());
     }
 
+    private void setHand(Player player, CardType... cards) {
+        player.discardHand();
+        for (CardType card : cards) {
+            player.addToHand(card);
+        }
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
@@ -1117,6 +1208,10 @@ class GameTest {
     private Deck deck;
 
     private Game setUpGameWithMockDeck(int playerCount) {
+        return setUpGameWithMockDeck(playerCount, new Random(0));
+    }
+
+    private Game setUpGameWithMockDeck(int playerCount, Random random) {
         deck = EasyMock.createNiceMock(Deck.class);
         EasyMock.expect(deck.count(CardType.DEFUSE)).andReturn(6).anyTimes();
         EasyMock.expect(deck.count(CardType.EXPLODING_KITTEN)).andReturn(4).anyTimes();
@@ -1126,7 +1221,7 @@ class GameTest {
         EasyMock.expect(deck.draw()).andReturn(CardType.ATTACK).anyTimes();
         EasyMock.replay(deck);
 
-        Game game = new Game(deck, namesFor(playerCount), new Random(0));
+        Game game = new Game(deck, namesFor(playerCount), random);
         game.setup();
         return game;
     }
