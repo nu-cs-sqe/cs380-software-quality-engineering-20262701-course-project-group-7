@@ -1453,6 +1453,21 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    @Test
+    void playFavorRemovesOnlyOneFavorAndTakesTheFirstCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR, CardType.FAVOR, CardType.ATTACK);
+        setHand(b, CardType.DEFUSE, CardType.SKIP);
+
+        game.playFavor(b, CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.FAVOR, CardType.ATTACK, CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.SKIP), b.getHand());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
