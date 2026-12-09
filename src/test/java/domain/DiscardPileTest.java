@@ -135,4 +135,15 @@ class DiscardPileTest {
         assertFalse(pile.remove(CardType.DEFUSE));
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
     }
+
+    @Test
+    void removeFirstCardKeepsOrderOfOthers() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.SKIP);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
+    }
 }
