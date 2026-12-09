@@ -1061,6 +1061,18 @@ class GameTest {
         assertEquals(0, game.getTurnsOwed());
     }
 
+    @Test
+    void endTurnWithFourTurnsOwedKeepsSamePlayer() {
+        Game game = setUpGameWithMockDeck(3);
+        game.playAttack();
+        game.playAttack();
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(2), game.getCurrentPlayer());
+        assertEquals(3, game.getTurnsOwed());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
