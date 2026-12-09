@@ -1019,6 +1019,16 @@ public class DeckTest {
         assertDrawOrder(deck, CardType.ATTACK);
     }
 
+    // Method 9 (moveCard), TC2
+    @Test
+    void moveCardMovesTheTopCardToTheBottom() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.moveCard(0, 2);
+
+        assertDrawOrder(deck, CardType.SKIP, CardType.FAVOR, CardType.ATTACK);
+    }
+
     private void assertDrawOrder(Deck deck, CardType... expected) {
         for (CardType card : expected) {
             assertEquals(card, deck.draw());
