@@ -1056,6 +1056,18 @@ public class DeckTest {
         assertEquals(List.of(), deckOf().peekTop(0));
     }
 
+    // Method 10 (peekTop), TC2
+    @Test
+    void peekTopOfEmptyDeckWithOneReturnsEmptyList() {
+        assertEquals(List.of(), deckOf().peekTop(1));
+    }
+
+    // Method 10 (peekTop), TC3
+    @Test
+    void peekTopOfSingleCardDeckReturnsThatCard() {
+        assertEquals(List.of(CardType.ATTACK), deckOf(CardType.ATTACK).peekTop(1));
+    }
+
     private void assertDrawOrder(Deck deck, CardType... expected) {
         for (CardType card : expected) {
             assertEquals(card, deck.draw());
