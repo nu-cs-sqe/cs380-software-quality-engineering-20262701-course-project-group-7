@@ -401,14 +401,30 @@ cards, so a hand without them is not tested.
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | y |
 
-## Method 19: ```public int getTurnsOwed()```
+## Method 17: `public CardType playCatPair(CardType cat, Player target)`
+
+The controller supplies a matching pair and another remaining player with a nonempty hand.
+
+### Step 4: Each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | A holds only two `TACOCAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
+| TC2 | A holds only two `CATTERMELON` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
+| TC3 | A holds only two `HAIRY_POTATO_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
+| TC4 | A holds only two `BEARD_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
+| TC5 | A holds only two `RAINBOW_RALPHING_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
+| TC6 | B is current with three `TACOCAT`s; C holds `DEFUSE`, `ATTACK`, `SKIP`; A is not targeted; discard pile contains `ATTACK`; random index is 0. | Return and transfer only C's selected card; B retains one cat and the turn; A is unchanged; both played cats follow `ATTACK` in the discard pile. | y |
+| TC7 | B is current with three `TACOCAT`s; C holds `DEFUSE`, `ATTACK`, `SKIP`; A is not targeted; discard pile contains `ATTACK`; random index is 2. | Return and transfer only C's selected card; B retains one cat and the turn; A is unchanged; both played cats follow `ATTACK` in the discard pile. | y |
+
+## Method 20: ```public int getTurnsOwed()```
 
 The specification is `docs/design/cards-phase-design.md`, section 4.3:
 `turnsOwed` is the number of turns the current player was given by an Attack
 and has not finished, including the current one. It is 0 on a normal turn and
 after setup, so the last turn given by an Attack (1) can be told apart from a
 normal turn (0). How it changes is covered by `endTurn` (Method 6),
-`eliminate` (Method 9) and `playAttack` (Method 20); these cases only check the
+`eliminate` (Method 9) and `playAttack` (Method 21); these cases only check the
 value after setup and after an Attack.
 
 ### Step 1-3 Results
@@ -427,7 +443,7 @@ value after setup and after an Attack.
 | TC1 | Players `[A, B]`, right after setup | 0 | y |
 | TC2 | Players `[A, B]`, `A` plays Attack | 2 | y |
 
-## Method 20: ```public void playAttack()```
+## Method 21: ```public void playAttack()```
 
 The specification is `docs/design/cards-phase-design.md`: discards an
 `ATTACK` from the current player's hand, then ends all of the current player's
