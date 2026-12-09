@@ -1437,6 +1437,125 @@ class GameTest {
         assertEquals(4, game.getTurnsOwed());
     }
 
+    @Test
+    void playFavorDiscardsFavorAndTakesTheGivenCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.SKIP);
+
+        game.playFavor(b, CardType.SKIP);
+
+        assertEquals(List.of(CardType.SKIP), a.getHand());
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    @Test
+    void playFavorRemovesOnlyOneFavorAndTakesTheFirstCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR, CardType.FAVOR, CardType.ATTACK);
+        setHand(b, CardType.DEFUSE, CardType.SKIP);
+
+        game.playFavor(b, CardType.DEFUSE);
+
+        assertEquals(List.of(CardType.FAVOR, CardType.ATTACK, CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.SKIP), b.getHand());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+    }
+
+    @Test
+    void playFavorTakesTheLastCardAndAddsFavorAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        setHand(a, CardType.SKIP);
+        game.discardFromHand(CardType.SKIP);
+        setHand(a, CardType.ATTACK, CardType.FAVOR);
+        Player b = game.getPlayers().get(1);
+        setHand(b, CardType.ATTACK, CardType.SKIP, CardType.CATTERMELON);
+
+        game.playFavor(b, CardType.CATTERMELON);
+
+        assertEquals(List.of(CardType.ATTACK, CardType.CATTERMELON), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), b.getHand());
+        assertEquals(List.of(CardType.SKIP, CardType.FAVOR), game.getDiscardedCards());
+    }
+
+    @Test
+    void playFavorTakesOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.TACOCAT, CardType.DEFUSE, CardType.TACOCAT);
+
+        game.playFavor(b, CardType.TACOCAT);
+
+        assertEquals(List.of(CardType.TACOCAT), a.getHand());
+        assertEquals(List.of(CardType.DEFUSE, CardType.TACOCAT), b.getHand());
+    }
+
+    @Test
+    void playFavorCanTakeFavorFromTheTarget() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.FAVOR);
+
+        game.playFavor(b, CardType.FAVOR);
+
+        assertEquals(List.of(CardType.FAVOR), a.getHand());
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+    }
+
+    @Test
+    void playFavorByMiddlePlayerTakesFromPlayerBefore() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        List<Player> players = game.getPlayers();
+        Player c = game.getCurrentPlayer();
+        setHand(c, CardType.FAVOR);
+        setHand(players.get(0), CardType.SKIP);
+        List<List<CardType>> otherHands = List.of(List.copyOf(players.get(1).getHand()),
+                List.copyOf(players.get(3).getHand()), List.copyOf(players.get(4).getHand()));
+
+        game.playFavor(players.get(0), CardType.SKIP);
+
+        assertEquals(otherHands, List.of(players.get(1).getHand(),
+                players.get(3).getHand(), players.get(4).getHand()));
+        assertSame(players.get(2), c);
+        assertEquals(List.of(CardType.SKIP), c.getHand());
+        assertEquals(0, players.get(0).getHandSize());
+        assertSame(c, game.getCurrentPlayer());
+    }
+
+    @Test
+    void playFavorTakesFromLastPlayerInOrder() {
+        Game game = setUpGameWithMockDeck(5);
+        List<Player> players = game.getPlayers();
+        Player a = game.getCurrentPlayer();
+        setHand(a, CardType.FAVOR);
+        setHand(players.get(4), CardType.SHUFFLE);
+        List<List<CardType>> otherHands = List.of(List.copyOf(players.get(1).getHand()),
+                List.copyOf(players.get(2).getHand()), List.copyOf(players.get(3).getHand()));
+
+        game.playFavor(players.get(4), CardType.SHUFFLE);
+
+        assertEquals(otherHands, List.of(players.get(1).getHand(),
+                players.get(2).getHand(), players.get(3).getHand()));
+        assertSame(players.get(0), a);
+        assertEquals(List.of(CardType.SHUFFLE), a.getHand());
+        assertEquals(0, players.get(4).getHandSize());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {

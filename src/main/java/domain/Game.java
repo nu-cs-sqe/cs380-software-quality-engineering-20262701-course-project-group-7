@@ -155,6 +155,11 @@ public class Game {
         return true;
     }
 
+    public void playFavor(Player target, CardType card) {
+        discardFromHand(CardType.FAVOR);
+        takeCardFrom(target, card);
+    }
+
     public CardType playCatPair(CardType cat, Player target) {
         discardFromHand(cat);
         discardFromHand(cat);

@@ -544,3 +544,36 @@ hand without one is not tested.
 | TC6 | Players `[A, B, C, D, E]`; `A` attacks `B` (2), `B` attacks `C` (4); `C` plays Attack on the first of the 4 turns | `D` is the current player; `getTurnsOwed()` is 6 | y |
 | TC7 | Players `[A, B, C, D, E]`, `E` (last) is current on a normal turn and holds `[ATTACK]` | `A` is the current player; `getTurnsOwed()` is 2 | y |
 | TC8 | Players `[A, B]`; `A` attacks, so `B` owes 2; `B` plays Attack on the first turn | `A` is the current player again; `getTurnsOwed()` is 4 | y |
+
+## Method 22: ```public void playFavor(Player target, CardType card)```
+
+The specification is `docs/design/cards-phase-design.md`: discards a `FAVOR`
+from the current player's hand, then moves one `card` from `target`'s hand to
+the current player's hand. `card` is the card `target` chose to give in the UI.
+The turn does not end. The UI only calls it when the current player holds a
+`FAVOR`, `target` is another remaining player with at least one card, and
+`card` is in `target`'s hand, so those cases are not tested. The card type of
+`card` is not a separate case, since every type is moved the same way; TC5
+uses `FAVOR` itself, since the played `FAVOR` must not be confused with the
+received one.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, `target`, `target`'s hand, `card`, discard pile, remaining players, current player | Updated hands of the current player and `target`, other players' hands, updated discard pile, current player |
+| Step 2 | Hands: Collection. `target`: Pointer. `card`: Cases. Discard pile: Collection. Remaining players: Collection. Current player: Pointer | Collection. Pointer |
+| Step 3 | Current player's hand: one card, more than one card, duplicate `FAVOR`s, `FAVOR` first, `FAVOR` last. `target`'s hand: one card, more than one card, duplicates of `card`, `card` first, `card` last. `card`: the same type as the played card (`FAVOR`), another type. Discard pile: empty, not empty. `target`: before the current player, after it, the last player. Remaining players size: 2, max (5) | Current player's hand loses one `FAVOR` and gains `card` as its last card. `target`'s hand loses one `card`. Discard pile gains `FAVOR` as its last card. Other players' hands unchanged. Current player unchanged |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current and holds `[FAVOR]`, `B` holds `[SKIP]`, discard pile empty; `B` gives `SKIP` | `A`'s hand `[SKIP]`; `B`'s hand empty; discard pile `[FAVOR]`; `A` is still the current player | y |
+| TC2 | `A` holds `[FAVOR, FAVOR, ATTACK]`, `B` holds `[DEFUSE, SKIP]`; `B` gives `DEFUSE` (first) | `A`'s hand `[FAVOR, ATTACK, DEFUSE]`; `B`'s hand `[SKIP]`; discard pile `[FAVOR]` | y |
+| TC3 | Discard pile `[SKIP]`; `A` holds `[ATTACK, FAVOR]`, `B` holds `[ATTACK, SKIP, CATTERMELON]`; `B` gives `CATTERMELON` (last) | `A`'s hand `[ATTACK, CATTERMELON]`; `B`'s hand `[ATTACK, SKIP]`; discard pile `[SKIP, FAVOR]` | y |
+| TC4 | `A` holds `[FAVOR]`, `B` holds `[TACOCAT, DEFUSE, TACOCAT]`; `B` gives `TACOCAT` | `A`'s hand `[TACOCAT]`; `B`'s hand has one `TACOCAT` left: `[DEFUSE, TACOCAT]` | y |
+| TC5 | `A` holds `[FAVOR]`, `B` holds `[FAVOR]`; `B` gives `FAVOR` | `A`'s hand `[FAVOR]` (the received one); `B`'s hand empty; discard pile `[FAVOR]` | y |
+| TC6 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[FAVOR]`; `A` (before `C`) holds `[SKIP]` and gives it | `C`'s hand `[SKIP]`; `A`'s hand empty; the other players' hands unchanged; `C` is still the current player | y |
+| TC7 | Players `[A, B, C, D, E]`, `A` is current and holds `[FAVOR]`; `E` (last) holds `[SHUFFLE]` and gives it | `A`'s hand `[SHUFFLE]`; `E`'s hand empty; the other players' hands unchanged; `A` is still the current player | y |
