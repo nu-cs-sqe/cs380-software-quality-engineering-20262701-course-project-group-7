@@ -66,7 +66,7 @@ no maximum size.
 |---|---|---|---|
 | TC12 | Remove `DEFUSE` from an empty pile | Returns `false`; pile is still empty | Yes (`removeFromEmptyPileReturnsFalse`) |
 | TC13 | Remove `DEFUSE` from `[DEFUSE]` | Returns `true`; pile is empty | Yes (`removeOnlyCardReturnsTrueAndEmptiesPile`) |
-| TC14 | Remove `DEFUSE` from `[ATTACK]` | Returns `false`; pile still contains `[ATTACK]` | No |
+| TC14 | Remove `DEFUSE` from `[ATTACK]` | Returns `false`; pile still contains `[ATTACK]` | Yes (`removeMissingCardFromOneCardPileReturnsFalse`) |
 | TC15 | Remove `DEFUSE` from `[ATTACK, SKIP]` | Returns `false`; pile still contains `[ATTACK, SKIP]` | No |
 | TC16 | Remove `DEFUSE` from `[DEFUSE, ATTACK, SKIP]` (match first) | Returns `true`; pile contains `[ATTACK, SKIP]` | No |
 | TC17 | Remove `DEFUSE` from `[ATTACK, SKIP, DEFUSE]` (match last) | Returns `true`; pile contains `[ATTACK, SKIP]` | No |
