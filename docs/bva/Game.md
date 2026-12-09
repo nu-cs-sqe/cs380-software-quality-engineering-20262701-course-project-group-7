@@ -157,7 +157,7 @@ Notes:
 | TC4 | Players `[A, B, C, D, E]`, `currentPlayerIndex = 0`, call `endTurn()` | Current player is `B` | y |
 | TC5 | Players `[A, B, C, D, E]`, `currentPlayerIndex = 4`, call `endTurn()` | Current player is `A` | y |
 | TC6 | Players `[A, B]`, `A` is current on a normal turn (`turnsOwed = 0`), call `endTurn()` | Current player is `B`; `getTurnsOwed()` is 0 | y |
-| TC7 | Players `[A, B]`, `B` is current and owes 2 turns (first of 2 attacked turns), call `endTurn()` | `B` is still the current player; `getTurnsOwed()` is 1 | n |
+| TC7 | Players `[A, B]`, `B` is current and owes 2 turns (first of 2 attacked turns), call `endTurn()` | `B` is still the current player; `getTurnsOwed()` is 1 | y |
 | TC8 | Players `[A, B]`, `B` is current and owes 1 turn (last attacked turn), call `endTurn()` | Current player is `A`; `getTurnsOwed()` is 0 | n |
 | TC9 | Players `[A, B, C]`, `C` is current and owes 4 turns, call `endTurn()` | `C` is still the current player; `getTurnsOwed()` is 3 | n |
 

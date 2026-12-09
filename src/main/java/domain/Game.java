@@ -91,7 +91,11 @@ public class Game {
     }
 
     public void endTurn() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+        if (turnsOwed > 1) {
+            turnsOwed--;
+            return;
+        }
+        passTurnToNextPlayer(0);
     }
 
     public void eliminate(Player player) {
