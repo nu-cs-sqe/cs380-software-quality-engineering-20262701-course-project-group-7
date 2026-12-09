@@ -987,6 +987,15 @@ class GameTest {
         assertEquals(2, game.getTurnsOwed());
     }
 
+    @Test
+    void getTurnsOwedIsTwoAfterAttack() {
+        Game game = setUpGameWithMockDeck(2);
+
+        game.playAttack();
+
+        assertEquals(2, game.getTurnsOwed());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
