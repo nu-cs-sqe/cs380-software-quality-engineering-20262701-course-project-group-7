@@ -73,6 +73,20 @@ class GameTest {
         assertConcealDiscard(game, current);
     }
 
+    // Method 17 (playConceal), TC5
+    @Test
+    void concealDoesNotMoveTheOnlyCard() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.CONCEAL);
+        EasyMock.resetToStrict(deck);
+        EasyMock.expect(deck.size()).andReturn(1);
+        EasyMock.replay(deck);
+
+        game.playConceal();
+
+        EasyMock.verify(deck);
+    }
+
     private Game setUpConcealGame() {
         deck = Deck.createStandardDeck(new Random(0));
         Game game = new Game(deck, namesFor(2), new Random(0));

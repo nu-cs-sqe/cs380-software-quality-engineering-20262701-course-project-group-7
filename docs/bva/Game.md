@@ -402,4 +402,4 @@ and the same player continues without drawing or revealing a card.
 | TC2 | Draw pile holds only `SKIP`. | The pile still holds only `SKIP`. | y |
 | TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | y |
 | TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | y |
-| TC5 | White-box case: strict mock deck reports size 1. | Read the size; do not call `moveCard(0, 0)`. | n |
+| TC5 | White-box case: strict mock deck reports size 1. | Read the size; do not call `moveCard(0, 0)`. | y |
