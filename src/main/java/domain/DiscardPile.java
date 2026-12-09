@@ -24,6 +24,6 @@ public final class DiscardPile {
     }
 
     public boolean remove(CardType card) {
-        return false;
+        return cards.remove(card);
     }
 }
