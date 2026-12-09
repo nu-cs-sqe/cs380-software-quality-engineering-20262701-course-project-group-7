@@ -979,6 +979,23 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    @Test
+    void playDumpsterDiveWithoutDefuseInDiscardPileTakesNothing() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        a.addToHand(CardType.SKIP);
+        game.discardFromHand(CardType.ATTACK);
+        game.discardFromHand(CardType.SKIP);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertFalse(game.playDumpsterDive());
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DUMPSTER_DIVE),
+                game.getDiscardedCards());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
