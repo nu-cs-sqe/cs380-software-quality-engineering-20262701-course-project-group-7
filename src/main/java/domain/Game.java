@@ -130,6 +130,15 @@ public class Game {
         endTurn();
     }
 
+    public boolean playDumpsterDive() {
+        discardFromHand(CardType.DUMPSTER_DIVE);
+        if (!discardPile.remove(CardType.DEFUSE)) {
+            return false;
+        }
+        getCurrentPlayer().addToHand(CardType.DEFUSE);
+        return true;
+    }
+
     public CardType playCatPair(CardType cat, Player target) {
         discardFromHand(cat);
         discardFromHand(cat);

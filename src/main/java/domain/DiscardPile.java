@@ -22,4 +22,8 @@ public final class DiscardPile {
     public void addAll(List<CardType> discardedCards) {
         cards.addAll(discardedCards);
     }
+
+    public boolean remove(CardType card) {
+        return cards.remove(card);
+    }
 }
