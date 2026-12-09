@@ -37,6 +37,14 @@ class GameTest {
                 List.of(CardType.FAVOR, CardType.SKIP));
     }
 
+    // Method 17 (playConceal), TC4
+    @Test
+    void concealPreservesTheMiddleCards() {
+        assertConcealDrawOrder(List.of(CardType.SKIP, CardType.FAVOR,
+                CardType.FLIP, CardType.ATTACK),
+                List.of(CardType.FAVOR, CardType.FLIP, CardType.ATTACK, CardType.SKIP));
+    }
+
     private void assertConcealKeepsSmallPileUnchanged(int size) {
         Game game = setUpConcealGame();
         final Player current = game.getCurrentPlayer();
