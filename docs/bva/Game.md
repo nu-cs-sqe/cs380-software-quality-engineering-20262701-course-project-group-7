@@ -572,7 +572,7 @@ received one.
 |-------------|------------------|-----------------|--------------|
 | TC1 | Players `[A, B]`, `A` is current and holds `[FAVOR]`, `B` holds `[SKIP]`, discard pile empty; `B` gives `SKIP` | `A`'s hand `[SKIP]`; `B`'s hand empty; discard pile `[FAVOR]`; `A` is still the current player | y |
 | TC2 | `A` holds `[FAVOR, FAVOR, ATTACK]`, `B` holds `[DEFUSE, SKIP]`; `B` gives `DEFUSE` (first) | `A`'s hand `[FAVOR, ATTACK, DEFUSE]`; `B`'s hand `[SKIP]`; discard pile `[FAVOR]` | y |
-| TC3 | Discard pile `[SKIP]`; `A` holds `[ATTACK, FAVOR]`, `B` holds `[ATTACK, SKIP, CATTERMELON]`; `B` gives `CATTERMELON` (last) | `A`'s hand `[ATTACK, CATTERMELON]`; `B`'s hand `[ATTACK, SKIP]`; discard pile `[SKIP, FAVOR]` | n |
+| TC3 | Discard pile `[SKIP]`; `A` holds `[ATTACK, FAVOR]`, `B` holds `[ATTACK, SKIP, CATTERMELON]`; `B` gives `CATTERMELON` (last) | `A`'s hand `[ATTACK, CATTERMELON]`; `B`'s hand `[ATTACK, SKIP]`; discard pile `[SKIP, FAVOR]` | y |
 | TC4 | `A` holds `[FAVOR]`, `B` holds `[TACOCAT, DEFUSE, TACOCAT]`; `B` gives `TACOCAT` | `A`'s hand `[TACOCAT]`; `B`'s hand has one `TACOCAT` left: `[DEFUSE, TACOCAT]` | n |
 | TC5 | `A` holds `[FAVOR]`, `B` holds `[FAVOR]`; `B` gives `FAVOR` | `A`'s hand `[FAVOR]` (the received one); `B`'s hand empty; discard pile `[FAVOR]` | n |
 | TC6 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[FAVOR]`; `A` (before `C`) holds `[SKIP]` and gives it | `C`'s hand `[SKIP]`; `A`'s hand empty; the other players' hands unchanged; `C` is still the current player | n |
