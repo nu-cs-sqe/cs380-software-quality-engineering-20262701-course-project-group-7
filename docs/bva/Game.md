@@ -577,3 +577,19 @@ received one.
 | TC5 | `A` holds `[FAVOR]`, `B` holds `[FAVOR]`; `B` gives `FAVOR` | `A`'s hand `[FAVOR]` (the received one); `B`'s hand empty; discard pile `[FAVOR]` | y |
 | TC6 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[FAVOR]`; `A` (before `C`) holds `[SKIP]` and gives it | `C`'s hand `[SKIP]`; `A`'s hand empty; the other players' hands unchanged; `C` is still the current player | y |
 | TC7 | Players `[A, B, C, D, E]`, `A` is current and holds `[FAVOR]`; `E` (last) holds `[SHUFFLE]` and gives it | `A`'s hand `[SHUFFLE]`; `E`'s hand empty; the other players' hands unchanged; `A` is still the current player | y |
+
+## Method 23: `public void playConceal()`
+
+The current player holds `CONCEAL` and another card, and the discard pile contains `ATTACK`.
+Unless otherwise noted, only `CONCEAL` leaves the hand, it follows `ATTACK` in the discard pile,
+and the same player continues without drawing or revealing a card.
+
+### Step 4: Each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Empty draw pile. | The pile stays empty. | y |
+| TC2 | Draw pile holds only `SKIP`. | The pile still holds only `SKIP`. | y |
+| TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | y |
+| TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | y |
+| TC5 | White-box case: strict mock deck reports size 1. | Read the size; do not call `moveCard(0, 0)`. | y |

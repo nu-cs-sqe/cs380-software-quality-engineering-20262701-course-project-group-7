@@ -18,6 +18,97 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class GameTest {
 
+    // Method 18 (playConceal), TC1
+    @Test
+    void concealOnAnEmptyDrawPileOnlyDiscardsConceal() {
+        assertConcealKeepsSmallPileUnchanged(0);
+    }
+
+    // Method 18 (playConceal), TC2
+    @Test
+    void concealKeepsSingletonDrawPileUnchanged() {
+        assertConcealKeepsSmallPileUnchanged(1);
+    }
+
+    // Method 18 (playConceal), TC3
+    @Test
+    void concealMovesTheTopCardBelowTheSecondCard() {
+        assertConcealDrawOrder(List.of(CardType.SKIP, CardType.FAVOR),
+                List.of(CardType.FAVOR, CardType.SKIP));
+    }
+
+    // Method 18 (playConceal), TC4
+    @Test
+    void concealPreservesTheMiddleCards() {
+        assertConcealDrawOrder(List.of(CardType.SKIP, CardType.FAVOR,
+                CardType.FLIP, CardType.ATTACK),
+                List.of(CardType.FAVOR, CardType.FLIP, CardType.ATTACK, CardType.SKIP));
+    }
+
+    private void assertConcealKeepsSmallPileUnchanged(int size) {
+        Game game = setUpConcealGame();
+        final Player current = game.getCurrentPlayer();
+        deck.add(CardType.SKIP, size);
+
+        game.playConceal();
+
+        assertEquals(size, deck.size());
+        assertEquals(size, deck.count(CardType.SKIP));
+        assertConcealDiscard(game, current);
+    }
+
+    private void assertConcealDrawOrder(List<CardType> cards, List<CardType> expected) {
+        Game game = setUpConcealGame();
+        final Player current = game.getCurrentPlayer();
+        for (CardType card : cards) {
+            deck.add(card, 1);
+        }
+
+        game.playConceal();
+
+        assertEquals(expected.size(), deck.size());
+        for (CardType card : expected) {
+            assertEquals(card, deck.draw());
+        }
+        assertConcealDiscard(game, current);
+    }
+
+    // Method 18 (playConceal), TC5
+    @Test
+    void concealDoesNotMoveTheOnlyCard() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.CONCEAL);
+        EasyMock.resetToStrict(deck);
+        EasyMock.expect(deck.size()).andReturn(1);
+        EasyMock.replay(deck);
+
+        game.playConceal();
+
+        EasyMock.verify(deck);
+    }
+
+    private Game setUpConcealGame() {
+        deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(2), new Random(0));
+        game.setup();
+        while (deck.size() > 0) {
+            deck.draw();
+        }
+        Player current = game.getCurrentPlayer();
+        current.discardHand();
+        current.addToHand(CardType.ATTACK);
+        game.discardFromHand(CardType.ATTACK);
+        current.addToHand(CardType.DEFUSE);
+        current.addToHand(CardType.CONCEAL);
+        return game;
+    }
+
+    private void assertConcealDiscard(Game game, Player current) {
+        assertSame(current, game.getCurrentPlayer());
+        assertEquals(List.of(CardType.DEFUSE), current.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.CONCEAL), game.getDiscardedCards());
+    }
+
     @Test
     void isSetUpRemainsFalseWithoutInspectingDeck() {
         Deck deck = EasyMock.createStrictMock(Deck.class);

@@ -237,3 +237,16 @@ each-choice
 | TC4 | Deck [ATTACK, SKIP, FAVOR], `insertAt(EXPLODING_KITTEN, 0)` | draws = EXPLODING_KITTEN, ATTACK, SKIP, FAVOR | yes |
 | TC5 | Deck [ATTACK, SKIP, FAVOR], `insertAt(EXPLODING_KITTEN, 3)` | draws = ATTACK, SKIP, FAVOR, EXPLODING_KITTEN | yes |
 | TC6 | standard deck after one `draw` (55 cards), `insertAt(EXPLODING_KITTEN, 55)` | size = 56; count(EXPLODING_KITTEN) = 4; last draw = EXPLODING_KITTEN | yes |
+
+## Method 9: `public void moveCard(int from, int to)`
+
+Positions are valid indices; `to` is the final index after removal.
+
+### Step 4: Each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Deck `[ATTACK]`, move 0 to 0. | Draw order is `[ATTACK]`; size unchanged. | y |
+| TC2 | Deck `[ATTACK, SKIP, FAVOR]`, move 0 to 2. | Draw order is `[SKIP, FAVOR, ATTACK]`; size unchanged. | y |
+| TC3 | Deck `[ATTACK, SKIP, FAVOR]`, move 2 to 1. | Draw order is `[ATTACK, FAVOR, SKIP]`; size unchanged. | y |
+| TC4 | Deck `[ATTACK, SKIP, FAVOR]`, move 1 to 0. | Draw order is `[SKIP, ATTACK, FAVOR]`; size unchanged. | y |

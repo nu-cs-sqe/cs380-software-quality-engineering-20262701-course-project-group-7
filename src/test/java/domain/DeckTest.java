@@ -1009,6 +1009,53 @@ public class DeckTest {
         assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
     }
 
+    // Method 9 (moveCard), TC1
+    @Test
+    void movingTheOnlyCardLeavesTheDeckUnchanged() {
+        Deck deck = createDeckWith(CardType.ATTACK);
+
+        deck.moveCard(0, 0);
+
+        assertDrawOrder(deck, CardType.ATTACK);
+    }
+
+    // Method 9 (moveCard), TC2
+    @Test
+    void moveCardMovesTheTopCardToTheBottom() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.moveCard(0, 2);
+
+        assertDrawOrder(deck, CardType.SKIP, CardType.FAVOR, CardType.ATTACK);
+    }
+
+    // Method 9 (moveCard), TC3
+    @Test
+    void moveCardMovesTheBottomCardToTheMiddle() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.moveCard(2, 1);
+
+        assertDrawOrder(deck, CardType.ATTACK, CardType.FAVOR, CardType.SKIP);
+    }
+
+    // Method 9 (moveCard), TC4
+    @Test
+    void moveCardMovesTheMiddleCardToTheTop() {
+        Deck deck = createDeckWith(CardType.ATTACK, CardType.SKIP, CardType.FAVOR);
+
+        deck.moveCard(1, 0);
+
+        assertDrawOrder(deck, CardType.SKIP, CardType.ATTACK, CardType.FAVOR);
+    }
+
+    private void assertDrawOrder(Deck deck, CardType... expected) {
+        for (CardType card : expected) {
+            assertEquals(card, deck.draw());
+        }
+        assertEquals(0, deck.size());
+    }
+
     private Deck createDeckWith(CardType... cardsFromTop) {
         EasyMock.replay(mockRandom);
         Deck deck = new Deck(mockRandom);
