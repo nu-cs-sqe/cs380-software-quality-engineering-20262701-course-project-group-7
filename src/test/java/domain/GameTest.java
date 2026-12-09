@@ -1536,6 +1536,26 @@ class GameTest {
         assertSame(c, game.getCurrentPlayer());
     }
 
+    @Test
+    void playFavorTakesFromLastPlayerInOrder() {
+        Game game = setUpGameWithMockDeck(5);
+        List<Player> players = game.getPlayers();
+        Player a = game.getCurrentPlayer();
+        setHand(a, CardType.FAVOR);
+        setHand(players.get(4), CardType.SHUFFLE);
+        List<List<CardType>> otherHands = List.of(List.copyOf(players.get(1).getHand()),
+                List.copyOf(players.get(2).getHand()), List.copyOf(players.get(3).getHand()));
+
+        game.playFavor(players.get(4), CardType.SHUFFLE);
+
+        assertEquals(otherHands, List.of(players.get(1).getHand(),
+                players.get(2).getHand(), players.get(3).getHand()));
+        assertSame(players.get(0), a);
+        assertEquals(List.of(CardType.SHUFFLE), a.getHand());
+        assertEquals(0, players.get(4).getHandSize());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {

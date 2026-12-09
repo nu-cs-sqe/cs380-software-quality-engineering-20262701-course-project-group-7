@@ -576,4 +576,4 @@ received one.
 | TC4 | `A` holds `[FAVOR]`, `B` holds `[TACOCAT, DEFUSE, TACOCAT]`; `B` gives `TACOCAT` | `A`'s hand `[TACOCAT]`; `B`'s hand has one `TACOCAT` left: `[DEFUSE, TACOCAT]` | y |
 | TC5 | `A` holds `[FAVOR]`, `B` holds `[FAVOR]`; `B` gives `FAVOR` | `A`'s hand `[FAVOR]` (the received one); `B`'s hand empty; discard pile `[FAVOR]` | y |
 | TC6 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[FAVOR]`; `A` (before `C`) holds `[SKIP]` and gives it | `C`'s hand `[SKIP]`; `A`'s hand empty; the other players' hands unchanged; `C` is still the current player | y |
-| TC7 | Players `[A, B, C, D, E]`, `A` is current and holds `[FAVOR]`; `E` (last) holds `[SHUFFLE]` and gives it | `A`'s hand `[SHUFFLE]`; `E`'s hand empty; the other players' hands unchanged; `A` is still the current player | n |
+| TC7 | Players `[A, B, C, D, E]`, `A` is current and holds `[FAVOR]`; `E` (last) holds `[SHUFFLE]` and gives it | `A`'s hand `[SHUFFLE]`; `E`'s hand empty; the other players' hands unchanged; `A` is still the current player | y |
