@@ -455,7 +455,7 @@ hand without one is not tested.
 | TC1 | Players `[A, B]`, `A` is current on a normal turn and holds `[ATTACK]`, discard pile empty | `A`'s hand empty; discard pile `[ATTACK]`; `B` is the current player; `getTurnsOwed()` is 2 | y |
 | TC2 | `A` holds `[ATTACK, ATTACK, SKIP]` | `A`'s hand `[ATTACK, SKIP]`; discard pile `[ATTACK]`; `B` is the current player; `getTurnsOwed()` is 2 | y |
 | TC3 | Discard pile `[SKIP]`; `A` holds `[DEFUSE, ATTACK]` | `A`'s hand `[DEFUSE]`; discard pile `[SKIP, ATTACK]`; `B` is the current player | y |
-| TC4 | Players `[A, B, C, D, E]`; `A` attacks, so `B` owes 2; `B` plays Attack on the first of the 2 turns | `C` is the current player; `getTurnsOwed()` is 4 | n |
+| TC4 | Players `[A, B, C, D, E]`; `A` attacks, so `B` owes 2; `B` plays Attack on the first of the 2 turns | `C` is the current player; `getTurnsOwed()` is 4 | y |
 | TC5 | Players `[A, B, C, D, E]`; `A` attacks, so `B` owes 2; `B` ends one turn, so `B` owes 1; `B` plays Attack on the second turn | `C` is the current player; `getTurnsOwed()` is 3 | n |
 | TC6 | Players `[A, B, C, D, E]`; `A` attacks `B` (2), `B` attacks `C` (4); `C` plays Attack on the first of the 4 turns | `D` is the current player; `getTurnsOwed()` is 6 | n |
 | TC7 | Players `[A, B, C, D, E]`, `E` (last) is current on a normal turn and holds `[ATTACK]` | `A` is the current player; `getTurnsOwed()` is 2 | n |
