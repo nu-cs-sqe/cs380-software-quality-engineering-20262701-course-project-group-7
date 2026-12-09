@@ -141,6 +141,11 @@ public class Game {
         passTurnToNextPlayer(turnsOwed + ATTACK_TURNS);
     }
 
+    public void playSkip() {
+        discardFromHand(CardType.SKIP);
+        endTurn();
+    }
+
     public CardType playCatPair(CardType cat, Player target) {
         discardFromHand(cat);
         discardFromHand(cat);
