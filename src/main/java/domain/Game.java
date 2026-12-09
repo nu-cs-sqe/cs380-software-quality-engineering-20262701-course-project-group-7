@@ -127,7 +127,11 @@ public class Game {
 
     public boolean playDumpsterDive() {
         discardFromHand(CardType.DUMPSTER_DIVE);
-        return false;
+        if (!discardPile.remove(CardType.DEFUSE)) {
+            return false;
+        }
+        getCurrentPlayer().addToHand(CardType.DEFUSE);
+        return true;
     }
 
     private List<Player> createPlayers(List<String> names) {
