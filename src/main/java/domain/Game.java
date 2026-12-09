@@ -112,6 +112,10 @@ public class Game {
         return discardPile.getCards();
     }
 
+    public void playConceal() {
+        discardFromHand(CardType.CONCEAL);
+    }
+
     public void playShuffle() {
         discardFromHand(CardType.SHUFFLE);
         deck.shuffle();

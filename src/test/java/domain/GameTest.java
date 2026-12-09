@@ -18,6 +18,46 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class GameTest {
 
+    // Method 17 (playConceal), TC1
+    @Test
+    void concealOnAnEmptyDrawPileOnlyDiscardsConceal() {
+        assertConcealKeepsSmallPileUnchanged(0);
+    }
+
+    private void assertConcealKeepsSmallPileUnchanged(int size) {
+        Game game = setUpConcealGame();
+        final Player current = game.getCurrentPlayer();
+        deck.add(CardType.SKIP, size);
+
+        game.playConceal();
+
+        assertEquals(size, deck.size());
+        assertEquals(size, deck.count(CardType.SKIP));
+        assertConcealDiscard(game, current);
+    }
+
+    private Game setUpConcealGame() {
+        deck = Deck.createStandardDeck(new Random(0));
+        Game game = new Game(deck, namesFor(2), new Random(0));
+        game.setup();
+        while (deck.size() > 0) {
+            deck.draw();
+        }
+        Player current = game.getCurrentPlayer();
+        current.discardHand();
+        current.addToHand(CardType.ATTACK);
+        game.discardFromHand(CardType.ATTACK);
+        current.addToHand(CardType.DEFUSE);
+        current.addToHand(CardType.CONCEAL);
+        return game;
+    }
+
+    private void assertConcealDiscard(Game game, Player current) {
+        assertSame(current, game.getCurrentPlayer());
+        assertEquals(List.of(CardType.DEFUSE), current.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.CONCEAL), game.getDiscardedCards());
+    }
+
     @Test
     void isSetUpRemainsFalseWithoutInspectingDeck() {
         Deck deck = EasyMock.createStrictMock(Deck.class);
