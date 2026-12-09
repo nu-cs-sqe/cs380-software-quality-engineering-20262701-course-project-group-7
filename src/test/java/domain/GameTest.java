@@ -1485,6 +1485,20 @@ class GameTest {
         assertEquals(List.of(CardType.SKIP, CardType.FAVOR), game.getDiscardedCards());
     }
 
+    @Test
+    void playFavorTakesOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.TACOCAT, CardType.DEFUSE, CardType.TACOCAT);
+
+        game.playFavor(b, CardType.TACOCAT);
+
+        assertEquals(List.of(CardType.TACOCAT), a.getHand());
+        assertEquals(List.of(CardType.DEFUSE, CardType.TACOCAT), b.getHand());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
