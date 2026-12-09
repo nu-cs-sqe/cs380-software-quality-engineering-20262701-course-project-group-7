@@ -561,8 +561,8 @@ received one.
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Current player's hand, `target`, `target`'s hand, `card`, discard pile, current player | Updated hands of the current player and `target`, updated discard pile, current player |
-| Step 2 | Hands: Collection. `target`: Pointer. Discard pile: Collection. Current player: Pointer | Collection |
+| Step 1 | Current player's hand, `target`, `target`'s hand, `card`, discard pile, remaining players, current player | Updated hands of the current player and `target`, other players' hands, updated discard pile, current player |
+| Step 2 | Hands: Collection. `target`: Pointer. `card`: Cases. Discard pile: Collection. Remaining players: Collection. Current player: Pointer | Collection. Pointer |
 | Step 3 | Current player's hand: one card, more than one card, duplicate `FAVOR`s, `FAVOR` first, `FAVOR` last. `target`'s hand: one card, more than one card, duplicates of `card`, `card` first, `card` last. `card`: the same type as the played card (`FAVOR`), another type. Discard pile: empty, not empty. `target`: before the current player, after it, the last player. Remaining players size: 2, max (5) | Current player's hand loses one `FAVOR` and gains `card` as its last card. `target`'s hand loses one `card`. Discard pile gains `FAVOR` as its last card. Other players' hands unchanged. Current player unchanged |
 
 ### Step 4:
