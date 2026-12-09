@@ -965,6 +965,22 @@ class GameTest {
         assertSame(e, game.getCurrentPlayer());
     }
 
+    @Test
+    void playSkipDiscardsSkipAndPassesTurnToNextPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.SKIP), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);

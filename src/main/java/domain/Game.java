@@ -125,6 +125,11 @@ public class Game {
         currentPlayerIndex = 0;
     }
 
+    public void playSkip() {
+        discardFromHand(CardType.SKIP);
+        endTurn();
+    }
+
     private List<Player> createPlayers(List<String> names) {
         List<Player> newPlayers = new ArrayList<>();
         for (String name : names) {
