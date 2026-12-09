@@ -387,3 +387,18 @@ cards, so a hand without them is not tested.
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | y |
+
+## Method 17: `public void playConceal()`
+
+The current player holds `CONCEAL` and another card, and the discard pile contains `ATTACK`.
+Unless otherwise noted, only `CONCEAL` leaves the hand, it follows `ATTACK` in the discard pile,
+and the same player continues without drawing or revealing a card.
+
+### Step 4: Each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Empty draw pile. | The pile stays empty. | n |
+| TC2 | Draw pile holds only `SKIP`. | The pile still holds only `SKIP`. | n |
+| TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | n |
+| TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | n |
