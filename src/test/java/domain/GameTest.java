@@ -1135,6 +1135,43 @@ class GameTest {
     }
 
     @Test
+    void playSkipOnFirstOfTwoAttackedTurnsKeepsTheTurnAndOwesOneTurn() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+        Player b = game.getCurrentPlayer();
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertSame(game.getPlayers().get(1), b);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+        assertEquals(1, game.getTurnsOwed());
+    }
+
+    @Test
+    void playSkipOnLastAttackedTurnPassesTurnToNextPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+        game.endTurn();
+        Player b = game.getCurrentPlayer();
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertSame(game.getPlayers().get(1), b);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
     void playDumpsterDiveWithEmptyDiscardPileTakesNothing() {
         Game game = setUpGameWithMockDeck(2);
         Player a = game.getPlayers().get(0);
@@ -1216,6 +1253,188 @@ class GameTest {
         assertEquals(List.of(CardType.SKIP), a.getHand());
         assertEquals(List.of(CardType.DUMPSTER_DIVE), game.getDiscardedCards());
         assertSame(b, game.getCurrentPlayer());
+    }
+
+    @Test
+    void getTurnsOwedIsZeroAfterSetup() {
+        Game game = setUpGameWithMockDeck(2);
+
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackDiscardsAttackAndGivesNextPlayerTwoTurns() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 6);
+
+        game.playAttack();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(2, game.getTurnsOwed());
+    }
+
+    @Test
+    void getTurnsOwedIsTwoAfterAttack() {
+        Game game = setUpGameWithMockDeck(2);
+
+        game.playAttack();
+
+        assertEquals(2, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackRemovesOnlyOneOfDuplicateAttacks() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 5);
+        a.addToHand(CardType.SKIP);
+
+        game.playAttack();
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(2, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackRemovesLastCardAndAddsItAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        a.addToHand(CardType.SKIP);
+        game.discardFromHand(CardType.SKIP);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.ATTACK);
+
+        game.playAttack();
+
+        assertEquals(List.of(CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.SKIP, CardType.ATTACK), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
+    @Test
+    void endTurnOnNormalTurnPassesTurnWithNoTurnsOwed() {
+        Game game = setUpGameWithMockDeck(2);
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
+    void endTurnOnFirstOfTwoAttackedTurnsKeepsSamePlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(1, game.getTurnsOwed());
+    }
+
+    @Test
+    void endTurnOnLastAttackedTurnPassesTurnWithNoTurnsOwed() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+        game.endTurn();
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
+    void endTurnWithFourTurnsOwedKeepsSamePlayer() {
+        Game game = setUpGameWithMockDeck(3);
+        game.playAttack();
+        game.playAttack();
+
+        game.endTurn();
+
+        assertSame(game.getPlayers().get(2), game.getCurrentPlayer());
+        assertEquals(3, game.getTurnsOwed());
+    }
+
+    @Test
+    void eliminateAttackedPlayerGivesNextPlayerNormalTurn() {
+        Game game = setUpGameWithMockDeck(3);
+        game.playAttack();
+        Player b = game.getCurrentPlayer();
+
+        game.eliminate(b);
+
+        List<Player> players = game.getPlayers();
+        assertEquals(List.of(players.get(0), players.get(2)), game.getRemainingPlayers());
+        assertSame(players.get(2), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackOnFirstOfTwoAttackedTurnsGivesNextPlayerFourTurns() {
+        Game game = setUpGameWithMockDeck(5);
+        game.playAttack();
+
+        game.playAttack();
+
+        assertSame(game.getPlayers().get(2), game.getCurrentPlayer());
+        assertEquals(4, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackOnSecondOfTwoAttackedTurnsGivesNextPlayerThreeTurns() {
+        Game game = setUpGameWithMockDeck(5);
+        game.playAttack();
+        game.endTurn();
+
+        game.playAttack();
+
+        assertSame(game.getPlayers().get(2), game.getCurrentPlayer());
+        assertEquals(3, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackOnFirstOfFourAttackedTurnsGivesNextPlayerSixTurns() {
+        Game game = setUpGameWithMockDeck(5);
+        game.playAttack();
+        game.playAttack();
+
+        game.playAttack();
+
+        assertSame(game.getPlayers().get(3), game.getCurrentPlayer());
+        assertEquals(6, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackByLastPlayerInOrderGivesFirstPlayerTwoTurns() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+
+        game.playAttack();
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+        assertEquals(2, game.getTurnsOwed());
+    }
+
+    @Test
+    void playAttackBackInTwoPlayerGameGivesAttackerFourTurns() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+
+        game.playAttack();
+
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+        assertEquals(4, game.getTurnsOwed());
     }
 
     private void setHand(Player player, CardType... cards) {

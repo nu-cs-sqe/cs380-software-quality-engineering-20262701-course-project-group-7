@@ -142,9 +142,9 @@ Notes:
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Remaining players list, `currentPlayerIndex` | New `currentPlayerIndex` |
-| Step 2 | List: Collection. Index: Array index. (size, index): Pair of Variables | Array index |
-| Step 3 | Size: 1, >1 (2), max (5). Index: 0, size-1. Pair: index 0 and size 1 simultaneously; index 4 and size 5 simultaneously | Index: 0, size-1 |
+| Step 1 | Remaining players list, `currentPlayerIndex`, `turnsOwed` | New `currentPlayerIndex`, new `turnsOwed` |
+| Step 2 | List: Collection. Index: Array index. (size, index): Pair of Variables. `turnsOwed`: Count | Array index. Count |
+| Step 3 | Size: 1, >1 (2), max (5). Index: 0, size-1. Pair: index 0 and size 1 simultaneously; index 4 and size 5 simultaneously. `turnsOwed`: 0 (normal turn), 1 (last turn given by an Attack), 2, >2 (4) | Index: 0, size-1, unchanged. `turnsOwed`: 0, decreases by 1 |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -156,6 +156,15 @@ Notes:
 | TC3 | Players `[A, B]`, `currentPlayerIndex = 1`, call `endTurn()` | Current player is `A` | y |
 | TC4 | Players `[A, B, C, D, E]`, `currentPlayerIndex = 0`, call `endTurn()` | Current player is `B` | y |
 | TC5 | Players `[A, B, C, D, E]`, `currentPlayerIndex = 4`, call `endTurn()` | Current player is `A` | y |
+| TC6 | Players `[A, B]`, `A` is current on a normal turn (`turnsOwed = 0`), call `endTurn()` | Current player is `B`; `getTurnsOwed()` is 0 | y |
+| TC7 | Players `[A, B]`, `B` is current and owes 2 turns (first of 2 attacked turns), call `endTurn()` | `B` is still the current player; `getTurnsOwed()` is 1 | y |
+| TC8 | Players `[A, B]`, `B` is current and owes 1 turn (last attacked turn), call `endTurn()` | Current player is `A`; `getTurnsOwed()` is 0 | y |
+| TC9 | Players `[A, B, C]`, `C` is current and owes 4 turns, call `endTurn()` | `C` is still the current player; `getTurnsOwed()` is 3 | y |
+
+TC6 to TC9 were added in the Cards phase, when Attack made a player take more
+than one turn (`docs/design/cards-phase-design.md`, section 4.3). TC1 to TC5 are
+all normal turns (`turnsOwed = 0`). The owed turns in TC7 to TC9 are set up by
+playing Attack.
 
 ## Method 7: ```public DrawResult drawCard()```
 
@@ -213,9 +222,9 @@ Notes:
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | `player`, player's hand, remaining players list, `currentPlayerIndex`, discard pile | Updated remaining players, discard pile, eliminated player's hand, current player |
+| Step 1 | `player`, player's hand, remaining players list, `currentPlayerIndex`, discard pile, `turnsOwed` | Updated remaining players, discard pile, eliminated player's hand, current player, `turnsOwed` |
 | Step 2 | `player`: Pointer. Hand: Collection. Remaining players: Collection. Index of player: Array index | Collection. Array index |
-| Step 3 | Player: a true object. Hand size: 0, 1, >1, max. Remaining players size: 2, >1, max. Index of player: 0, size-1, middle | Remaining players size: 1, >1, max-1. Eliminated player's hand size: 0. Current player: next player |
+| Step 3 | Player: a true object. Hand size: 0, 1, >1, max. Remaining players size: 2, >1, max. Index of player: 0, size-1, middle. `turnsOwed`: 0, >1 (the eliminated player was attacked) | Remaining players size: 1, >1, max-1. Eliminated player's hand size: 0. Current player: next player. `turnsOwed`: 0 |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -228,6 +237,10 @@ Notes:
 | TC4 | Players `[A, B, C]`, eliminate `C` (index size-1), `C` is current player | Remaining players `[A, B]`; next player is `A` | y |
 | TC5 | Players `[A, B, C, D, E]`, eliminate `A` (index 0), `A` hand at max size | Remaining players `[B, C, D, E]`; discard pile has max cards; next player is `B`; A hand is empty | y |
 | TC6 | Players `[A, B, C, D, E]`, eliminate `E` (index size-1), `E` is current player | Remaining players `[A, B, C, D]`; next player is `A` | y |
+| TC7 | Players `[A, B, C]`, `B` is current and owes 2 turns (attacked by `A`), eliminate `B` | Remaining players `[A, C]`; next player is `C`; `getTurnsOwed()` is 0, so `C` takes a normal turn | y |
+
+TC7 was added in the Cards phase: the turns an Attack gave to an eliminated
+player are not passed on (`docs/design/cards-phase-design.md`, section 4.3).
 
 ## Method 10: ```public int getDrawPileSize()```
 
@@ -407,19 +420,22 @@ The controller supplies a matching pair and another remaining player with a none
 ## Method 18: ```public void playSkip()```
 
 The specification is `docs/design/cards-phase-design.md`: discards
-a `SKIP` from the current player's hand, then ends one turn with `endTurn()`,
-so the next remaining player becomes the current player. The UI only calls it
-when the current player holds a `SKIP`, so a hand without one is not tested.
-How `endTurn()` picks the next player is covered by Method 6, so these cases
-only check that the turn passes on after the `SKIP` is discarded.
+a `SKIP` from the current player's hand, then ends one turn with `endTurn()`.
+On a normal turn the next remaining player becomes the current player. When the
+player owes more than one turn from an Attack, the same player stays current and
+owes one turn fewer. The UI only calls it when the current player holds a
+`SKIP`, so a hand without one is not tested. How `endTurn()` picks the next
+player and counts down `turnsOwed` is covered by Method 6, so these cases only
+check that the turn passes on, or the owed turns go down, after the `SKIP` is
+discarded.
 
 ### Step 1-3 Results
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Current player's hand, discard pile, remaining players, index of the current player | Updated hand, updated discard pile, current player |
-| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index | Collection. Pointer |
-| Step 3 | Hand: one card, more than one card, duplicate `SKIP`s, `SKIP` first, `SKIP` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1 | Hand size decreases by 1. Discard pile gains `SKIP` as its last card. Current player is the next remaining player |
+| Step 1 | Current player's hand, discard pile, remaining players, index of the current player, `turnsOwed` | Updated hand, updated discard pile, current player, `turnsOwed` |
+| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index. `turnsOwed`: Count | Collection. Pointer. Count |
+| Step 3 | Hand: one card, more than one card, duplicate `SKIP`s, `SKIP` first, `SKIP` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1. `turnsOwed`: 0 (normal turn), 1 (last turn given by an Attack), 2 (first of 2 attacked turns); more than 2 is covered by Method 6 TC9 | Hand size decreases by 1. Discard pile gains `SKIP` as its last card. Current player is the next remaining player, or the same player with `turnsOwed` decreased by 1 |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -431,6 +447,12 @@ only check that the turn passes on after the `SKIP` is discarded.
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DEFUSE, SKIP]` | `A`'s hand `[DEFUSE]`; discard pile `[ATTACK, SKIP]`; `B` is the current player | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[SKIP]` | `E`'s hand empty; discard pile `[SKIP]`; `A` is the current player | y |
+| TC6 | Players `[A, B]`, `A` plays Attack, so `B` is current, owes 2 turns and holds `[SKIP]` | `B`'s hand empty; discard pile `[ATTACK, SKIP]`; `B` is still the current player; `getTurnsOwed()` is 1 | y |
+| TC7 | Players `[A, B]`, `B` is current, owes 1 turn (last attacked turn) and holds `[SKIP]` | `B`'s hand empty; discard pile ends with `SKIP`; `A` is the current player; `getTurnsOwed()` is 0 | y |
+
+TC6 and TC7 were added when Attack was added (`docs/design/cards-phase-design.md`,
+section 4.3). TC1 to TC5 are all normal turns (`turnsOwed = 0`). The owed turns
+in TC6 and TC7 are set up by playing Attack.
 
 ## Method 19: ```public boolean playDumpsterDive()```
 
@@ -462,3 +484,63 @@ BVA (Method 5 in `DiscardPile.md`).
 | TC3 | Discard pile `[DEFUSE]`; `A` holds `[DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[DEFUSE]`; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | y |
 | TC4 | Discard pile `[DEFUSE, ATTACK, DEFUSE]`; `A` holds `[SKIP, DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[SKIP, DEFUSE]`; discard pile has one `DEFUSE` left and `DUMPSTER_DIVE` last | y |
 | TC5 | Players `[A, B]`, `B` is current and holds `[DUMPSTER_DIVE, ATTACK]`; `A` holds `[SKIP]`; discard pile `[DEFUSE]` | Returns `true`; `B`'s hand `[ATTACK, DEFUSE]`; `A`'s hand still `[SKIP]`; discard pile `[DUMPSTER_DIVE]`; `B` is still the current player | y |
+
+## Method 20: ```public int getTurnsOwed()```
+
+The specification is `docs/design/cards-phase-design.md`, section 4.3:
+`turnsOwed` is the number of turns the current player was given by an Attack
+and has not finished, including the current one. It is 0 on a normal turn and
+after setup, so the last turn given by an Attack (1) can be told apart from a
+normal turn (0). How it changes is covered by `endTurn` (Method 6),
+`eliminate` (Method 9) and `playAttack` (Method 21); these cases only check the
+value after setup and after an Attack.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | `turnsOwed` | `turnsOwed` |
+| Step 2 | Count | Count |
+| Step 3 | After setup, after an Attack | 0, >0 (2) |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, right after setup | 0 | y |
+| TC2 | Players `[A, B]`, `A` plays Attack | 2 | y |
+
+## Method 21: ```public void playAttack()```
+
+The specification is `docs/design/cards-phase-design.md`: discards an
+`ATTACK` from the current player's hand, then ends all of the current player's
+turns without drawing and passes the turn to the next remaining player, who
+owes the current player's `turnsOwed` plus `ATTACK_TURNS` (2). On a normal turn
+(`turnsOwed = 0`) the next player takes 2 turns. An attacked player who plays
+Attack passes on their remaining turns, including the current one, plus 2, as
+in the official rules' example: 4 on the first of 2 attacked turns, 3 on the
+second. The UI only calls it when the current player holds an `ATTACK`, so a
+hand without one is not tested.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile, remaining players, index of the current player, `turnsOwed` | Updated hand, updated discard pile, current player, `turnsOwed` |
+| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index. `turnsOwed`: Count | Collection. Pointer. Count |
+| Step 3 | Hand: one card, more than one card, duplicate `ATTACK`s, `ATTACK` first, `ATTACK` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1. `turnsOwed`: 0, 1, 2, >2 (4) | Hand size decreases by 1. Discard pile gains `ATTACK` as its last card. Current player is the next remaining player. `turnsOwed`: 2, 3, 4, 6 |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current on a normal turn and holds `[ATTACK]`, discard pile empty | `A`'s hand empty; discard pile `[ATTACK]`; `B` is the current player; `getTurnsOwed()` is 2 | y |
+| TC2 | `A` holds `[ATTACK, ATTACK, SKIP]` | `A`'s hand `[ATTACK, SKIP]`; discard pile `[ATTACK]`; `B` is the current player; `getTurnsOwed()` is 2 | y |
+| TC3 | Discard pile `[SKIP]`; `A` holds `[DEFUSE, ATTACK]` | `A`'s hand `[DEFUSE]`; discard pile `[SKIP, ATTACK]`; `B` is the current player | y |
+| TC4 | Players `[A, B, C, D, E]`; `A` attacks, so `B` owes 2; `B` plays Attack on the first of the 2 turns | `C` is the current player; `getTurnsOwed()` is 4 | y |
+| TC5 | Players `[A, B, C, D, E]`; `A` attacks, so `B` owes 2; `B` ends one turn, so `B` owes 1; `B` plays Attack on the second turn | `C` is the current player; `getTurnsOwed()` is 3 | y |
+| TC6 | Players `[A, B, C, D, E]`; `A` attacks `B` (2), `B` attacks `C` (4); `C` plays Attack on the first of the 4 turns | `D` is the current player; `getTurnsOwed()` is 6 | y |
+| TC7 | Players `[A, B, C, D, E]`, `E` (last) is current on a normal turn and holds `[ATTACK]` | `A` is the current player; `getTurnsOwed()` is 2 | y |
+| TC8 | Players `[A, B]`; `A` attacks, so `B` owes 2; `B` plays Attack on the first turn | `A` is the current player again; `getTurnsOwed()` is 4 | y |
