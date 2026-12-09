@@ -157,4 +157,15 @@ class DiscardPileTest {
         assertTrue(pile.remove(CardType.DEFUSE));
         assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
     }
+
+    @Test
+    void removeDuplicateCardRemovesOnlyTheFirstCopy() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.DEFUSE);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.DEFUSE), pile.getCards());
+    }
 }
