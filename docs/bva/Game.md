@@ -387,3 +387,31 @@ cards, so a hand without them is not tested.
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | y |
+
+## Method 17: ```public void playSkip()```
+
+The specification is `docs/design/cards-phase-design.md`: discards
+a `SKIP` from the current player's hand, then ends one turn with `endTurn()`,
+so the next remaining player becomes the current player. The UI only calls it
+when the current player holds a `SKIP`, so a hand without one is not tested.
+How `endTurn()` picks the next player is covered by Method 6, so these cases
+only check that the turn passes on after the `SKIP` is discarded.
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile, remaining players, index of the current player | Updated hand, updated discard pile, current player |
+| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index | Collection. Pointer |
+| Step 3 | Hand: one card, more than one card, duplicate `SKIP`s, `SKIP` first, `SKIP` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1 | Hand size decreases by 1. Discard pile gains `SKIP` as its last card. Current player is the next remaining player |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current and holds `[SKIP]`, discard pile empty | `A`'s hand empty; discard pile `[SKIP]`; `B` is the current player | n |
+| TC2 | `A` holds `[SKIP, SKIP, ATTACK]` | `A`'s hand `[SKIP, ATTACK]`; discard pile `[SKIP]`; `B` is the current player | n |
+| TC3 | Discard pile `[ATTACK]`; `A` holds `[DEFUSE, SKIP]` | `A`'s hand `[DEFUSE]`; discard pile `[ATTACK, SKIP]`; `B` is the current player | n |
+| TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player | n |
+| TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[SKIP]` | `E`'s hand empty; discard pile `[SKIP]`; `A` is the current player | n |
