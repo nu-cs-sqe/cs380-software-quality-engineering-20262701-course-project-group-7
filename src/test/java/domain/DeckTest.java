@@ -3,6 +3,7 @@ package domain;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.List;
 import java.util.Random;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.BeforeEach;
@@ -1049,6 +1050,12 @@ public class DeckTest {
         assertDrawOrder(deck, CardType.SKIP, CardType.ATTACK, CardType.FAVOR);
     }
 
+    // Method 10 (peekTop), TC1
+    @Test
+    void peekTopOfEmptyDeckWithZeroReturnsEmptyList() {
+        assertEquals(List.of(), deckOf().peekTop(0));
+    }
+
     private void assertDrawOrder(Deck deck, CardType... expected) {
         for (CardType card : expected) {
             assertEquals(card, deck.draw());
@@ -1068,5 +1075,18 @@ public class DeckTest {
     private Deck createStandardDeck() {
         EasyMock.replay(mockRandom);
         return Deck.createStandardDeck(mockRandom);
+    }
+
+    private Deck deckOf(CardType... topFirst) {
+        Deck deck = new Deck(new Random(0));
+        for (int i = 0; i < topFirst.length; i++) {
+            deck.insertAt(topFirst[i], i);
+        }
+        return deck;
+    }
+
+    private Deck fiveCardDeck() {
+        return deckOf(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE,
+                CardType.EXPLODING_KITTEN, CardType.ATTACK);
     }
 }

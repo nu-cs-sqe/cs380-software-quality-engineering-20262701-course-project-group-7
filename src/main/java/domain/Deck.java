@@ -77,6 +77,10 @@ public class Deck {
         cards.add(to, moved);
     }
 
+    public List<CardType> peekTop(int count) {
+        return List.of();
+    }
+
     private static Map<CardType, Integer> createStandardCardCounts() {
         Map<CardType, Integer> counts = new EnumMap<>(CardType.class);
         counts.put(CardType.EXPLODING_KITTEN, DEFAULT_COPIES);
