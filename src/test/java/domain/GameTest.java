@@ -889,6 +889,12 @@ class GameTest {
         assertPairTakesCardAtIndex(0);
     }
 
+    // Method 17 (playCatPair), TC7
+    @Test
+    void catPairTakesTheCardAtTheLastRandomIndex() {
+        assertPairTakesCardAtIndex(2);
+    }
+
     private void assertPairTakesOnlyTargetCard(CardType cat) {
         Game game = setUpGameWithMockDeck(2);
         Player current = game.getCurrentPlayer();
