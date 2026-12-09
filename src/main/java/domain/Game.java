@@ -8,6 +8,7 @@ public class Game {
 
     private static final int INITIAL_HAND_SIZE = 7;
     private static final int MAX_EXTRA_DEFUSES = 2;
+    private static final int ATTACK_TURNS = 2;
     private static final String INSUFFICIENT_DECK_MESSAGE =
             "Deck does not contain enough cards for setup.";
     private static final String ALREADY_SET_UP_MESSAGE = "Game has already been set up.";
@@ -130,6 +131,11 @@ public class Game {
         currentPlayerIndex = 0;
     }
 
+    public void playAttack() {
+        discardFromHand(CardType.ATTACK);
+        passTurnToNextPlayer(turnsOwed + ATTACK_TURNS);
+    }
+
     private List<Player> createPlayers(List<String> names) {
         List<Player> newPlayers = new ArrayList<>();
         for (String name : names) {
@@ -182,6 +188,11 @@ public class Game {
 
     private void returnExplodingKittens() {
         deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
+    }
+
+    private void passTurnToNextPlayer(int nextTurnsOwed) {
+        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+        turnsOwed = nextTurnsOwed;
     }
 
     void discardFromHand(CardType card) {
