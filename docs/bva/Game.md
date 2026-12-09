@@ -413,5 +413,5 @@ only check that the turn passes on after the `SKIP` is discarded.
 | TC1 | Players `[A, B]`, `A` is current and holds `[SKIP]`, discard pile empty | `A`'s hand empty; discard pile `[SKIP]`; `B` is the current player | y |
 | TC2 | `A` holds `[SKIP, SKIP, ATTACK]` | `A`'s hand `[SKIP, ATTACK]`; discard pile `[SKIP]`; `B` is the current player || y |
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DEFUSE, SKIP]` | `A`'s hand `[DEFUSE]`; discard pile `[ATTACK, SKIP]`; `B` is the current player || y |
-| TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player | n |
+| TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player || y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[SKIP]` | `E`'s hand empty; discard pile `[SKIP]`; `A` is the current player | n |
