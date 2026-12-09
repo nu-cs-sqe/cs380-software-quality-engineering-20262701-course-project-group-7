@@ -387,3 +387,34 @@ cards, so a hand without them is not tested.
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DR_YIJI, UNCLE_BOB]` | Discard pile `[ATTACK, DR_YIJI, UNCLE_BOB]` | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[C]`; `getWinner()` and `getCurrentPlayer()` are `C`; the other players' hands are unchanged | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[DR_YIJI, UNCLE_BOB]` | Remaining players `[E]`; `getWinner()` and `getCurrentPlayer()` are `E` | y |
+
+## Method 18: ```public boolean playDumpsterDive()```
+
+The specification is `docs/design/cards-phase-design.md`: discards
+a `DUMPSTER_DIVE` from the current player's hand, then takes one `DEFUSE` from
+the discard pile into the current player's hand with `DiscardPile.remove`.
+Returns `true` if a `DEFUSE` was taken and `false` if the discard pile had none,
+so the UI only shows a received card when there is one. The turn does not end.
+The UI only calls it when the current player holds a `DUMPSTER_DIVE`, so a hand
+without one is not tested. The deck has only one `DUMPSTER_DIVE`, so a hand
+never holds two. Which copy `DiscardPile.remove` takes is covered by its own
+BVA (Method 5 in `DiscardPile.md`).
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile, current player | Whether a `DEFUSE` was taken, updated hand, updated discard pile, current player |
+| Step 2 | Hand: Collection. Discard pile: Collection (searching). Current player: Pointer | Boolean. Collection |
+| Step 3 | Hand: only `DUMPSTER_DIVE`, other cards too, `DUMPSTER_DIVE` first, `DUMPSTER_DIVE` last. Discard pile `DEFUSE`s: none (empty pile), none (other cards only), one, more than one. Current player: first player, other player | `true`, `false`. Hand loses `DUMPSTER_DIVE` and gains `DEFUSE` as its last card only when `true`. Discard pile gains `DUMPSTER_DIVE` as its last card and loses one `DEFUSE` only when `true`. Current player unchanged |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Players `[A, B]`, `A` is current and holds `[DUMPSTER_DIVE]`, discard pile empty | Returns `false`; `A`'s hand empty; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | n |
+| TC2 | Discard pile `[ATTACK, SKIP]`; `A` holds `[DUMPSTER_DIVE]` | Returns `false`; `A`'s hand empty; discard pile `[ATTACK, SKIP, DUMPSTER_DIVE]` | n |
+| TC3 | Discard pile `[DEFUSE]`; `A` holds `[DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[DEFUSE]`; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | n |
+| TC4 | Discard pile `[DEFUSE, ATTACK, DEFUSE]`; `A` holds `[SKIP, DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[SKIP, DEFUSE]`; discard pile has one `DEFUSE` left and `DUMPSTER_DIVE` last | n |
+| TC5 | Players `[A, B]`, `B` is current and holds `[DUMPSTER_DIVE, ATTACK]`; `A` holds `[SKIP]`; discard pile `[DEFUSE]` | Returns `true`; `B`'s hand `[ATTACK, DEFUSE]`; `A`'s hand still `[SKIP]`; discard pile `[DUMPSTER_DIVE]`; `B` is still the current player | n |
