@@ -1009,6 +1009,23 @@ public class DeckTest {
         assertEquals(CardType.EXPLODING_KITTEN, deck.draw());
     }
 
+    // Method 9 (moveCard), TC1
+    @Test
+    void movingTheOnlyCardLeavesTheDeckUnchanged() {
+        Deck deck = createDeckWith(CardType.ATTACK);
+
+        deck.moveCard(0, 0);
+
+        assertDrawOrder(deck, CardType.ATTACK);
+    }
+
+    private void assertDrawOrder(Deck deck, CardType... expected) {
+        for (CardType card : expected) {
+            assertEquals(card, deck.draw());
+        }
+        assertEquals(0, deck.size());
+    }
+
     private Deck createDeckWith(CardType... cardsFromTop) {
         EasyMock.replay(mockRandom);
         Deck deck = new Deck(mockRandom);

@@ -72,6 +72,11 @@ public class Deck {
         cards.add(position, type);
     }
 
+    public void moveCard(int from, int to) {
+        CardType moved = cards.remove(from);
+        cards.add(to, moved);
+    }
+
     private static Map<CardType, Integer> createStandardCardCounts() {
         Map<CardType, Integer> counts = new EnumMap<>(CardType.class);
         counts.put(CardType.EXPLODING_KITTEN, DEFAULT_COPIES);
