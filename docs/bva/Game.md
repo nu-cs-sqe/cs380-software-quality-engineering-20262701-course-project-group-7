@@ -570,7 +570,7 @@ received one.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | Players `[A, B]`, `A` is current and holds `[FAVOR]`, `B` holds `[SKIP]`, discard pile empty; `B` gives `SKIP` | `A`'s hand `[SKIP]`; `B`'s hand empty; discard pile `[FAVOR]`; `A` is still the current player | n |
+| TC1 | Players `[A, B]`, `A` is current and holds `[FAVOR]`, `B` holds `[SKIP]`, discard pile empty; `B` gives `SKIP` | `A`'s hand `[SKIP]`; `B`'s hand empty; discard pile `[FAVOR]`; `A` is still the current player | y |
 | TC2 | `A` holds `[FAVOR, FAVOR, ATTACK]`, `B` holds `[DEFUSE, SKIP]`; `B` gives `DEFUSE` (first) | `A`'s hand `[FAVOR, ATTACK, DEFUSE]`; `B`'s hand `[SKIP]`; discard pile `[FAVOR]` | n |
 | TC3 | Discard pile `[SKIP]`; `A` holds `[ATTACK, FAVOR]`, `B` holds `[ATTACK, SKIP, CATTERMELON]`; `B` gives `CATTERMELON` (last) | `A`'s hand `[ATTACK, CATTERMELON]`; `B`'s hand `[ATTACK, SKIP]`; discard pile `[SKIP, FAVOR]` | n |
 | TC4 | `A` holds `[FAVOR]`, `B` holds `[TACOCAT, DEFUSE, TACOCAT]`; `B` gives `TACOCAT` | `A`'s hand `[TACOCAT]`; `B`'s hand has one `TACOCAT` left: `[DEFUSE, TACOCAT]` | n |

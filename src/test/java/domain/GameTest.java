@@ -1437,6 +1437,22 @@ class GameTest {
         assertEquals(4, game.getTurnsOwed());
     }
 
+    @Test
+    void playFavorDiscardsFavorAndTakesTheGivenCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.SKIP);
+
+        game.playFavor(b, CardType.SKIP);
+
+        assertEquals(List.of(CardType.SKIP), a.getHand());
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
