@@ -1499,6 +1499,21 @@ class GameTest {
         assertEquals(List.of(CardType.DEFUSE, CardType.TACOCAT), b.getHand());
     }
 
+    @Test
+    void playFavorCanTakeFavorFromTheTarget() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        setHand(a, CardType.FAVOR);
+        setHand(b, CardType.FAVOR);
+
+        game.playFavor(b, CardType.FAVOR);
+
+        assertEquals(List.of(CardType.FAVOR), a.getHand());
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
