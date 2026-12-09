@@ -1010,6 +1010,24 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    @Test
+    void playDumpsterDiveTakesOnlyOneOfSeveralDefuses() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.DEFUSE);
+        game.discardFromHand(CardType.ATTACK);
+        a.addToHand(CardType.DEFUSE);
+        game.discardFromHand(CardType.DEFUSE);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertTrue(game.playDumpsterDive());
+        assertEquals(List.of(CardType.SKIP, CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.DEFUSE, CardType.DUMPSTER_DIVE),
+                game.getDiscardedCards());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
