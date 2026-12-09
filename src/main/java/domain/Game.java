@@ -8,6 +8,7 @@ public class Game {
 
     private static final int INITIAL_HAND_SIZE = 7;
     private static final int MAX_EXTRA_DEFUSES = 2;
+    private static final int ATTACK_TURNS = 2;
     private static final String INSUFFICIENT_DECK_MESSAGE =
             "Deck does not contain enough cards for setup.";
     private static final String ALREADY_SET_UP_MESSAGE = "Game has already been set up.";
@@ -20,6 +21,7 @@ public class Game {
     private boolean isSetUp = false;
     private List<Player> remainingPlayers;
     private int currentPlayerIndex;
+    private int turnsOwed;
 
     public Game(Deck deck, List<String> playerNames, Random random) {
         this.deck = deck;
@@ -63,6 +65,10 @@ public class Game {
         return List.copyOf(remainingPlayers);
     }
 
+    public int getTurnsOwed() {
+        return turnsOwed;
+    }
+
     public DrawResult drawCard() {
         CardType card = deck.draw();
         Player current = getCurrentPlayer();
@@ -85,7 +91,11 @@ public class Game {
     }
 
     public void endTurn() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+        if (turnsOwed > 1) {
+            turnsOwed--;
+            return;
+        }
+        passTurnToNextPlayer(0);
     }
 
     public void eliminate(Player player) {
@@ -94,6 +104,7 @@ public class Game {
         if (currentPlayerIndex >= remainingPlayers.size()) {
             currentPlayerIndex = 0;
         }
+        turnsOwed = 0;
     }
 
     public boolean isGameOver() {
@@ -131,6 +142,30 @@ public class Game {
         Player winner = getCurrentPlayer();
         remainingPlayers.removeIf(player -> player != winner);
         currentPlayerIndex = 0;
+    }
+
+    public void playAttack() {
+        discardFromHand(CardType.ATTACK);
+        passTurnToNextPlayer(turnsOwed + ATTACK_TURNS);
+    }
+
+    public void playSkip() {
+        discardFromHand(CardType.SKIP);
+        endTurn();
+    }
+
+    public boolean playDumpsterDive() {
+        discardFromHand(CardType.DUMPSTER_DIVE);
+        if (!discardPile.remove(CardType.DEFUSE)) {
+            return false;
+        }
+        getCurrentPlayer().addToHand(CardType.DEFUSE);
+        return true;
+    }
+
+    public void playFavor(Player target, CardType card) {
+        discardFromHand(CardType.FAVOR);
+        takeCardFrom(target, card);
     }
 
     public CardType playCatPair(CardType cat, Player target) {
@@ -199,6 +234,11 @@ public class Game {
 
     private void returnExplodingKittens() {
         deck.add(CardType.EXPLODING_KITTEN, players.size() - 1);
+    }
+
+    private void passTurnToNextPlayer(int nextTurnsOwed) {
+        currentPlayerIndex = (currentPlayerIndex + 1) % remainingPlayers.size();
+        turnsOwed = nextTurnsOwed;
     }
 
     void discardFromHand(CardType card) {
