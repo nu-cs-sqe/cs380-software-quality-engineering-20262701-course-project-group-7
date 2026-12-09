@@ -125,4 +125,14 @@ class DiscardPileTest {
         assertFalse(pile.remove(CardType.DEFUSE));
         assertEquals(List.of(CardType.ATTACK), pile.getCards());
     }
+
+    @Test
+    void removeMissingCardFromLargerPileReturnsFalse() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.SKIP);
+
+        assertFalse(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
+    }
 }
