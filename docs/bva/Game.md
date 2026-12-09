@@ -396,7 +396,7 @@ The controller supplies a matching pair and another remaining player with a none
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | A holds only two `TACOCAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |
+| TC1 | A holds only two `TACOCAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
 | TC2 | A holds only two `CATTERMELON` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |
 | TC3 | A holds only two `HAIRY_POTATO_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |
 | TC4 | A holds only two `BEARD_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |

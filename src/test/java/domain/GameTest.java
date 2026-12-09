@@ -853,6 +853,27 @@ class GameTest {
         assertSame(b, game.getCurrentPlayer());
     }
 
+    // Method 17 (playCatPair), TC1
+    @Test
+    void tacocatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.TACOCAT);
+    }
+
+    private void assertPairTakesOnlyTargetCard(CardType cat) {
+        Game game = setUpGameWithMockDeck(2);
+        Player current = game.getCurrentPlayer();
+        Player target = game.getPlayers().get(1);
+        setHand(current, cat, cat);
+        setHand(target, CardType.SKIP);
+
+        assertEquals(CardType.SKIP, game.playCatPair(cat, target));
+
+        assertEquals(List.of(CardType.SKIP), current.getHand());
+        assertEquals(List.of(), target.getHand());
+        assertEquals(List.of(cat, cat), game.getDiscardedCards());
+        assertSame(current, game.getCurrentPlayer());
+    }
+
     // Method 16 (playWinPair), TC1
     @Test
     void playWinPairDiscardsBothCardsAndCurrentPlayerWins() {
@@ -963,6 +984,13 @@ class GameTest {
         assertTrue(game.isGameOver());
         assertSame(e, game.getWinner());
         assertSame(e, game.getCurrentPlayer());
+    }
+
+    private void setHand(Player player, CardType... cards) {
+        player.discardHand();
+        for (CardType card : cards) {
+            player.addToHand(card);
+        }
     }
 
     private void assertInitialDeck(Deck deck, List<Player> players) {
