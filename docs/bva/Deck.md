@@ -249,4 +249,4 @@ Positions are valid indices; `to` is the final index after removal.
 | TC1 | Deck `[ATTACK]`, move 0 to 0. | Draw order is `[ATTACK]`; size unchanged. | y |
 | TC2 | Deck `[ATTACK, SKIP, FAVOR]`, move 0 to 2. | Draw order is `[SKIP, FAVOR, ATTACK]`; size unchanged. | y |
 | TC3 | Deck `[ATTACK, SKIP, FAVOR]`, move 2 to 1. | Draw order is `[ATTACK, FAVOR, SKIP]`; size unchanged. | y |
-| TC4 | Deck `[ATTACK, SKIP, FAVOR]`, move 1 to 0. | Draw order is `[SKIP, ATTACK, FAVOR]`; size unchanged. | n |
+| TC4 | Deck `[ATTACK, SKIP, FAVOR]`, move 1 to 0. | Draw order is `[SKIP, ATTACK, FAVOR]`; size unchanged. | y |
