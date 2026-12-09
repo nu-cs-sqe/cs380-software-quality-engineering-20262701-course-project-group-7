@@ -965,6 +965,13 @@ class GameTest {
         assertSame(e, game.getCurrentPlayer());
     }
 
+    @Test
+    void getTurnsOwedIsZeroAfterSetup() {
+        Game game = setUpGameWithMockDeck(2);
+
+        assertEquals(0, game.getTurnsOwed());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);

@@ -20,6 +20,7 @@ public class Game {
     private boolean isSetUp = false;
     private List<Player> remainingPlayers;
     private int currentPlayerIndex;
+    private int turnsOwed;
 
     public Game(Deck deck, List<String> playerNames, Random random) {
         this.deck = deck;
@@ -61,6 +62,10 @@ public class Game {
 
     public List<Player> getRemainingPlayers() {
         return List.copyOf(remainingPlayers);
+    }
+
+    public int getTurnsOwed() {
+        return turnsOwed;
     }
 
     public DrawResult drawCard() {

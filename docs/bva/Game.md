@@ -424,7 +424,7 @@ value after setup and after an Attack.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | Players `[A, B]`, right after setup | 0 | n |
+| TC1 | Players `[A, B]`, right after setup | 0 | y |
 | TC2 | Players `[A, B]`, `A` plays Attack | 2 | n |
 
 ## Method 20: ```public void playAttack()```
