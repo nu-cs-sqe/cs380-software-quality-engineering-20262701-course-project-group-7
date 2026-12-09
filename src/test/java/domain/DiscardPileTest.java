@@ -1,6 +1,7 @@
 package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
@@ -96,5 +97,13 @@ class DiscardPileTest {
 
         hand.clear();
         assertEquals(expected, pile.getCards());
+    }
+
+    @Test
+    void removeFromEmptyPileReturnsFalse() {
+        DiscardPile pile = new DiscardPile();
+
+        assertFalse(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(), pile.getCards());
     }
 }

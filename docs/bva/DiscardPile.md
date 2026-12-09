@@ -64,7 +64,7 @@ no maximum size.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |---|---|---|---|
-| TC12 | Remove `DEFUSE` from an empty pile | Returns `false`; pile is still empty | No |
+| TC12 | Remove `DEFUSE` from an empty pile | Returns `false`; pile is still empty | Yes (`removeFromEmptyPileReturnsFalse`) |
 | TC13 | Remove `DEFUSE` from `[DEFUSE]` | Returns `true`; pile is empty | No |
 | TC14 | Remove `DEFUSE` from `[ATTACK]` | Returns `false`; pile still contains `[ATTACK]` | No |
 | TC15 | Remove `DEFUSE` from `[ATTACK, SKIP]` | Returns `false`; pile still contains `[ATTACK, SKIP]` | No |
