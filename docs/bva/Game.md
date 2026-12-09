@@ -413,7 +413,7 @@ BVA (Method 5 in `DiscardPile.md`).
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|------------------|-----------------|--------------|
-| TC1 | Players `[A, B]`, `A` is current and holds `[DUMPSTER_DIVE]`, discard pile empty | Returns `false`; `A`'s hand empty; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | n |
+| TC1 | Players `[A, B]`, `A` is current and holds `[DUMPSTER_DIVE]`, discard pile empty | Returns `false`; `A`'s hand empty; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | y |
 | TC2 | Discard pile `[ATTACK, SKIP]`; `A` holds `[DUMPSTER_DIVE]` | Returns `false`; `A`'s hand empty; discard pile `[ATTACK, SKIP, DUMPSTER_DIVE]` | n |
 | TC3 | Discard pile `[DEFUSE]`; `A` holds `[DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[DEFUSE]`; discard pile `[DUMPSTER_DIVE]`; `A` is still the current player | n |
 | TC4 | Discard pile `[DEFUSE, ATTACK, DEFUSE]`; `A` holds `[SKIP, DUMPSTER_DIVE]` | Returns `true`; `A`'s hand `[SKIP, DEFUSE]`; discard pile has one `DEFUSE` left and `DUMPSTER_DIVE` last | n |

@@ -965,6 +965,20 @@ class GameTest {
         assertSame(e, game.getCurrentPlayer());
     }
 
+    @Test
+    void playDumpsterDiveWithEmptyDiscardPileTakesNothing() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertFalse(game.playDumpsterDive());
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.DUMPSTER_DIVE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
