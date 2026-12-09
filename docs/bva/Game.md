@@ -420,19 +420,22 @@ The controller supplies a matching pair and another remaining player with a none
 ## Method 18: ```public void playSkip()```
 
 The specification is `docs/design/cards-phase-design.md`: discards
-a `SKIP` from the current player's hand, then ends one turn with `endTurn()`,
-so the next remaining player becomes the current player. The UI only calls it
-when the current player holds a `SKIP`, so a hand without one is not tested.
-How `endTurn()` picks the next player is covered by Method 6, so these cases
-only check that the turn passes on after the `SKIP` is discarded.
+a `SKIP` from the current player's hand, then ends one turn with `endTurn()`.
+On a normal turn the next remaining player becomes the current player. When the
+player owes more than one turn from an Attack, the same player stays current and
+owes one turn fewer. The UI only calls it when the current player holds a
+`SKIP`, so a hand without one is not tested. How `endTurn()` picks the next
+player and counts down `turnsOwed` is covered by Method 6, so these cases only
+check that the turn passes on, or the owed turns go down, after the `SKIP` is
+discarded.
 
 ### Step 1-3 Results
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Current player's hand, discard pile, remaining players, index of the current player | Updated hand, updated discard pile, current player |
-| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index | Collection. Pointer |
-| Step 3 | Hand: one card, more than one card, duplicate `SKIP`s, `SKIP` first, `SKIP` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1 | Hand size decreases by 1. Discard pile gains `SKIP` as its last card. Current player is the next remaining player |
+| Step 1 | Current player's hand, discard pile, remaining players, index of the current player, `turnsOwed` | Updated hand, updated discard pile, current player, `turnsOwed` |
+| Step 2 | Hand: Collection. Discard pile: Collection. Remaining players: Collection. Index of the current player: Array index. `turnsOwed`: Count | Collection. Pointer. Count |
+| Step 3 | Hand: one card, more than one card, duplicate `SKIP`s, `SKIP` first, `SKIP` last. Discard pile: empty, not empty. Remaining players size: 2, max (5). Index of the current player: 0, middle, size-1. `turnsOwed`: 0 (normal turn), 1 (last turn given by an Attack), 2 (first of 2 attacked turns); more than 2 is covered by Method 6 TC9 | Hand size decreases by 1. Discard pile gains `SKIP` as its last card. Current player is the next remaining player, or the same player with `turnsOwed` decreased by 1 |
 
 ### Step 4:
 ##### All-combination or each-choice: each-choice
@@ -444,6 +447,12 @@ only check that the turn passes on after the `SKIP` is discarded.
 | TC3 | Discard pile `[ATTACK]`; `A` holds `[DEFUSE, SKIP]` | `A`'s hand `[DEFUSE]`; discard pile `[ATTACK, SKIP]`; `B` is the current player | y |
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[SKIP]` | `E`'s hand empty; discard pile `[SKIP]`; `A` is the current player | y |
+| TC6 | Players `[A, B]`, `A` plays Attack, so `B` is current, owes 2 turns and holds `[SKIP]` | `B`'s hand empty; discard pile `[ATTACK, SKIP]`; `B` is still the current player; `getTurnsOwed()` is 1 | n |
+| TC7 | Players `[A, B]`, `B` is current, owes 1 turn (last attacked turn) and holds `[SKIP]` | `B`'s hand empty; discard pile ends with `SKIP`; `A` is the current player; `getTurnsOwed()` is 0 | n |
+
+TC6 and TC7 were added when Attack was added (`docs/design/cards-phase-design.md`,
+section 4.3). TC1 to TC5 are all normal turns (`turnsOwed = 0`). The owed turns
+in TC6 and TC7 are set up by playing Attack.
 
 ## Method 20: ```public int getTurnsOwed()```
 
