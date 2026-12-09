@@ -1172,6 +1172,90 @@ class GameTest {
     }
 
     @Test
+    void playDumpsterDiveWithEmptyDiscardPileTakesNothing() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertFalse(game.playDumpsterDive());
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.DUMPSTER_DIVE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    @Test
+    void playDumpsterDiveWithoutDefuseInDiscardPileTakesNothing() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        a.addToHand(CardType.SKIP);
+        game.discardFromHand(CardType.ATTACK);
+        game.discardFromHand(CardType.SKIP);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertFalse(game.playDumpsterDive());
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DUMPSTER_DIVE),
+                game.getDiscardedCards());
+    }
+
+    @Test
+    void playDumpsterDiveTakesDefuseFromDiscardPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.DEFUSE);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertTrue(game.playDumpsterDive());
+        assertEquals(List.of(CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.DUMPSTER_DIVE), game.getDiscardedCards());
+        assertSame(a, game.getCurrentPlayer());
+    }
+
+    @Test
+    void playDumpsterDiveTakesOnlyOneOfSeveralDefuses() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.DEFUSE);
+        game.discardFromHand(CardType.ATTACK);
+        a.addToHand(CardType.DEFUSE);
+        game.discardFromHand(CardType.DEFUSE);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.DUMPSTER_DIVE);
+
+        assertTrue(game.playDumpsterDive());
+        assertEquals(List.of(CardType.SKIP, CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.DEFUSE, CardType.DUMPSTER_DIVE),
+                game.getDiscardedCards());
+    }
+
+    @Test
+    void playDumpsterDiveGivesDefuseToCurrentPlayerNotAnotherPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SKIP);
+        game.endTurn();
+        Player b = game.getCurrentPlayer();
+        game.discardFromHand(CardType.DEFUSE);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.DUMPSTER_DIVE);
+        b.addToHand(CardType.ATTACK);
+
+        assertTrue(game.playDumpsterDive());
+        assertEquals(List.of(CardType.ATTACK, CardType.DEFUSE), b.getHand());
+        assertEquals(List.of(CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.DUMPSTER_DIVE), game.getDiscardedCards());
+        assertSame(b, game.getCurrentPlayer());
+    }
+
+    @Test
     void getTurnsOwedIsZeroAfterSetup() {
         Game game = setUpGameWithMockDeck(2);
 

@@ -1,7 +1,9 @@
 package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,5 +98,74 @@ class DiscardPileTest {
 
         hand.clear();
         assertEquals(expected, pile.getCards());
+    }
+
+    @Test
+    void removeFromEmptyPileReturnsFalse() {
+        DiscardPile pile = new DiscardPile();
+
+        assertFalse(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(), pile.getCards());
+    }
+
+    @Test
+    void removeOnlyCardReturnsTrueAndEmptiesPile() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(), pile.getCards());
+    }
+
+    @Test
+    void removeMissingCardFromOneCardPileReturnsFalse() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.ATTACK);
+
+        assertFalse(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK), pile.getCards());
+    }
+
+    @Test
+    void removeMissingCardFromLargerPileReturnsFalse() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.SKIP);
+
+        assertFalse(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
+    }
+
+    @Test
+    void removeFirstCardKeepsOrderOfOthers() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.SKIP);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
+    }
+
+    @Test
+    void removeLastCardKeepsOrderOfOthers() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.SKIP);
+        pile.add(CardType.DEFUSE);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), pile.getCards());
+    }
+
+    @Test
+    void removeDuplicateCardRemovesOnlyTheFirstCopy() {
+        DiscardPile pile = new DiscardPile();
+        pile.add(CardType.DEFUSE);
+        pile.add(CardType.ATTACK);
+        pile.add(CardType.DEFUSE);
+
+        assertTrue(pile.remove(CardType.DEFUSE));
+        assertEquals(List.of(CardType.ATTACK, CardType.DEFUSE), pile.getCards());
     }
 }
