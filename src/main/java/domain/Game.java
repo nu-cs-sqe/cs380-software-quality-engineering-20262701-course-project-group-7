@@ -104,6 +104,7 @@ public class Game {
         if (currentPlayerIndex >= remainingPlayers.size()) {
             currentPlayerIndex = 0;
         }
+        turnsOwed = 0;
     }
 
     public boolean isGameOver() {

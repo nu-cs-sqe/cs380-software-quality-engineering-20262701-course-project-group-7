@@ -237,7 +237,7 @@ playing Attack.
 | TC4 | Players `[A, B, C]`, eliminate `C` (index size-1), `C` is current player | Remaining players `[A, B]`; next player is `A` | y |
 | TC5 | Players `[A, B, C, D, E]`, eliminate `A` (index 0), `A` hand at max size | Remaining players `[B, C, D, E]`; discard pile has max cards; next player is `B`; A hand is empty | y |
 | TC6 | Players `[A, B, C, D, E]`, eliminate `E` (index size-1), `E` is current player | Remaining players `[A, B, C, D]`; next player is `A` | y |
-| TC7 | Players `[A, B, C]`, `B` is current and owes 2 turns (attacked by `A`), eliminate `B` | Remaining players `[A, C]`; next player is `C`; `getTurnsOwed()` is 0, so `C` takes a normal turn | n |
+| TC7 | Players `[A, B, C]`, `B` is current and owes 2 turns (attacked by `A`), eliminate `B` | Remaining players `[A, C]`; next player is `C`; `getTurnsOwed()` is 0, so `C` takes a normal turn | y |
 
 TC7 was added in the Cards phase: the turns an Attack gave to an eliminated
 player are not passed on (`docs/design/cards-phase-design.md`, section 4.3).

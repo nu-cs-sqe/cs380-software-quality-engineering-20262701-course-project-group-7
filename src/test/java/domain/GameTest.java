@@ -1073,6 +1073,20 @@ class GameTest {
         assertEquals(3, game.getTurnsOwed());
     }
 
+    @Test
+    void eliminateAttackedPlayerGivesNextPlayerNormalTurn() {
+        Game game = setUpGameWithMockDeck(3);
+        game.playAttack();
+        Player b = game.getCurrentPlayer();
+
+        game.eliminate(b);
+
+        List<Player> players = game.getPlayers();
+        assertEquals(List.of(players.get(0), players.get(2)), game.getRemainingPlayers());
+        assertSame(players.get(2), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
