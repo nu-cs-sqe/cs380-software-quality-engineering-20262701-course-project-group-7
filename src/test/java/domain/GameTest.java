@@ -996,6 +996,22 @@ class GameTest {
         assertEquals(2, game.getTurnsOwed());
     }
 
+    @Test
+    void playAttackRemovesOnlyOneOfDuplicateAttacks() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 5);
+        a.addToHand(CardType.SKIP);
+
+        game.playAttack();
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), a.getHand());
+        assertEquals(List.of(CardType.ATTACK), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+        assertEquals(2, game.getTurnsOwed());
+    }
+
     private void assertInitialDeck(Deck deck, List<Player> players) {
         int count = players.size();
         int extraDefuses = Math.min(2, 6 - count);
