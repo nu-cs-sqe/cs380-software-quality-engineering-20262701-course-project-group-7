@@ -399,7 +399,7 @@ The controller supplies a matching pair and another remaining player with a none
 | TC1 | A holds only two `TACOCAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
 | TC2 | A holds only two `CATTERMELON` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
 | TC3 | A holds only two `HAIRY_POTATO_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
-| TC4 | A holds only two `BEARD_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |
+| TC4 | A holds only two `BEARD_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | y |
 | TC5 | A holds only two `RAINBOW_RALPHING_CAT` cards; B holds only `SKIP`. | Return `SKIP`; A gains it, B is empty, both cats are discarded, and A keeps the turn. | n |
 | TC6 | B is current with three `TACOCAT`s; C holds `DEFUSE`, `ATTACK`, `SKIP`; A is not targeted; discard pile contains `ATTACK`; random index is 0. | Return and transfer only C's selected card; B retains one cat and the turn; A is unchanged; both played cats follow `ATTACK` in the discard pile. | n |
 | TC7 | B is current with three `TACOCAT`s; C holds `DEFUSE`, `ATTACK`, `SKIP`; A is not targeted; discard pile contains `ATTACK`; random index is 2. | Return and transfer only C's selected card; B retains one cat and the turn; A is unchanged; both played cats follow `ATTACK` in the discard pile. | n |

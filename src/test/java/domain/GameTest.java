@@ -871,6 +871,12 @@ class GameTest {
         assertPairTakesOnlyTargetCard(CardType.HAIRY_POTATO_CAT);
     }
 
+    // Method 17 (playCatPair), TC4
+    @Test
+    void beardCatPairTakesTheOnlyTargetCard() {
+        assertPairTakesOnlyTargetCard(CardType.BEARD_CAT);
+    }
+
     private void assertPairTakesOnlyTargetCard(CardType cat) {
         Game game = setUpGameWithMockDeck(2);
         Player current = game.getCurrentPlayer();
