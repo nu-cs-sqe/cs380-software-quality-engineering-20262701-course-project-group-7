@@ -78,7 +78,7 @@ public class Deck {
     }
 
     public List<CardType> peekTop(int count) {
-        return new ArrayList<>(cards.subList(0, Math.min(count, cards.size())));
+        return List.copyOf(cards.subList(0, Math.min(count, cards.size())));
     }
 
     private static Map<CardType, Integer> createStandardCardCounts() {
