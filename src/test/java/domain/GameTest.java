@@ -1049,6 +1049,91 @@ class GameTest {
         assertSame(e, game.getCurrentPlayer());
     }
 
+    @Test
+    void playSkipDiscardsSkipAndPassesTurnToNextPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertEquals(0, a.getHandSize());
+        assertEquals(List.of(CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
+    @Test
+    void playSkipRemovesOnlyOneOfDuplicateSkips() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        removeCards(a, CardType.DEFUSE, 1);
+        removeCards(a, CardType.ATTACK, 7);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.SKIP);
+        a.addToHand(CardType.ATTACK);
+
+        game.playSkip();
+
+        assertEquals(List.of(CardType.SKIP, CardType.ATTACK), a.getHand());
+        assertEquals(List.of(CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
+    @Test
+    void playSkipRemovesLastCardAndAddsItAfterEarlierDiscards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getPlayers().get(0);
+        game.discardFromHand(CardType.ATTACK);
+        removeCards(a, CardType.ATTACK, 6);
+        a.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertEquals(List.of(CardType.DEFUSE), a.getHand());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(1), game.getCurrentPlayer());
+    }
+
+    @Test
+    void playSkipByMiddlePlayerPassesTurnToNextPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        Player c = game.getCurrentPlayer();
+        removeCards(c, CardType.DEFUSE, 1);
+        removeCards(c, CardType.ATTACK, 7);
+        c.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertSame(game.getPlayers().get(2), c);
+        assertEquals(0, c.getHandSize());
+        assertEquals(List.of(CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(3), game.getCurrentPlayer());
+    }
+
+    @Test
+    void playSkipByLastPlayerInOrderPassesTurnToFirstPlayer() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        game.endTurn();
+        Player e = game.getCurrentPlayer();
+        removeCards(e, CardType.DEFUSE, 1);
+        removeCards(e, CardType.ATTACK, 7);
+        e.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertSame(game.getPlayers().get(4), e);
+        assertEquals(0, e.getHandSize());
+        assertEquals(List.of(CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
