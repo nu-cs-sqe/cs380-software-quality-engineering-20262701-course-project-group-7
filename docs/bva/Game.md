@@ -400,5 +400,5 @@ and the same player continues without drawing or revealing a card.
 |-------------|------------------|-----------------|--------------|
 | TC1 | Empty draw pile. | The pile stays empty. | y |
 | TC2 | Draw pile holds only `SKIP`. | The pile still holds only `SKIP`. | y |
-| TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | n |
+| TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | y |
 | TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | n |

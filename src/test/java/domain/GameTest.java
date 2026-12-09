@@ -30,6 +30,13 @@ class GameTest {
         assertConcealKeepsSmallPileUnchanged(1);
     }
 
+    // Method 17 (playConceal), TC3
+    @Test
+    void concealMovesTheTopCardBelowTheSecondCard() {
+        assertConcealDrawOrder(List.of(CardType.SKIP, CardType.FAVOR),
+                List.of(CardType.FAVOR, CardType.SKIP));
+    }
+
     private void assertConcealKeepsSmallPileUnchanged(int size) {
         Game game = setUpConcealGame();
         final Player current = game.getCurrentPlayer();
@@ -39,6 +46,22 @@ class GameTest {
 
         assertEquals(size, deck.size());
         assertEquals(size, deck.count(CardType.SKIP));
+        assertConcealDiscard(game, current);
+    }
+
+    private void assertConcealDrawOrder(List<CardType> cards, List<CardType> expected) {
+        Game game = setUpConcealGame();
+        final Player current = game.getCurrentPlayer();
+        for (CardType card : cards) {
+            deck.add(card, 1);
+        }
+
+        game.playConceal();
+
+        assertEquals(expected.size(), deck.size());
+        for (CardType card : expected) {
+            assertEquals(card, deck.draw());
+        }
         assertConcealDiscard(game, current);
     }
 

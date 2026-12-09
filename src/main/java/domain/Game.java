@@ -114,6 +114,10 @@ public class Game {
 
     public void playConceal() {
         discardFromHand(CardType.CONCEAL);
+        int bottom = deck.size() - 1;
+        if (bottom > 0) {
+            deck.moveCard(0, bottom);
+        }
     }
 
     public void playShuffle() {
