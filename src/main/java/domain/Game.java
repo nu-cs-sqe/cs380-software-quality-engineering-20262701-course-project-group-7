@@ -125,6 +125,11 @@ public class Game {
         currentPlayerIndex = 0;
     }
 
+    public void playSkip() {
+        discardFromHand(CardType.SKIP);
+        endTurn();
+    }
+
     public boolean playDumpsterDive() {
         discardFromHand(CardType.DUMPSTER_DIVE);
         if (!discardPile.remove(CardType.DEFUSE)) {
