@@ -1514,6 +1514,28 @@ class GameTest {
         assertEquals(List.of(CardType.FAVOR), game.getDiscardedCards());
     }
 
+    @Test
+    void playFavorByMiddlePlayerTakesFromPlayerBefore() {
+        Game game = setUpGameWithMockDeck(5);
+        game.endTurn();
+        game.endTurn();
+        List<Player> players = game.getPlayers();
+        Player c = game.getCurrentPlayer();
+        setHand(c, CardType.FAVOR);
+        setHand(players.get(0), CardType.SKIP);
+        List<List<CardType>> otherHands = List.of(List.copyOf(players.get(1).getHand()),
+                List.copyOf(players.get(3).getHand()), List.copyOf(players.get(4).getHand()));
+
+        game.playFavor(players.get(0), CardType.SKIP);
+
+        assertEquals(otherHands, List.of(players.get(1).getHand(),
+                players.get(3).getHand(), players.get(4).getHand()));
+        assertSame(players.get(2), c);
+        assertEquals(List.of(CardType.SKIP), c.getHand());
+        assertEquals(0, players.get(0).getHandSize());
+        assertSame(c, game.getCurrentPlayer());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
