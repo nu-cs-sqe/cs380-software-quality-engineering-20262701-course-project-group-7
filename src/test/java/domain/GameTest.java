@@ -24,6 +24,12 @@ class GameTest {
         assertConcealKeepsSmallPileUnchanged(0);
     }
 
+    // Method 17 (playConceal), TC2
+    @Test
+    void concealKeepsSingletonDrawPileUnchanged() {
+        assertConcealKeepsSmallPileUnchanged(1);
+    }
+
     private void assertConcealKeepsSmallPileUnchanged(int size) {
         Game game = setUpConcealGame();
         final Player current = game.getCurrentPlayer();
