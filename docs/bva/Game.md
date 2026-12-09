@@ -448,7 +448,7 @@ discarded.
 | TC4 | Players `[A, B, C, D, E]`, `C` (middle) is current and holds `[SKIP]` | `C`'s hand empty; discard pile `[SKIP]`; `D` is the current player | y |
 | TC5 | Players `[A, B, C, D, E]`, `E` (last) is current and holds `[SKIP]` | `E`'s hand empty; discard pile `[SKIP]`; `A` is the current player | y |
 | TC6 | Players `[A, B]`, `A` plays Attack, so `B` is current, owes 2 turns and holds `[SKIP]` | `B`'s hand empty; discard pile `[ATTACK, SKIP]`; `B` is still the current player; `getTurnsOwed()` is 1 | y |
-| TC7 | Players `[A, B]`, `B` is current, owes 1 turn (last attacked turn) and holds `[SKIP]` | `B`'s hand empty; discard pile ends with `SKIP`; `A` is the current player; `getTurnsOwed()` is 0 | n |
+| TC7 | Players `[A, B]`, `B` is current, owes 1 turn (last attacked turn) and holds `[SKIP]` | `B`'s hand empty; discard pile ends with `SKIP`; `A` is the current player; `getTurnsOwed()` is 0 | y |
 
 TC6 and TC7 were added when Attack was added (`docs/design/cards-phase-design.md`,
 section 4.3). TC1 to TC5 are all normal turns (`turnsOwed = 0`). The owed turns

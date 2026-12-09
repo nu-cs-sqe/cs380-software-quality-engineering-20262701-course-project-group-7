@@ -1153,6 +1153,25 @@ class GameTest {
     }
 
     @Test
+    void playSkipOnLastAttackedTurnPassesTurnToNextPlayer() {
+        Game game = setUpGameWithMockDeck(2);
+        game.playAttack();
+        game.endTurn();
+        Player b = game.getCurrentPlayer();
+        removeCards(b, CardType.DEFUSE, 1);
+        removeCards(b, CardType.ATTACK, 7);
+        b.addToHand(CardType.SKIP);
+
+        game.playSkip();
+
+        assertSame(game.getPlayers().get(1), b);
+        assertEquals(0, b.getHandSize());
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), game.getDiscardedCards());
+        assertSame(game.getPlayers().get(0), game.getCurrentPlayer());
+        assertEquals(0, game.getTurnsOwed());
+    }
+
+    @Test
     void getTurnsOwedIsZeroAfterSetup() {
         Game game = setUpGameWithMockDeck(2);
 
