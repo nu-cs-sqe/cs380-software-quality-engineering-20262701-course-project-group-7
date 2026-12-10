@@ -75,6 +75,9 @@ public class TurnController {
         } else if (selected.get(0) == CardType.ATTACK) {
             game.playAttack();
             showCurrentPlayersTurn();
+        } else if (selected.get(0) == CardType.CONCEAL) {
+            game.playConceal();
+            view.showHand(game.getCurrentPlayer().getHand());
         }
     }
 
