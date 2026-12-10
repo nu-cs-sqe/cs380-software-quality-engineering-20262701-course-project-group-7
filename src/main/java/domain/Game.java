@@ -183,6 +183,13 @@ public class Game {
         return deck.peekTop(SEE_THE_FUTURE_COUNT);
     }
 
+    public void playFlip() {
+        discardFromHand(CardType.FLIP);
+        if (getDrawPileSize() >= 2) {
+            deck.moveCard(0, 1);
+        }
+    }
+
     private void takeCardFrom(Player target, CardType card) {
         target.removeFromHand(card);
         getCurrentPlayer().addToHand(card);

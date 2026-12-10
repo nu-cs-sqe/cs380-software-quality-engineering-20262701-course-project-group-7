@@ -1694,6 +1694,20 @@ class GameTest {
         assertEquals(List.of(), game.playSeeTheFuture());
     }
 
+    @Test
+    void playFlipSwapsTopTwoCardsWhenDrawPileHasTwoCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithSwap(2);
+
+        game.playFlip();
+
+        assertEquals(0, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
@@ -1814,6 +1828,19 @@ class GameTest {
     private void stubPeekTop(List<CardType> cards) {
         EasyMock.reset(deck);
         EasyMock.expect(deck.peekTop(3)).andReturn(cards);
+        EasyMock.replay(deck);
+    }
+
+    private void stubFlipWithSwap(int size) {
+        EasyMock.resetToStrict(deck);
+        EasyMock.expect(deck.size()).andReturn(size);
+        deck.moveCard(0, 1);
+        EasyMock.replay(deck);
+    }
+
+    private void stubFlipWithoutSwap(int size) {
+        EasyMock.resetToStrict(deck);
+        EasyMock.expect(deck.size()).andReturn(size);
         EasyMock.replay(deck);
     }
 }
