@@ -105,7 +105,7 @@ public class TurnController {
         Player current = game.getCurrentPlayer();
         List<Player> targets = new ArrayList<>();
         for (Player player : game.getRemainingPlayers()) {
-            if (player != current) {
+            if (player != current && player.getHandSize() > 0) {
                 targets.add(player);
             }
         }

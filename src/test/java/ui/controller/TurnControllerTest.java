@@ -975,6 +975,40 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // TARGET-02
+    @Test
+    void playCatPairDoesNotPromptForPlayerWithNoCards() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.TACOCAT);
+        ana.addToHand(CardType.TACOCAT);
+        Player cy = new Player("Cy");
+        cy.addToHand(CardType.ATTACK);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        Player ben = new Player("Ben");
+        EasyMock.expect(game.getRemainingPlayers()).andReturn(List.of(ana, ben, cy));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards())
+                .andReturn(List.of(CardType.TACOCAT, CardType.TACOCAT));
+        view.clearError();
+        view.showTargetPrompt(List.of("Cy"));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // TURNS-01
     @Test
     void normalTurnDoesNotShowTurnsRemaining() {
