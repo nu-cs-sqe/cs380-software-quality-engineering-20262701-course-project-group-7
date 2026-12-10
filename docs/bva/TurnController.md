@@ -193,6 +193,25 @@ text" and "Chinese text" mean the value of `turn.play.invalid` in
 | PLAY-10 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns true; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([DEFUSE])`, `showReceivedCard(DEFUSE)` | :white_check_mark: |
 | PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :white_check_mark: |
 
+### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
+
+Every new turn starts through this method: the constructor, `handleDraw`,
+`handleReinsert`, Skip and Attack. It shows whose turn
+it is, and also how many turns the current player has left when
+`game.getTurnsOwed()` is more than 1, happens after an Attack.
+`getTurnsOwed()` is 0 on a normal turn and 1 on the last turn given by an
+Attack (`Game` BVA, Method 20), so the boundary is between 1 and 2. The
+turns left are shown after `showTurn`, since `showTurn` hides what the previous turn showed. The cases
+above that start a new turn (the constructor, `handleDraw`, `handleReinsert`,
+Skip and Attack) are not repeated for the turns left. Their tests only add a
+`getTurnsOwed()` call that returns 0.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| TURNS-01 | Ana is the current player on a normal turn; `getTurnsOwed()` is 0 | `showTurn("Ana")`; `showTurnsRemaining` not called | :x: |
+| TURNS-02 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards and `getTurnsOwed()` is 2 | In order: `game.playAttack()`, `showTurn("Ben")`, `showTurnsRemaining(2)` | :x: |
+| TURNS-03 | Ana was attacked and is the current player; `drawCard()` returns `CARD_ADDED`; Ana is still the current player afterwards and `getTurnsOwed()` is 1 (her last attacked turn) | `showTurn("Ana")`; `showTurnsRemaining` not called | :x: |
+
 ## Integration with the real domain classes
 
 The cases above use a mocked `Game`. This case uses the real `Game`, `Deck` 
