@@ -1658,6 +1658,42 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void playSeeTheFutureMovesCardFromHandToDiscardPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        game.playSeeTheFuture();
+
+        assertEquals(0, a.countInHand(CardType.SEE_THE_FUTURE));
+        assertEquals(List.of(CardType.SEE_THE_FUTURE), game.getDiscardedCards());
+    }
+
+    @Test
+    void playSeeTheFutureDiscardsOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        game.playSeeTheFuture();
+
+        assertEquals(1, a.countInHand(CardType.SEE_THE_FUTURE));
+        assertEquals(List.of(CardType.SEE_THE_FUTURE), game.getDiscardedCards());
+    }
+
+    @Test
+    void playSeeTheFutureReturnsEmptyListWhenDeckHasNoCards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        assertEquals(List.of(), game.playSeeTheFuture());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
