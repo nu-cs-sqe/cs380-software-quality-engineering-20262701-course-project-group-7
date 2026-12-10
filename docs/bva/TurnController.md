@@ -209,7 +209,7 @@ otherwise the target prompt is shown and no `Game` play method is called yet.
 | TARGET-01 | Remaining players Ana, Ben, Cy; Ana is the current player and holds `[TACOCAT, TACOCAT]`; Ben holds `[SKIP]`, Cy holds `[ATTACK]`; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben", "Cy"])`; Ana is not a target | :white_check_mark: |
 | TARGET-02 | As TARGET-01, but Ben holds no cards | `showTargetPrompt(["Cy"])`; Ben is not a target | :white_check_mark: |
 | TARGET-03 | Remaining players Ana, Ben, Cy; Ana is the current player; Ben and Cy hold no cards; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; `showTargetPrompt` and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
-| TARGET-04 | Chinese bundle; otherwise as TARGET-03 | `showError(Chinese text)` | :x: |
+| TARGET-04 | Chinese bundle; otherwise as TARGET-03 | `showError(Chinese text)` | :white_check_mark: |
 | TARGET-05 | Remaining players Ana and Ben; Ana is the current player; Ben holds `[SKIP]`; selected `[FAVOR]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben"])` | :x: |
 
 ### Method under test: `handleTargetChosen()` for a cat pair (via `setOnTargetChosen`)
