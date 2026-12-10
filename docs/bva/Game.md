@@ -593,3 +593,23 @@ and the same player continues without drawing or revealing a card.
 | TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | y |
 | TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | y |
 | TC5 | White-box case: strict mock deck reports size 1. | Read the size; do not call `moveCard(0, 0)`. | y |
+
+## Method 24: `public List<CardType> playSeeTheFuture()`
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, deck, discard pile | Top cards of the draw pile; updated hand and discard pile |
+| Step 2 | Hand: Collection. Discard pile: Collection. Returned list: Collection | Collection |
+| Step 3 | Hand contents: one SEE_THE_FUTURE, duplicate SEE_THE_FUTURE. Discard pile size: 0, 1. Returned list size: 0, >1 | Size: 0, >1. Discard pile size: 1 |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Hand has one SEE_THE_FUTURE, `deck.peekTop(3)` returns `[A, B, C]` | Returns `[A, B, C]`; `peekTop(3)` called once | n |
+| TC2 | Hand has one SEE_THE_FUTURE, discard pile empty | SEE_THE_FUTURE removed from hand; discard pile `[SEE_THE_FUTURE]` | n |
+| TC3 | Hand has two SEE_THE_FUTURE | One removed from hand, one remains; discard pile has one SEE_THE_FUTURE | n |
+| TC4 | `deck.peekTop(3)` returns `[]` | Returns empty list | n |
