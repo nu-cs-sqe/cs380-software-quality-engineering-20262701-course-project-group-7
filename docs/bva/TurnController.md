@@ -209,7 +209,7 @@ Skip and Attack) are not repeated for the turns left. Their tests only add a
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | TURNS-01 | Ana is the current player on a normal turn; `getTurnsOwed()` is 0 | `showTurn("Ana")`; `showTurnsRemaining` not called | :white_check_mark: |
-| TURNS-02 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards and `getTurnsOwed()` is 2 | In order: `game.playAttack()`, `showTurn("Ben")`, `showTurnsRemaining(2)` | :x: |
+| TURNS-02 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards and `getTurnsOwed()` is 2 | In order: `game.playAttack()`, `showTurn("Ben")`, `showTurnsRemaining(2)` | :white_check_mark: |
 | TURNS-03 | Ana was attacked and is the current player; `drawCard()` returns `CARD_ADDED`; Ana is still the current player afterwards and `getTurnsOwed()` is 1 (her last attacked turn) | `showTurn("Ana")`; `showTurnsRemaining` not called | :x: |
 
 ## Integration with the real domain classes

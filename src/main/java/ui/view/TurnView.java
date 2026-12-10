@@ -30,6 +30,7 @@ public class TurnView {
     private static final String WINNER_KEY = "turn.winner";
     private static final String FUTURE_KEY = "turn.future";
     private static final String RECEIVED_KEY = "turn.received";
+    private static final String TURNS_REMAINING_KEY = "turn.remaining";
     private static final String CARD_SEPARATOR = ", ";
     private static final String CARD_KEY_PREFIX = "card.";
     private static final double SPACING = 10;
@@ -38,6 +39,7 @@ public class TurnView {
     private static final String ERROR_STYLE = "-fx-text-fill: red;";
 
     private final Label turnLabel = new Label();
+    private final Label turnsRemainingLabel = new Label();
     private final Button showHandButton = new Button();
     private final FlowPane handPane = new FlowPane(SPACING, SPACING);
     private final List<ToggleButton> cardButtons = new ArrayList<>();
@@ -62,11 +64,13 @@ public class TurnView {
     private String winnerPattern = "";
     private String futurePattern = "";
     private String receivedPattern = "";
+    private String turnsRemainingPattern = "";
     private String shownPlayerName = "";
     private List<CardType> shownHand = List.of();
     private int shownMaxPosition;
     private List<CardType> shownFuture = List.of();
     private CardType receivedCard = CardType.DEFUSE;
+    private int turnsRemaining;
     private String eliminatedPlayerName = "";
     private String winnerName = "";
 
@@ -81,8 +85,10 @@ public class TurnView {
         setShown(errorLabel, false);
         setShown(eliminatedLabel, false);
         setShown(winnerLabel, false);
-        root = new VBox(SPACING, eliminatedLabel, winnerLabel, turnLabel, showHandButton,
-                handPane, actionRow, futureLabel, receivedLabel, reinsertSection, errorLabel);
+        setShown(turnsRemainingLabel, false);
+        root = new VBox(SPACING, eliminatedLabel, winnerLabel, turnLabel, turnsRemainingLabel,
+                showHandButton, handPane, actionRow, futureLabel, receivedLabel,
+                reinsertSection, errorLabel);
         actionRow.setPadding(new Insets(ACTION_ROW_GAP, 0, 0, 0));
         root.setPadding(new Insets(PADDING));
     }
@@ -112,6 +118,7 @@ public class TurnView {
         shownHand = List.of();
         renderTurnLabel();
         renderHand();
+        setShown(turnsRemainingLabel, false);
         setShown(showHandButton, true);
         setShown(handPane, false);
         setShown(playButton, false);
@@ -119,6 +126,12 @@ public class TurnView {
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+    }
+
+    public void showTurnsRemaining(int turns) {
+        turnsRemaining = turns;
+        renderTurnsRemainingLabel();
+        setShown(turnsRemainingLabel, true);
     }
 
     public void showHand(List<CardType> hand) {
@@ -181,6 +194,7 @@ public class TurnView {
         renderWinnerLabel();
         setShown(winnerLabel, true);
         setShown(turnLabel, false);
+        setShown(turnsRemainingLabel, false);
         setShown(showHandButton, false);
         setShown(handPane, false);
         setShown(playButton, false);
@@ -214,6 +228,7 @@ public class TurnView {
         winnerPattern = bundle.getString(WINNER_KEY);
         futurePattern = bundle.getString(FUTURE_KEY);
         receivedPattern = bundle.getString(RECEIVED_KEY);
+        turnsRemainingPattern = bundle.getString(TURNS_REMAINING_KEY);
         renderTurnLabel();
         renderHand();
         renderReinsertLabel();
@@ -221,6 +236,7 @@ public class TurnView {
         renderWinnerLabel();
         renderFutureLabel();
         renderReceivedLabel();
+        renderTurnsRemainingLabel();
     }
 
     private void renderTurnLabel() {
@@ -250,6 +266,10 @@ public class TurnView {
 
     private void renderReceivedLabel() {
         receivedLabel.setText(MessageFormat.format(receivedPattern, cardNames.get(receivedCard)));
+    }
+
+    private void renderTurnsRemainingLabel() {
+        turnsRemainingLabel.setText(MessageFormat.format(turnsRemainingPattern, turnsRemaining));
     }
 
     private void renderHand() {
