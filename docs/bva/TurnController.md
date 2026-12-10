@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
