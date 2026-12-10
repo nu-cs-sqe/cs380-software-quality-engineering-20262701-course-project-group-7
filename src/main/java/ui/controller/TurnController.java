@@ -44,6 +44,7 @@ public class TurnController {
         view.setOnTargetChosen(this::handleTargetChosen);
         view.setOnStealChosen(this::handleStealChosen);
         view.setOnPassedToTarget(this::handlePassedToTarget);
+        view.setOnCardGiven(this::handleCardGiven);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -125,6 +126,11 @@ public class TurnController {
     private void handlePassedToTarget() {
         Player target = chosenTarget();
         view.showGivePrompt(target.getName(), target.getHand());
+    }
+
+    private void handleCardGiven() {
+        game.playFavor(chosenTarget(), view.getGivenCard());
+        view.showPassBackPrompt(game.getCurrentPlayer().getName());
     }
 
     private void handleStealChosen() {
