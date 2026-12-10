@@ -222,7 +222,7 @@ can pick one. The cases choose the first and the last other player.
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | STEAL-01 | Remaining players Ana, Ben, Cy; Ana is the current player; selected `[TACOCAT, TACOCAT]`; chosen target `"Cy"`, who holds `[ATTACK, SKIP, DEFUSE]` | `showStealPrompt("Cy", 3)` | :white_check_mark: |
-| STEAL-02 | As STEAL-01, but the chosen target is `"Ben"`, who holds `[SKIP]` | `showStealPrompt("Ben", 1)` | :x: |
+| STEAL-02 | As STEAL-01, but the chosen target is `"Ben"`, who holds `[SKIP]` | `showStealPrompt("Ben", 1)` | :white_check_mark: |
 
 ### Method under test: `handleStealChosen()` (via `setOnStealChosen`)
 

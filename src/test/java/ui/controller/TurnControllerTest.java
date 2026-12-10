@@ -1165,6 +1165,39 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // STEAL-02
+    @Test
+    void chooseFirstOtherPlayerForCatPairShowsTheirCardsFaceDown() {
+        Player ben = new Player("Ben");
+        ben.addToHand(CardType.SKIP);
+        Player cy = new Player("Cy");
+        cy.addToHand(CardType.ATTACK);
+        cy.addToHand(CardType.SKIP);
+        cy.addToHand(CardType.DEFUSE);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        Player ana = new Player("Ana");
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getRemainingPlayers()).andReturn(List.of(ana, ben, cy));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
+        Capture<Runnable> targetHandler = EasyMock.newCapture();
+        view.setOnTargetChosen(EasyMock.capture(targetHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getChosenTarget()).andReturn("Ben");
+        view.showStealPrompt("Ben", 1);
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        targetHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // TURNS-01
     @Test
     void normalTurnDoesNotShowTurnsRemaining() {
