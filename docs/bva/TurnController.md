@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `setOnPassedToTarget`, `setOnCardGiven`, `setOnPassedBack`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -234,6 +234,24 @@ since showing the hand hides an earlier received card.
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | STEAL-03 | Remaining players Ana and Ben; Ana is the current player; selected `[BEARD_CAT, BEARD_CAT]`; chosen target `"Ben"`; `playCatPair(BEARD_CAT, Ben)` returns `SKIP`; Ana holds `[SKIP]` afterwards | In order: `game.playCatPair(BEARD_CAT, Ben)`, `showHand([SKIP])`, `showReceivedCard(SKIP)` | :white_check_mark: |
+
+### Favor: `handleTargetChosen()`, `handlePassedToTarget()`, `handleCardGiven()` and `handlePassedBack()`
+
+Favor needs the target to choose the card, so the device is passed to the
+target and back. Each step is a handler reached
+through the matching `setOn...` registered by the constructor. The card
+played is read from `getSelectedCards()` when the target is chosen, so
+`handleTargetChosen()` tells Favor from a cat pair. 
+The view keeps the chosen target and the given card until the
+next `showHand` or `showTurn`, so each step reads them from the view again.
+Favor does not end the turn.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| FAVOR-01 | Remaining players Ana and Ben; Ana is the current player; selected `[FAVOR]`; chosen target `"Ben"` | In order: `getSelectedCards()`, `getChosenTarget()`, `showPassToTargetPrompt("Ben")`; `showStealPrompt` not called | :x: |
+| FAVOR-02 | Remaining players Ana and Ben; chosen target `"Ben"`, who holds `[SKIP, DEFUSE]`; Ben confirms he has the device | `showGivePrompt("Ben", [SKIP, DEFUSE])` | :x: |
+| FAVOR-03 | Remaining players Ana and Ben; Ana is the current player; chosen target `"Ben"`; Ben gives `SKIP` | In order: `game.playFavor(Ben, SKIP)`, `showPassBackPrompt("Ana")` | :x: |
+| FAVOR-04 | Ana is the current player and holds `[ATTACK, SKIP]` after the play; the given card is `SKIP`; Ana confirms she has the device back | In order: `showHand([ATTACK, SKIP])`, `showReceivedCard(SKIP)` | :x: |
 
 ### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
 
