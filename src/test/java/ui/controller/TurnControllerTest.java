@@ -829,6 +829,36 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // PLAY-09
+    @Test
+    void playSeeTheFutureShowsUpdatedHandThenTopCards() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.DEFUSE);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.playSeeTheFuture())
+                .andReturn(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE));
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SEE_THE_FUTURE));
+        view.clearError();
+        view.showHand(List.of(CardType.DEFUSE));
+        view.showFuture(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {

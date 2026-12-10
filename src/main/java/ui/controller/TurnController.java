@@ -81,6 +81,10 @@ public class TurnController {
         } else if (selected.get(0) == CardType.FLIP) {
             game.playFlip();
             view.showHand(game.getCurrentPlayer().getHand());
+        } else if (selected.get(0) == CardType.SEE_THE_FUTURE) {
+            List<CardType> future = game.playSeeTheFuture();
+            view.showHand(game.getCurrentPlayer().getHand());
+            view.showFuture(future);
         }
     }
 
