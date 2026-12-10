@@ -747,6 +747,32 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // PLAY-06
+    @Test
+    void playAttackStartsNextPlayersTurn() {
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        game.playAttack();
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ben"));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.ATTACK));
+        view.clearError();
+        view.showTurn("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {

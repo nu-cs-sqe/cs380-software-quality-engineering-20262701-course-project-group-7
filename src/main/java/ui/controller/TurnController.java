@@ -72,6 +72,9 @@ public class TurnController {
         } else if (selected.get(0) == CardType.SKIP) {
             game.playSkip();
             showCurrentPlayersTurn();
+        } else if (selected.get(0) == CardType.ATTACK) {
+            game.playAttack();
+            showCurrentPlayersTurn();
         }
     }
 
