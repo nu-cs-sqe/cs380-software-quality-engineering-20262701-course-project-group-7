@@ -1647,6 +1647,17 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    @Test
+    void playSeeTheFutureReturnsTopCardsFromDeck() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.SEE_THE_FUTURE);
+        final List<CardType> top = List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        stubPeekTop(top);
+
+        assertEquals(top, game.playSeeTheFuture());
+        EasyMock.verify(deck);
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
@@ -1761,6 +1772,12 @@ class GameTest {
     private void stubDeckSize(int size) {
         EasyMock.reset(deck);
         EasyMock.expect(deck.size()).andReturn(size);
+        EasyMock.replay(deck);
+    }
+
+    private void stubPeekTop(List<CardType> cards) {
+        EasyMock.reset(deck);
+        EasyMock.expect(deck.peekTop(3)).andReturn(cards);
         EasyMock.replay(deck);
     }
 }

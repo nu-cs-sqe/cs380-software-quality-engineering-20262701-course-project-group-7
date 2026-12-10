@@ -13,6 +13,7 @@ public class Game {
             "Deck does not contain enough cards for setup.";
     private static final String ALREADY_SET_UP_MESSAGE = "Game has already been set up.";
     private static final String NOT_SET_UP_MESSAGE = "Game has not been set up.";
+    private static final int SEE_THE_FUTURE_COUNT = 3;
 
     private final Deck deck;
     private final Random random;
@@ -175,6 +176,11 @@ public class Game {
         CardType taken = target.getHand().get(index);
         takeCardFrom(target, taken);
         return taken;
+    }
+
+    public List<CardType> playSeeTheFuture() {
+        discardFromHand(CardType.SEE_THE_FUTURE);
+        return deck.peekTop(SEE_THE_FUTURE_COUNT);
     }
 
     private void takeCardFrom(Player target, CardType card) {
