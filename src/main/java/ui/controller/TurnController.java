@@ -69,6 +69,9 @@ public class TurnController {
         } else if (selected.containsAll(WIN_PAIR)) {
             game.playWinPair();
             view.showWinner(game.getWinner().getName());
+        } else if (selected.get(0) == CardType.SKIP) {
+            game.playSkip();
+            showCurrentPlayersTurn();
         }
     }
 
