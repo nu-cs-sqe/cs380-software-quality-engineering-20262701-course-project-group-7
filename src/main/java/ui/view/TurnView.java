@@ -115,13 +115,7 @@ public class TurnView {
         setShown(playButton, false);
         setShown(drawButton, false);
         setShown(reinsertSection, false);
-        setShown(futureLabel, false);
-        setShown(receivedLabel, false);
-        setShown(targetSection, false);
-        setShown(stealSection, false);
-        setShown(passToTargetSection, false);
-        setShown(giveSection, false);
-        setShown(passBackSection, false);
+        hidePrompts();
         errorLabel.setStyle(ERROR_STYLE);
         setShown(errorLabel, false);
         setShown(eliminatedLabel, false);
@@ -166,13 +160,7 @@ public class TurnView {
         setShown(playButton, false);
         setShown(drawButton, false);
         setShown(reinsertSection, false);
-        setShown(futureLabel, false);
-        setShown(receivedLabel, false);
-        setShown(targetSection, false);
-        setShown(stealSection, false);
-        setShown(passToTargetSection, false);
-        setShown(giveSection, false);
-        setShown(passBackSection, false);
+        hidePrompts();
     }
 
     public void showTurnsRemaining(int turns) {
@@ -189,13 +177,7 @@ public class TurnView {
         setShown(playButton, true);
         setShown(drawButton, true);
         setShown(eliminatedLabel, false);
-        setShown(futureLabel, false);
-        setShown(receivedLabel, false);
-        setShown(targetSection, false);
-        setShown(stealSection, false);
-        setShown(passToTargetSection, false);
-        setShown(giveSection, false);
-        setShown(passBackSection, false);
+        hidePrompts();
     }
 
     public void showFuture(List<CardType> topCards) {
@@ -317,13 +299,7 @@ public class TurnView {
         setShown(playButton, false);
         setShown(drawButton, false);
         setShown(reinsertSection, true);
-        setShown(futureLabel, false);
-        setShown(receivedLabel, false);
-        setShown(targetSection, false);
-        setShown(stealSection, false);
-        setShown(passToTargetSection, false);
-        setShown(giveSection, false);
-        setShown(passBackSection, false);
+        hidePrompts();
     }
 
     public String getEnteredPosition() {
@@ -347,13 +323,7 @@ public class TurnView {
         setShown(playButton, false);
         setShown(drawButton, false);
         setShown(reinsertSection, false);
-        setShown(futureLabel, false);
-        setShown(receivedLabel, false);
-        setShown(targetSection, false);
-        setShown(stealSection, false);
-        setShown(passToTargetSection, false);
-        setShown(giveSection, false);
-        setShown(passBackSection, false);
+        hidePrompts();
     }
 
     public void showError(String message) {
@@ -367,27 +337,43 @@ public class TurnView {
     }
 
     public void updateText(ResourceBundle bundle) {
+        readCardNames(bundle);
+        readFixedText(bundle);
+        readPatterns(bundle);
+        renderAll();
+    }
+
+    private void readCardNames(ResourceBundle bundle) {
         for (CardType card : CardType.values()) {
             cardNames.put(card, bundle.getString(CARD_KEY_PREFIX + card.name()));
         }
-        currentTurnPattern = bundle.getString(CURRENT_TURN_KEY);
+    }
+
+    private void readFixedText(ResourceBundle bundle) {
         showHandButton.setText(bundle.getString(SHOW_HAND_KEY));
         playButton.setText(bundle.getString(PLAY_KEY));
         drawButton.setText(bundle.getString(DRAW_KEY));
-        reinsertPromptPattern = bundle.getString(REINSERT_PROMPT_KEY);
         reinsertButton.setText(bundle.getString(REINSERT_CONFIRM_KEY));
+        targetLabel.setText(bundle.getString(TARGET_PROMPT_KEY));
+        passedToTargetButton.setText(bundle.getString(CONTINUE_KEY));
+        passedBackButton.setText(bundle.getString(CONTINUE_KEY));
+    }
+
+    private void readPatterns(ResourceBundle bundle) {
+        currentTurnPattern = bundle.getString(CURRENT_TURN_KEY);
+        reinsertPromptPattern = bundle.getString(REINSERT_PROMPT_KEY);
         eliminatedPattern = bundle.getString(ELIMINATED_KEY);
         winnerPattern = bundle.getString(WINNER_KEY);
         futurePattern = bundle.getString(FUTURE_KEY);
         receivedPattern = bundle.getString(RECEIVED_KEY);
-        targetLabel.setText(bundle.getString(TARGET_PROMPT_KEY));
         stealPromptPattern = bundle.getString(STEAL_PROMPT_KEY);
         passToTargetPattern = bundle.getString(PASS_TO_TARGET_KEY);
-        passedToTargetButton.setText(bundle.getString(CONTINUE_KEY));
         givePromptPattern = bundle.getString(GIVE_PROMPT_KEY);
         passBackPattern = bundle.getString(PASS_BACK_KEY);
-        passedBackButton.setText(bundle.getString(CONTINUE_KEY));
         turnsRemainingPattern = bundle.getString(TURNS_REMAINING_KEY);
+    }
+
+    private void renderAll() {
         renderTurnLabel();
         renderHand();
         renderReinsertLabel();
@@ -460,6 +446,16 @@ public class TurnView {
             cardButtons.add(cardButton);
             handPane.getChildren().add(cardButton);
         }
+    }
+
+    private void hidePrompts() {
+        setShown(futureLabel, false);
+        setShown(receivedLabel, false);
+        setShown(targetSection, false);
+        setShown(stealSection, false);
+        setShown(passToTargetSection, false);
+        setShown(giveSection, false);
+        setShown(passBackSection, false);
     }
 
     private static void setShown(Node node, boolean shown) {
