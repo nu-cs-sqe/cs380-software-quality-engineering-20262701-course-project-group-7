@@ -78,6 +78,7 @@ public class TurnView {
     private String chosenTargetName = "";
     private String stealTargetName = "";
     private Runnable targetChosenHandler = () -> { };
+    private Runnable stealChosenHandler = () -> { };
     private String shownPlayerName = "";
     private List<CardType> shownHand = List.of();
     private int shownMaxPosition;
@@ -201,12 +202,18 @@ public class TurnView {
         return chosenTargetName;
     }
 
+    public void setOnStealChosen(Runnable handler) {
+        stealChosenHandler = handler;
+    }
+
     public void showStealPrompt(String targetName, int handSize) {
         stealTargetName = targetName;
         renderStealLabel();
         stealPane.getChildren().clear();
         for (int i = 0; i < handSize; i++) {
-            stealPane.getChildren().add(new Button(FACE_DOWN_CARD));
+            Button faceDownCard = new Button(FACE_DOWN_CARD);
+            faceDownCard.setOnAction(event -> stealChosenHandler.run());
+            stealPane.getChildren().add(faceDownCard);
         }
         setShown(targetSection, false);
         setShown(stealSection, true);

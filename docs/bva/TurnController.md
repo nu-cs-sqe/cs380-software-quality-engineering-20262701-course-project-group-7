@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -233,7 +233,7 @@ since showing the hand hides an earlier received card.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| STEAL-03 | Remaining players Ana and Ben; Ana is the current player; selected `[BEARD_CAT, BEARD_CAT]`; chosen target `"Ben"`; `playCatPair(BEARD_CAT, Ben)` returns `SKIP`; Ana holds `[SKIP]` afterwards | In order: `game.playCatPair(BEARD_CAT, Ben)`, `showHand([SKIP])`, `showReceivedCard(SKIP)` | :x: |
+| STEAL-03 | Remaining players Ana and Ben; Ana is the current player; selected `[BEARD_CAT, BEARD_CAT]`; chosen target `"Ben"`; `playCatPair(BEARD_CAT, Ben)` returns `SKIP`; Ana holds `[SKIP]` afterwards | In order: `game.playCatPair(BEARD_CAT, Ben)`, `showHand([SKIP])`, `showReceivedCard(SKIP)` | :white_check_mark: |
 
 ### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
 

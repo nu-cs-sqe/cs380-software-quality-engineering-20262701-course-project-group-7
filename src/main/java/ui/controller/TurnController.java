@@ -42,6 +42,7 @@ public class TurnController {
         view.setOnReinsert(this::handleReinsert);
         view.setOnPlayCard(this::handlePlayCard);
         view.setOnTargetChosen(this::handleTargetChosen);
+        view.setOnStealChosen(this::handleStealChosen);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -113,6 +114,13 @@ public class TurnController {
     private void handleTargetChosen() {
         Player target = chosenTarget();
         view.showStealPrompt(target.getName(), target.getHandSize());
+    }
+
+    private void handleStealChosen() {
+        CardType cat = view.getSelectedCards().get(0);
+        CardType taken = game.playCatPair(cat, chosenTarget());
+        view.showHand(game.getCurrentPlayer().getHand());
+        view.showReceivedCard(taken);
     }
 
     private Player chosenTarget() {
