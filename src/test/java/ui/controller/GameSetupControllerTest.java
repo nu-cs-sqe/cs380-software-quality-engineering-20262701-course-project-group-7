@@ -1,6 +1,5 @@
 package ui.controller;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -125,7 +124,7 @@ class GameSetupControllerTest {
         view.setOnPlayerCountSelected(EasyMock.anyObject());
         view.setOnStart(EasyMock.anyObject());
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         Capture<ResourceBundle> bundle = EasyMock.newCapture();
         view.updateText(EasyMock.capture(bundle));
         EasyMock.replay(view);
@@ -145,7 +144,7 @@ class GameSetupControllerTest {
         view.setOnPlayerCountSelected(EasyMock.capture(countHandler));
         view.setOnStart(EasyMock.anyObject());
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         view.clearError();
         view.showNameFields(2);
@@ -166,7 +165,7 @@ class GameSetupControllerTest {
         view.setOnPlayerCountSelected(EasyMock.capture(countHandler));
         view.setOnStart(EasyMock.anyObject());
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         view.clearError();
         view.showNameFields(5);
@@ -187,7 +186,7 @@ class GameSetupControllerTest {
         view.setOnPlayerCountSelected(EasyMock.anyObject());
         view.setOnStart(EasyMock.anyObject());
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         Capture<ResourceBundle> bundle = EasyMock.newCapture();
         view.updateText(EasyMock.capture(bundle));
@@ -209,7 +208,7 @@ class GameSetupControllerTest {
         view.setOnPlayerCountSelected(EasyMock.anyObject());
         view.setOnStart(EasyMock.anyObject());
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         view.updateText(EasyMock.anyObject());
         Capture<ResourceBundle> bundle = EasyMock.newCapture();
@@ -233,7 +232,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("", "Ben"));
         view.clearError();
@@ -255,7 +254,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ana"));
         view.clearError();
@@ -277,7 +276,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("", ""));
         view.clearError();
@@ -299,7 +298,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ana", ""));
         view.clearError();
@@ -322,7 +321,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("", "Ben"));
@@ -346,7 +345,7 @@ class GameSetupControllerTest {
         Capture<Runnable> startHandler = EasyMock.newCapture();
         view.setOnStart(EasyMock.capture(startHandler));
         view.setOnBegin(EasyMock.anyObject());
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ben", "Cy"));
         view.clearError();
@@ -369,7 +368,7 @@ class GameSetupControllerTest {
         view.setOnStart(EasyMock.capture(startHandler));
         Capture<Runnable> beginHandler = EasyMock.newCapture();
         view.setOnBegin(EasyMock.capture(beginHandler));
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ben"));
         view.clearError();
@@ -402,7 +401,7 @@ class GameSetupControllerTest {
         view.setOnStart(EasyMock.capture(startHandler));
         Capture<Runnable> beginHandler = EasyMock.newCapture();
         view.setOnBegin(EasyMock.capture(beginHandler));
-        view.showLocales(EasyMock.anyObject());
+        view.showLocales(List.of(Locale.ENGLISH, Locale.CHINESE));
         view.updateText(EasyMock.anyObject());
         view.updateText(EasyMock.anyObject());
         EasyMock.expect(view.getEnteredNames()).andReturn(List.of("Ana", "Ben"));
