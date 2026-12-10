@@ -168,18 +168,30 @@ Every attempt first clears the previous error. "English text" and
 Called when Play is pressed. The selection is read with `getSelectedCards()`
 and checked with `isPlayable`, whose cases above cover every kind of
 selection, so the cases only need one selection that cannot be played and each
-card that the controller plays. Shuffle is the first card played here, the
-other cards are added in later PRs once their `Game` method is merged, and
-until then Play does nothing for them. Every attempt first clears the previous
-error. "English text" and "Chinese text" mean the value of `turn.play.invalid`
-in `message.properties` and `message_zh.properties`.
+card that the controller plays. Each card calls only its `Game` play method;
+the card effects are tested in `GameTest`. After Attack and Skip the next turn
+starts, after Dr. Yiji and Uncle Bob the winner is shown, and after any other
+card the updated hand is shown (design Section 5, steps 3 and 5). The updated
+hand is shown first, and See the Future's cards or a received card after it.
+Showing the hand hides what an earlier play showed, so for example the top
+cards seen before a Shuffle are not left on screen. Every attempt first clears
+the previous error. "English
+text" and "Chinese text" mean the value of `turn.play.invalid` in
+`message.properties` and `message_zh.properties`.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | PLAY-01 | Selected `[DEFUSE]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; no `Game` play method and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
 | PLAY-02 | Chinese bundle; selected `[DEFUSE]` | `showError(Chinese text)` | :white_check_mark: |
 | PLAY-03 | Ana is the current player; selected `[SHUFFLE]`; Ana holds `[DEFUSE, TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playShuffle()`, `showHand([DEFUSE, TACOCAT])` | :white_check_mark: |
-| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]` (can be played, but not played in this PR) | In order: `getSelectedCards()`, `clearError()`; no `Game` play method, `showError` or `showHand` called | :white_check_mark: |
+| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]`; `getWinner()` is Ana afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playWinPair()`, `showWinner("Ana")` | :x: |
+| PLAY-05 | Ana is the current player; selected `[SKIP]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playSkip()`, `showTurn("Ben")` | :x: |
+| PLAY-06 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playAttack()`, `showTurn("Ben")` | :x: |
+| PLAY-07 | Ana is the current player; selected `[CONCEAL]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playConceal()`, `showHand([DEFUSE])` | :x: |
+| PLAY-08 | Ana is the current player; selected `[FLIP]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playFlip()`, `showHand([DEFUSE])` | :x: |
+| PLAY-09 | Ana is the current player; selected `[SEE_THE_FUTURE]`; `playSeeTheFuture()` returns `[ATTACK, SKIP, DEFUSE]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playSeeTheFuture()`, `showHand([DEFUSE])`, `showFuture([ATTACK, SKIP, DEFUSE])` | :x: |
+| PLAY-10 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns true; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([DEFUSE])`, `showReceivedCard(DEFUSE)` | :x: |
+| PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :x: |
 
 ## Integration with the real domain classes
 
