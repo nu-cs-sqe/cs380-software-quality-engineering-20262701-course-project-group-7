@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `setOnPassedToTarget`, `setOnCardGiven`, `setOnPassedBack`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -168,18 +168,109 @@ Every attempt first clears the previous error. "English text" and
 Called when Play is pressed. The selection is read with `getSelectedCards()`
 and checked with `isPlayable`, whose cases above cover every kind of
 selection, so the cases only need one selection that cannot be played and each
-card that the controller plays. Shuffle is the first card played here, the
-other cards are added in later PRs once their `Game` method is merged, and
-until then Play does nothing for them. Every attempt first clears the previous
-error. "English text" and "Chinese text" mean the value of `turn.play.invalid`
-in `message.properties` and `message_zh.properties`.
+card that the controller plays. Each card calls only its `Game` play method;
+the card effects are tested in `GameTest`. After Attack and Skip the next turn
+starts, after Dr. Yiji and Uncle Bob the winner is shown, and after any other
+card the updated hand is shown (design Section 5, steps 3 and 5). The updated
+hand is shown first, and See the Future's cards or a received card after it.
+Showing the hand hides what an earlier play showed, so for example the top
+cards seen before a Shuffle are not left on screen. Every attempt first clears
+the previous error. "English
+text" and "Chinese text" mean the value of `turn.play.invalid` in
+`message.properties` and `message_zh.properties`.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
 | PLAY-01 | Selected `[DEFUSE]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; no `Game` play method and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
 | PLAY-02 | Chinese bundle; selected `[DEFUSE]` | `showError(Chinese text)` | :white_check_mark: |
 | PLAY-03 | Ana is the current player; selected `[SHUFFLE]`; Ana holds `[DEFUSE, TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playShuffle()`, `showHand([DEFUSE, TACOCAT])` | :white_check_mark: |
-| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]` (can be played, but not played in this PR) | In order: `getSelectedCards()`, `clearError()`; no `Game` play method, `showError` or `showHand` called | :white_check_mark: |
+| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]`; `getWinner()` is Ana afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playWinPair()`, `showWinner("Ana")` | :white_check_mark: |
+| PLAY-05 | Ana is the current player; selected `[SKIP]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playSkip()`, `showTurn("Ben")` | :white_check_mark: |
+| PLAY-06 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playAttack()`, `showTurn("Ben")` | :white_check_mark: |
+| PLAY-07 | Ana is the current player; selected `[CONCEAL]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playConceal()`, `showHand([DEFUSE])` | :white_check_mark: |
+| PLAY-08 | Ana is the current player; selected `[FLIP]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playFlip()`, `showHand([DEFUSE])` | :white_check_mark: |
+| PLAY-09 | Ana is the current player; selected `[SEE_THE_FUTURE]`; `playSeeTheFuture()` returns `[ATTACK, SKIP, DEFUSE]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playSeeTheFuture()`, `showHand([DEFUSE])`, `showFuture([ATTACK, SKIP, DEFUSE])` | :white_check_mark: |
+| PLAY-10 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns true; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([DEFUSE])`, `showReceivedCard(DEFUSE)` | :white_check_mark: |
+| PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :white_check_mark: |
+
+### Method under test: `handlePlayCard()` for Favor and cat pairs (via `setOnPlayCard`)
+
+Favor and a cat pair need another player to take a card from. The targets are
+the other remaining players who have at least one card (`availableTargets()`), 
+in turn order. The current player is never
+a target, even with cards in hand. An eliminated player is never a target either. When there is no
+target, the player is told and the cards stay in the han,
+otherwise the target prompt is shown and no `Game` play method is called yet.
+"English text" and "Chinese text" mean the value of `turn.target.none` in
+`message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| TARGET-01 | Remaining players Ana, Ben, Cy; Ana is the current player and holds `[TACOCAT, TACOCAT]`; Ben holds `[SKIP]`, Cy holds `[ATTACK]`; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben", "Cy"])`; Ana is not a target | :white_check_mark: |
+| TARGET-02 | As TARGET-01, but Ben holds no cards | `showTargetPrompt(["Cy"])`; Ben is not a target | :white_check_mark: |
+| TARGET-03 | Remaining players Ana, Ben, Cy; Ana is the current player; Ben and Cy hold no cards; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; `showTargetPrompt` and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
+| TARGET-04 | Chinese bundle; otherwise as TARGET-03 | `showError(Chinese text)` | :white_check_mark: |
+| TARGET-05 | Remaining players Ana and Ben; Ana is the current player; Ben holds `[SKIP]`; selected `[FAVOR]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben"])` | :white_check_mark: |
+
+### Method under test: `handleTargetChosen()` for a cat pair (via `setOnTargetChosen`)
+
+Called when the current player chooses a target. The target is found by name
+among the remaining players (`chosenTarget()`); names are unique, checked at
+setup. For a cat pair, the target's cards are shown face down so the player
+can pick one. The cases choose the first and the last other player.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| STEAL-01 | Remaining players Ana, Ben, Cy; Ana is the current player; selected `[TACOCAT, TACOCAT]`; chosen target `"Cy"`, who holds `[ATTACK, SKIP, DEFUSE]` | `showStealPrompt("Cy", 3)` | :white_check_mark: |
+| STEAL-02 | As STEAL-01, but the chosen target is `"Ben"`, who holds `[SKIP]` | `showStealPrompt("Ben", 1)` | :white_check_mark: |
+
+### Method under test: `handleStealChosen()` (via `setOnStealChosen`)
+
+Called when the player picks a face-down card. `Game` chooses the card taken
+with its `Random`, so the face-down card picked is only a display (design
+Section 6.1). The updated hand is shown first and then the received card, 
+since showing the hand hides an earlier received card.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| STEAL-03 | Remaining players Ana and Ben; Ana is the current player; selected `[BEARD_CAT, BEARD_CAT]`; chosen target `"Ben"`; `playCatPair(BEARD_CAT, Ben)` returns `SKIP`; Ana holds `[SKIP]` afterwards | In order: `game.playCatPair(BEARD_CAT, Ben)`, `showHand([SKIP])`, `showReceivedCard(SKIP)` | :white_check_mark: |
+
+### Favor: `handleTargetChosen()`, `handlePassedToTarget()`, `handleCardGiven()` and `handlePassedBack()`
+
+Favor needs the target to choose the card, so the device is passed to the
+target and back. Each step is a handler reached
+through the matching `setOn...` registered by the constructor. The card
+played is read from `getSelectedCards()` when the target is chosen, so
+`handleTargetChosen()` tells Favor from a cat pair. 
+The view keeps the chosen target and the given card until the
+next `showHand` or `showTurn`, so each step reads them from the view again.
+Favor does not end the turn.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| FAVOR-01 | Remaining players Ana and Ben; Ana is the current player; selected `[FAVOR]`; chosen target `"Ben"` | In order: `getSelectedCards()`, `getChosenTarget()`, `showPassToTargetPrompt("Ben")`; `showStealPrompt` not called | :white_check_mark: |
+| FAVOR-02 | Remaining players Ana and Ben; chosen target `"Ben"`, who holds `[SKIP, DEFUSE]`; Ben confirms he has the device | `showGivePrompt("Ben", [SKIP, DEFUSE])` | :white_check_mark: |
+| FAVOR-03 | Remaining players Ana and Ben; Ana is the current player; chosen target `"Ben"`; Ben gives `SKIP` | In order: `game.playFavor(Ben, SKIP)`, `showPassBackPrompt("Ana")` | :white_check_mark: |
+| FAVOR-04 | Ana is the current player and holds `[ATTACK, SKIP]` after the play; the given card is `SKIP`; Ana confirms she has the device back | In order: `showHand([ATTACK, SKIP])`, `showReceivedCard(SKIP)` | :white_check_mark: |
+
+### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
+
+Every new turn starts through this method: the constructor, `handleDraw`,
+`handleReinsert`, Skip and Attack. It shows whose turn
+it is, and also how many turns the current player has left when
+`game.getTurnsOwed()` is more than 1, happens after an Attack.
+`getTurnsOwed()` is 0 on a normal turn and 1 on the last turn given by an
+Attack (`Game` BVA, Method 20), so the boundary is between 1 and 2. The
+turns left are shown after `showTurn`, since `showTurn` hides what the previous turn showed. The cases
+above that start a new turn (the constructor, `handleDraw`, `handleReinsert`,
+Skip and Attack) are not repeated for the turns left. Their tests only add a
+`getTurnsOwed()` call that returns 0.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| TURNS-01 | Ana is the current player on a normal turn; `getTurnsOwed()` is 0 | `showTurn("Ana")`; `showTurnsRemaining` not called | :white_check_mark: |
+| TURNS-02 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards and `getTurnsOwed()` is 2 | In order: `game.playAttack()`, `showTurn("Ben")`, `showTurnsRemaining(2)` | :white_check_mark: |
+| TURNS-03 | Ana was attacked and is the current player; `drawCard()` returns `CARD_ADDED`; Ana is still the current player afterwards and `getTurnsOwed()` is 1 (her last attacked turn) | `showTurn("Ana")`; `showTurnsRemaining` not called | :white_check_mark: |
 
 ## Integration with the real domain classes
 
