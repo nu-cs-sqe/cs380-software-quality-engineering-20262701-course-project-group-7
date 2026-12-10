@@ -4,6 +4,7 @@ import domain.CardType;
 import domain.DrawResult;
 import domain.Game;
 import domain.Player;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -91,7 +92,24 @@ public class TurnController {
             if (tookDefuse) {
                 view.showReceivedCard(CardType.DEFUSE);
             }
+        } else if (PAIR_CARDS.contains(selected.get(0))) {
+            List<String> targetNames = new ArrayList<>();
+            for (Player target : availableTargets()) {
+                targetNames.add(target.getName());
+            }
+            view.showTargetPrompt(targetNames);
         }
+    }
+
+    private List<Player> availableTargets() {
+        Player current = game.getCurrentPlayer();
+        List<Player> targets = new ArrayList<>();
+        for (Player player : game.getRemainingPlayers()) {
+            if (player != current) {
+                targets.add(player);
+            }
+        }
+        return targets;
     }
 
     private void handleRevealHand() {

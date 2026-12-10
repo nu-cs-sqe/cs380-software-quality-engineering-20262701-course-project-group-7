@@ -31,6 +31,7 @@ public class TurnView {
     private static final String FUTURE_KEY = "turn.future";
     private static final String RECEIVED_KEY = "turn.received";
     private static final String TURNS_REMAINING_KEY = "turn.remaining";
+    private static final String TARGET_PROMPT_KEY = "turn.target.prompt";
     private static final String CARD_SEPARATOR = ", ";
     private static final String CARD_KEY_PREFIX = "card.";
     private static final double SPACING = 10;
@@ -51,6 +52,9 @@ public class TurnView {
     private final Button reinsertButton = new Button();
     private final VBox reinsertSection =
             new VBox(SPACING, reinsertLabel, new HBox(SPACING, positionField, reinsertButton));
+    private final Label targetLabel = new Label();
+    private final FlowPane targetPane = new FlowPane(SPACING, SPACING);
+    private final VBox targetSection = new VBox(SPACING, targetLabel, targetPane);
     private final Label futureLabel = new Label();
     private final Label receivedLabel = new Label();
     private final Label errorLabel = new Label();
@@ -81,13 +85,14 @@ public class TurnView {
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+        setShown(targetSection, false);
         errorLabel.setStyle(ERROR_STYLE);
         setShown(errorLabel, false);
         setShown(eliminatedLabel, false);
         setShown(winnerLabel, false);
         setShown(turnsRemainingLabel, false);
         root = new VBox(SPACING, eliminatedLabel, winnerLabel, turnLabel, turnsRemainingLabel,
-                showHandButton, handPane, actionRow, futureLabel, receivedLabel,
+                showHandButton, handPane, actionRow, targetSection, futureLabel, receivedLabel,
                 reinsertSection, errorLabel);
         actionRow.setPadding(new Insets(ACTION_ROW_GAP, 0, 0, 0));
         root.setPadding(new Insets(PADDING));
@@ -126,6 +131,7 @@ public class TurnView {
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+        setShown(targetSection, false);
     }
 
     public void showTurnsRemaining(int turns) {
@@ -144,6 +150,7 @@ public class TurnView {
         setShown(eliminatedLabel, false);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+        setShown(targetSection, false);
     }
 
     public void showFuture(List<CardType> topCards) {
@@ -156,6 +163,17 @@ public class TurnView {
         receivedCard = card;
         renderReceivedLabel();
         setShown(receivedLabel, true);
+    }
+
+    public void showTargetPrompt(List<String> playerNames) {
+        targetPane.getChildren().clear();
+        for (String name : playerNames) {
+            targetPane.getChildren().add(new Button(name));
+        }
+        handPane.setDisable(true);
+        setShown(playButton, false);
+        setShown(drawButton, false);
+        setShown(targetSection, true);
     }
 
     public List<CardType> getSelectedCards() {
@@ -177,6 +195,7 @@ public class TurnView {
         setShown(reinsertSection, true);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+        setShown(targetSection, false);
     }
 
     public String getEnteredPosition() {
@@ -202,6 +221,7 @@ public class TurnView {
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
         setShown(receivedLabel, false);
+        setShown(targetSection, false);
     }
 
     public void showError(String message) {
@@ -228,6 +248,7 @@ public class TurnView {
         winnerPattern = bundle.getString(WINNER_KEY);
         futurePattern = bundle.getString(FUTURE_KEY);
         receivedPattern = bundle.getString(RECEIVED_KEY);
+        targetLabel.setText(bundle.getString(TARGET_PROMPT_KEY));
         turnsRemainingPattern = bundle.getString(TURNS_REMAINING_KEY);
         renderTurnLabel();
         renderHand();
@@ -273,6 +294,7 @@ public class TurnView {
     }
 
     private void renderHand() {
+        handPane.setDisable(false);
         handPane.getChildren().clear();
         cardButtons.clear();
         for (CardType card : shownHand) {
