@@ -56,6 +56,34 @@
 8. [in progress] Yiliu: Implemented `DiscardPile` (one-turn design section 3.4), documented 11 BVA cases, and verified all 9 unit tests locally. [PR #54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54) is awaiting review.
 9. [in progress] Casey: update Game class for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
 
+# Week 10 (11/30/2026-12/06/2026)
+**Planning and Progress Tracking**:
+1. [done] Fiona: Integration test for game setup phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/53)
+2. [done] Yiliu: DiscardPile for the one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/54)
+3. [done] Casey: User story and use case for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/30)
+4. [done] Casey: Game class methods for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/55)
+5. [done] Fiona: Fix Jacoco coverage for enums (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/57)
+6. [done] Fiona: Integration test for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/61)
+7. [done] Fiona: Update Deck for a custom deck (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/62)
+8. [done] Fiona: GUI for one turn phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/64)
+9. [in progress] Graciela: Design doc for cards phase, awaiting review (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/63)
+
+# Week 11 (12/07/2026-12/13/2026)
+**Planning and Progress Tracking**:
+1. [done] Graciela: Design doc for cards phase (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/63)
+2. [done] Fiona: Inject Random into the Game class (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/66)
+3. [done] Fiona: Shuffle card (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/67)
+4. [done] Fiona: Dr. Yiji and Uncle Bob win pair (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/70)
+5. [done] Fiona: Base GUI for cards phase with Shuffle (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/73)
+6. [done] Graciela: Skip card (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/80)
+7. [done] Graciela: Dumpster Dive card, with DiscardPile.remove (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/81)
+8. [done] Graciela: Attack card, with turns owed for endTurn, eliminate and Skip (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/82)
+9. [done] Graciela: Favor card (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/85)
+10. [done] Yiliu: Cat pair cards (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/83)
+11. [done] Yiliu: Conceal card, with Deck card movement (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/84)
+12. [done] Casey: See the Future and Flip cards (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/86)
+13. [done] Fiona: GUI for the remaining cards (https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-7/pull/87)
+
 # One section per week until the last week of class (the week before the Finals week)
 
 
