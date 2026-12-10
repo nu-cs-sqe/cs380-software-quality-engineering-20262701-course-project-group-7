@@ -1072,6 +1072,37 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // TARGET-05
+    @Test
+    void playFavorPromptsForTarget() {
+        Player ana = new Player("Ana");
+        ana.addToHand(CardType.FAVOR);
+        Player ben = new Player("Ben");
+        ben.addToHand(CardType.SKIP);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getRemainingPlayers()).andReturn(List.of(ana, ben));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        Capture<Runnable> playHandler = EasyMock.newCapture();
+        view.setOnPlayCard(EasyMock.capture(playHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.FAVOR));
+        view.clearError();
+        view.showTargetPrompt(List.of("Ben"));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        playHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
     // TURNS-01
     @Test
     void normalTurnDoesNotShowTurnsRemaining() {

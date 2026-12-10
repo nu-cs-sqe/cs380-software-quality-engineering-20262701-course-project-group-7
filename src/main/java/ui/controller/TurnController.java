@@ -95,7 +95,7 @@ public class TurnController {
             if (tookDefuse) {
                 view.showReceivedCard(CardType.DEFUSE);
             }
-        } else if (PAIR_CARDS.contains(selected.get(0))) {
+        } else if (selected.get(0) == CardType.FAVOR || PAIR_CARDS.contains(selected.get(0))) {
             List<Player> targets = availableTargets();
             if (targets.isEmpty()) {
                 view.showError(noTargetMessage);
