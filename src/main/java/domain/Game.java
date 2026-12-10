@@ -14,6 +14,7 @@ public class Game {
     private static final String ALREADY_SET_UP_MESSAGE = "Game has already been set up.";
     private static final String NOT_SET_UP_MESSAGE = "Game has not been set up.";
     private static final int SEE_THE_FUTURE_COUNT = 3;
+    private static final int MIN_CARDS_FOR_FLIP = 2;
 
     private final Deck deck;
     private final Random random;
@@ -185,7 +186,7 @@ public class Game {
 
     public void playFlip() {
         discardFromHand(CardType.FLIP);
-        if (getDrawPileSize() >= 2) {
+        if (getDrawPileSize() >= MIN_CARDS_FOR_FLIP) {
             deck.moveCard(0, 1);
         }
     }
