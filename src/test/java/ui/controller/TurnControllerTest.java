@@ -916,6 +916,26 @@ class TurnControllerTest {
         EasyMock.verify(view, game);
     }
 
+    // TURNS-01
+    @Test
+    void normalTurnDoesNotShowTurnsRemaining() {
+        Game game = EasyMock.createMock(Game.class);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.replay(view, game);
+
+        new TurnController(view, game, ENGLISH);
+
+        EasyMock.verify(view, game);
+    }
+
     // FLOW-01
     @Test
     void oneTurnWithRealGameDefusesKittenAndPassesTurn() {
