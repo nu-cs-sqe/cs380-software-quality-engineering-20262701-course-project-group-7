@@ -148,8 +148,10 @@ The UI follows MVC.
   in the controller, and the domain assumes valid input.
 
 All visible text comes from the `message` resource bundle
-(`message.properties` is the English default). More languages are added with
-a bundle file and a dropdown entry. Exception messages are not translated, the
+(`message.properties` is the English default). The dropdown shows English and
+every language that has a `message_<language code>.properties` bundle, found
+when the setup screen opens, so a new language is added with only a bundle
+file, with no other changes. Exception messages are not translated, the
 controller may choose which localized message to show the user.
 
 ### 6.1 `Main` (class, package `ui`)
@@ -177,6 +179,7 @@ and a Begin button shown with the player list.
 | Member | Description |
 |--------|-------------|
 | `+ Parent getRoot()` | Root node shown by the router. |
+| `+ void showLocales(List<Locale> locales)` | Fills the language dropdown with `locales`, in order, and selects the first. |
 | `+ void setOnLocaleChanged(Consumer<Locale> handler)` | Called with the selected locale when the dropdown changes. |
 | `+ void setOnPlayerCountSelected(IntConsumer handler)` | Called with 2 to 5 when a count button is pressed. |
 | `+ void setOnStart(Runnable handler)` | Called when Start is pressed. |
@@ -204,7 +207,7 @@ switches language, and asks the router for the turn screen when Begin is pressed
 | `- final ScreenRouter router` | Injected; shows the turn screen when Begin is pressed. |
 | `- Game game` | The game set up by the last successful Start. |
 | `- ResourceBundle bundle` | Current language; English by default. |
-| `+ GameSetupController(GameSetupView view, Random random, ScreenRouter router)` | Registers the four view handlers, loads the English bundle, and calls `view.updateText(bundle)`. |
+| `+ GameSetupController(GameSetupView view, Random random, ScreenRouter router)` | Registers the four view handlers, finds the supported languages (English, then each language with a bundle, in language-code order) and calls `view.showLocales(...)`, loads the English bundle, and calls `view.updateText(bundle)`. |
 | `+ static boolean hasBlankName(List<String> names)` | Return `true` if any name is empty or whitespace only. Names are not trimmed. |
 | `+ static boolean hasDuplicateName(List<String> names)` | Return `true` if two names are equal (case-sensitive, not trimmed). |
 | `- void handlePlayerCountSelected(int count)` | Calls `view.clearError()`, then `view.showNameFields(count)`. |
