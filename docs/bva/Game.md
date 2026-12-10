@@ -600,7 +600,7 @@ and the same player continues without drawing or revealing a card.
 
 | Step | Input | Output |
 |------|-------|--------|
-| Step 1 | Current player's hand, deck, discard pile | Top cards of the draw pile; updated hand and discard pile |
+| Step 1 | Current player's hand, discard pile | Top cards of the draw pile; updated hand and discard pile |
 | Step 2 | Hand: Collection. Discard pile: Collection. Returned list: Collection | Collection |
 | Step 3 | Hand contents: one SEE_THE_FUTURE, duplicate SEE_THE_FUTURE. Discard pile size: 0, 1. Returned list size: 0, >1 | Size: 0, >1. Discard pile size: 1 |
 
@@ -632,4 +632,6 @@ and the same player continues without drawing or revealing a card.
 | TC1 | Hand has one FLIP, draw pile size 2 (at the boundary) | `moveCard(0, 1)` called once; FLIP removed from hand; discard pile `[FLIP]` | n |
 | TC2 | Hand has one FLIP, draw pile size 1 (one below the boundary) | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | n |
 | TC3 | Hand has one FLIP, draw pile size 0 | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | n |
-| TC4 | Hand has one FLIP, draw pile size 3 (>2) | `moveCard(0,
+| TC4 | Hand has one FLIP, draw pile size 3 (>2) | `moveCard(0, 1)` called once | n |
+| TC5 | Hand has one FLIP, draw pile at max size (56) | `moveCard(0, 1)` called once | n |
+| TC6 | Hand has two FLIP, draw pile size 2 | One FLIP removed, one remains; discard pile has one FLIP | n |
