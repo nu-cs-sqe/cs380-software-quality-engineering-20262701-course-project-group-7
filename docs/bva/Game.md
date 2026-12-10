@@ -613,3 +613,23 @@ and the same player continues without drawing or revealing a card.
 | TC2 | Hand has one SEE_THE_FUTURE, discard pile empty | SEE_THE_FUTURE removed from hand; discard pile `[SEE_THE_FUTURE]` | n |
 | TC3 | Hand has two SEE_THE_FUTURE | One removed from hand, one remains; discard pile has one SEE_THE_FUTURE | n |
 | TC4 | `deck.peekTop(3)` returns `[]` | Returns empty list | n |
+
+## Method 25: `public void playFlip()`
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, draw pile size, deck, discard pile | Updated hand and discard pile; deck top two cards swapped when the draw pile has at least 2 cards |
+| Step 2 | Hand: Collection. Draw pile size: Count. Discard pile: Collection. (draw pile size, 2): Interval boundary | Collection. Cases (swap, no swap) |
+| Step 3 | Hand contents: one FLIP, duplicate FLIP. Draw pile size: 0, 1, 2, >2 (3), max (56). Discard pile size: 0, 1 | Discard pile size: 1. `moveCard(0, 1)` called, `moveCard` not called |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Hand has one FLIP, draw pile size 2 (at the boundary) | `moveCard(0, 1)` called once; FLIP removed from hand; discard pile `[FLIP]` | n |
+| TC2 | Hand has one FLIP, draw pile size 1 (one below the boundary) | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | n |
+| TC3 | Hand has one FLIP, draw pile size 0 | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | n |
+| TC4 | Hand has one FLIP, draw pile size 3 (>2) | `moveCard(0,
