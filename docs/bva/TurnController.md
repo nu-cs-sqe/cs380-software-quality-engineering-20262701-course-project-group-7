@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `setOnPassedToTarget`, `setOnCardGiven`, `setOnPassedBack`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `setOnStealChosen`, `setOnPassedToTarget`, `setOnCardGiven`, `setOnPassedBack`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -251,7 +251,7 @@ Favor does not end the turn.
 | FAVOR-01 | Remaining players Ana and Ben; Ana is the current player; selected `[FAVOR]`; chosen target `"Ben"` | In order: `getSelectedCards()`, `getChosenTarget()`, `showPassToTargetPrompt("Ben")`; `showStealPrompt` not called | :white_check_mark: |
 | FAVOR-02 | Remaining players Ana and Ben; chosen target `"Ben"`, who holds `[SKIP, DEFUSE]`; Ben confirms he has the device | `showGivePrompt("Ben", [SKIP, DEFUSE])` | :white_check_mark: |
 | FAVOR-03 | Remaining players Ana and Ben; Ana is the current player; chosen target `"Ben"`; Ben gives `SKIP` | In order: `game.playFavor(Ben, SKIP)`, `showPassBackPrompt("Ana")` | :white_check_mark: |
-| FAVOR-04 | Ana is the current player and holds `[ATTACK, SKIP]` after the play; the given card is `SKIP`; Ana confirms she has the device back | In order: `showHand([ATTACK, SKIP])`, `showReceivedCard(SKIP)` | :x: |
+| FAVOR-04 | Ana is the current player and holds `[ATTACK, SKIP]` after the play; the given card is `SKIP`; Ana confirms she has the device back | In order: `showHand([ATTACK, SKIP])`, `showReceivedCard(SKIP)` | :white_check_mark: |
 
 ### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
 

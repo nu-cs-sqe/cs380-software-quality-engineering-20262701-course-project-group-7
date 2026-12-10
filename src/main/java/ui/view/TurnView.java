@@ -272,6 +272,10 @@ public class TurnView {
         return givenCard;
     }
 
+    public void setOnPassedBack(Runnable handler) {
+        passedBackButton.setOnAction(event -> handler.run());
+    }
+
     public void showPassBackPrompt(String playerName) {
         passBackName = playerName;
         renderPassBackLabel();
