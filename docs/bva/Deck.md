@@ -269,7 +269,7 @@ Positions are valid indices; `to` is the final index after removal.
 | TC1 | Deck empty, `peekTop(0)` | Empty list | y |
 | TC2 | Deck empty, `peekTop(1)` | Empty list | y |
 | TC3 | Deck `[ATTACK]`, `peekTop(1)` | `[ATTACK]` | y |
-| TC4 | Deck `[ATTACK, SKIP, DEFUSE, NOPE, SHUFFLE]`, `peekTop(0)` | Empty list | y |
+| TC4 | Deck `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, SHUFFLE]`, `peekTop(0)` | Empty list | y |
 | TC5 | Same deck, `peekTop(1)` | `[ATTACK]` | y |
 | TC6 | Same deck, `peekTop(3)` | `[ATTACK, SKIP, DEFUSE]` | y |
 | TC7 | Same deck, `peekTop(4)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN]` | y |
@@ -277,6 +277,6 @@ Positions are valid indices; `to` is the final index after removal.
 | TC9 | Same deck, `peekTop(6)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, ATTACK]` | y |
 | TC10 | Full deck (max size), `peekTop(56)` | List of 56 cards, same order as the deck | y |
 | TC11 | Deck `[SKIP, SKIP, ATTACK]`, `peekTop(2)` | `[SKIP, SKIP]` | y |
-| TC12 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(2)`, then `add(NOPE)` on the returned list | `UnsupportedOperationException`; deck unchanged | y |
+| TC12 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(2)`, then `add(SKIP)` on the returned list | `UnsupportedOperationException`; deck unchanged | y |
 | TC13 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(2)` taken, then `draw()` is called | Snapshot is still `[ATTACK, SKIP]`; `draw()` returns `ATTACK` | y |
 | TC14 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(3)` | Deck size is still 3; `draw()` returns `ATTACK` | y |
