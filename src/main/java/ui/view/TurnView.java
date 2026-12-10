@@ -29,6 +29,7 @@ public class TurnView {
     private static final String ELIMINATED_KEY = "turn.eliminated";
     private static final String WINNER_KEY = "turn.winner";
     private static final String FUTURE_KEY = "turn.future";
+    private static final String RECEIVED_KEY = "turn.received";
     private static final String CARD_SEPARATOR = ", ";
     private static final String CARD_KEY_PREFIX = "card.";
     private static final double SPACING = 10;
@@ -49,6 +50,7 @@ public class TurnView {
     private final VBox reinsertSection =
             new VBox(SPACING, reinsertLabel, new HBox(SPACING, positionField, reinsertButton));
     private final Label futureLabel = new Label();
+    private final Label receivedLabel = new Label();
     private final Label errorLabel = new Label();
     private final Label eliminatedLabel = new Label();
     private final Label winnerLabel = new Label();
@@ -59,10 +61,12 @@ public class TurnView {
     private String eliminatedPattern = "";
     private String winnerPattern = "";
     private String futurePattern = "";
+    private String receivedPattern = "";
     private String shownPlayerName = "";
     private List<CardType> shownHand = List.of();
     private int shownMaxPosition;
     private List<CardType> shownFuture = List.of();
+    private CardType receivedCard = CardType.DEFUSE;
     private String eliminatedPlayerName = "";
     private String winnerName = "";
 
@@ -72,12 +76,13 @@ public class TurnView {
         setShown(drawButton, false);
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
+        setShown(receivedLabel, false);
         errorLabel.setStyle(ERROR_STYLE);
         setShown(errorLabel, false);
         setShown(eliminatedLabel, false);
         setShown(winnerLabel, false);
         root = new VBox(SPACING, eliminatedLabel, winnerLabel, turnLabel, showHandButton,
-                handPane, actionRow, futureLabel, reinsertSection, errorLabel);
+                handPane, actionRow, futureLabel, receivedLabel, reinsertSection, errorLabel);
         actionRow.setPadding(new Insets(ACTION_ROW_GAP, 0, 0, 0));
         root.setPadding(new Insets(PADDING));
     }
@@ -113,6 +118,7 @@ public class TurnView {
         setShown(drawButton, false);
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
+        setShown(receivedLabel, false);
     }
 
     public void showHand(List<CardType> hand) {
@@ -124,12 +130,19 @@ public class TurnView {
         setShown(drawButton, true);
         setShown(eliminatedLabel, false);
         setShown(futureLabel, false);
+        setShown(receivedLabel, false);
     }
 
     public void showFuture(List<CardType> topCards) {
         shownFuture = List.copyOf(topCards);
         renderFutureLabel();
         setShown(futureLabel, true);
+    }
+
+    public void showReceivedCard(CardType card) {
+        receivedCard = card;
+        renderReceivedLabel();
+        setShown(receivedLabel, true);
     }
 
     public List<CardType> getSelectedCards() {
@@ -150,6 +163,7 @@ public class TurnView {
         setShown(drawButton, false);
         setShown(reinsertSection, true);
         setShown(futureLabel, false);
+        setShown(receivedLabel, false);
     }
 
     public String getEnteredPosition() {
@@ -173,6 +187,7 @@ public class TurnView {
         setShown(drawButton, false);
         setShown(reinsertSection, false);
         setShown(futureLabel, false);
+        setShown(receivedLabel, false);
     }
 
     public void showError(String message) {
@@ -198,12 +213,14 @@ public class TurnView {
         eliminatedPattern = bundle.getString(ELIMINATED_KEY);
         winnerPattern = bundle.getString(WINNER_KEY);
         futurePattern = bundle.getString(FUTURE_KEY);
+        receivedPattern = bundle.getString(RECEIVED_KEY);
         renderTurnLabel();
         renderHand();
         renderReinsertLabel();
         renderEliminatedLabel();
         renderWinnerLabel();
         renderFutureLabel();
+        renderReceivedLabel();
     }
 
     private void renderTurnLabel() {
@@ -229,6 +246,10 @@ public class TurnView {
         }
         futureLabel.setText(MessageFormat.format(futurePattern,
                 String.join(CARD_SEPARATOR, names)));
+    }
+
+    private void renderReceivedLabel() {
+        receivedLabel.setText(MessageFormat.format(receivedPattern, cardNames.get(receivedCard)));
     }
 
     private void renderHand() {
