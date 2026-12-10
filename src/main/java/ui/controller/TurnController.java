@@ -41,6 +41,7 @@ public class TurnController {
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
         view.setOnPlayCard(this::handlePlayCard);
+        view.setOnTargetChosen(this::handleTargetChosen);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -107,6 +108,19 @@ public class TurnController {
                 view.showTargetPrompt(targetNames);
             }
         }
+    }
+
+    private void handleTargetChosen() {
+        Player target = chosenTarget();
+        view.showStealPrompt(target.getName(), target.getHandSize());
+    }
+
+    private Player chosenTarget() {
+        String name = view.getChosenTarget();
+        return game.getRemainingPlayers().stream()
+                .filter(player -> player.getName().equals(name))
+                .findFirst()
+                .orElseThrow();
     }
 
     private List<Player> availableTargets() {

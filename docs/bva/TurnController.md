@@ -113,7 +113,7 @@ passes it to `updateText` before starting the first turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :x: |
+| CTRL-01 | English bundle; `game.getCurrentPlayer()` is Ana | In order: `setOnRevealHand`, `setOnDraw`, `setOnReinsert`, `setOnPlayCard`, `setOnTargetChosen`, `updateText` with the English bundle, `showTurn("Ana")` | :white_check_mark: |
 | CTRL-02 | Chinese bundle (the language chosen at setup); `game.getCurrentPlayer()` is Ana | `updateText` with the Chinese bundle | :white_check_mark: |
 
 ### Method under test: `handleRevealHand()` (via `setOnRevealHand`)
@@ -221,7 +221,7 @@ can pick one. The cases choose the first and the last other player.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| STEAL-01 | Remaining players Ana, Ben, Cy; Ana is the current player; selected `[TACOCAT, TACOCAT]`; chosen target `"Cy"`, who holds `[ATTACK, SKIP, DEFUSE]` | `showStealPrompt("Cy", 3)` | :x: |
+| STEAL-01 | Remaining players Ana, Ben, Cy; Ana is the current player; selected `[TACOCAT, TACOCAT]`; chosen target `"Cy"`, who holds `[ATTACK, SKIP, DEFUSE]` | `showStealPrompt("Cy", 3)` | :white_check_mark: |
 | STEAL-02 | As STEAL-01, but the chosen target is `"Ben"`, who holds `[SKIP]` | `showStealPrompt("Ben", 1)` | :x: |
 
 ### Method under test: `handleStealChosen()` (via `setOnStealChosen`)
