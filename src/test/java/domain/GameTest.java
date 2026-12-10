@@ -1708,6 +1708,69 @@ class GameTest {
         EasyMock.verify(deck);
     }
 
+    @Test
+    void playFlipDoesNotSwapWhenDrawPileHasOneCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithoutSwap(1);
+
+        game.playFlip();
+
+        assertEquals(0, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipDoesNotSwapWhenDrawPileIsEmpty() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithoutSwap(0);
+
+        game.playFlip();
+
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipSwapsWhenDrawPileHasThreeCards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.FLIP);
+        stubFlipWithSwap(3);
+
+        game.playFlip();
+
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipSwapsWhenDrawPileIsFull() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.FLIP);
+        stubFlipWithSwap(56);
+
+        game.playFlip();
+
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipDiscardsOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        a.addToHand(CardType.FLIP);
+        stubFlipWithSwap(2);
+
+        game.playFlip();
+
+        assertEquals(1, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
