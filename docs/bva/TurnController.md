@@ -193,6 +193,48 @@ text" and "Chinese text" mean the value of `turn.play.invalid` in
 | PLAY-10 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns true; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([DEFUSE])`, `showReceivedCard(DEFUSE)` | :white_check_mark: |
 | PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :white_check_mark: |
 
+### Method under test: `handlePlayCard()` for Favor and cat pairs (via `setOnPlayCard`)
+
+Favor and a cat pair need another player to take a card from. The targets are
+the other remaining players who have at least one card (`availableTargets()`), 
+in turn order. The current player is never
+a target, even with cards in hand. An eliminated player is never a target either. When there is no
+target, the player is told and the cards stay in the han,
+otherwise the target prompt is shown and no `Game` play method is called yet.
+"English text" and "Chinese text" mean the value of `turn.target.none` in
+`message.properties` and `message_zh.properties`.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| TARGET-01 | Remaining players Ana, Ben, Cy; Ana is the current player and holds `[TACOCAT, TACOCAT]`; Ben holds `[SKIP]`, Cy holds `[ATTACK]`; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben", "Cy"])`; Ana is not a target | :x: |
+| TARGET-02 | As TARGET-01, but Ben holds no cards | `showTargetPrompt(["Cy"])`; Ben is not a target | :x: |
+| TARGET-03 | Remaining players Ana, Ben, Cy; Ana is the current player; Ben and Cy hold no cards; selected `[TACOCAT, TACOCAT]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; `showTargetPrompt` and `showHand` not called, so the cards stay in the hand | :x: |
+| TARGET-04 | Chinese bundle; otherwise as TARGET-03 | `showError(Chinese text)` | :x: |
+| TARGET-05 | Remaining players Ana and Ben; Ana is the current player; Ben holds `[SKIP]`; selected `[FAVOR]` | In order: `getSelectedCards()`, `clearError()`, `showTargetPrompt(["Ben"])` | :x: |
+
+### Method under test: `handleTargetChosen()` for a cat pair (via `setOnTargetChosen`)
+
+Called when the current player chooses a target. The target is found by name
+among the remaining players (`chosenTarget()`); names are unique, checked at
+setup. For a cat pair, the target's cards are shown face down so the player
+can pick one. The cases choose the first and the last other player.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| STEAL-01 | Remaining players Ana, Ben, Cy; Ana is the current player; selected `[TACOCAT, TACOCAT]`; chosen target `"Cy"`, who holds `[ATTACK, SKIP, DEFUSE]` | `showStealPrompt("Cy", 3)` | :x: |
+| STEAL-02 | As STEAL-01, but the chosen target is `"Ben"`, who holds `[SKIP]` | `showStealPrompt("Ben", 1)` | :x: |
+
+### Method under test: `handleStealChosen()` (via `setOnStealChosen`)
+
+Called when the player picks a face-down card. `Game` chooses the card taken
+with its `Random`, so the face-down card picked is only a display (design
+Section 6.1). The updated hand is shown first and then the received card, 
+since showing the hand hides an earlier received card.
+
+| ID | State of the system | Expected output | Implemented? |
+|----|---------------------|-----------------|--------------|
+| STEAL-03 | Remaining players Ana and Ben; Ana is the current player; selected `[BEARD_CAT, BEARD_CAT]`; chosen target `"Ben"`; `playCatPair(BEARD_CAT, Ben)` returns `SKIP`; Ana holds `[SKIP]` afterwards | In order: `game.playCatPair(BEARD_CAT, Ben)`, `showHand([SKIP])`, `showReceivedCard(SKIP)` | :x: |
+
 ### Method under test: `showCurrentPlayersTurn()` (via the constructor and the handlers)
 
 Every new turn starts through this method: the constructor, `handleDraw`,
