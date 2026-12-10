@@ -191,7 +191,7 @@ text" and "Chinese text" mean the value of `turn.play.invalid` in
 | PLAY-08 | Ana is the current player; selected `[FLIP]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playFlip()`, `showHand([DEFUSE])` | :white_check_mark: |
 | PLAY-09 | Ana is the current player; selected `[SEE_THE_FUTURE]`; `playSeeTheFuture()` returns `[ATTACK, SKIP, DEFUSE]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playSeeTheFuture()`, `showHand([DEFUSE])`, `showFuture([ATTACK, SKIP, DEFUSE])` | :white_check_mark: |
 | PLAY-10 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns true; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([DEFUSE])`, `showReceivedCard(DEFUSE)` | :white_check_mark: |
-| PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :x: |
+| PLAY-11 | Ana is the current player; selected `[DUMPSTER_DIVE]`; `playDumpsterDive()` returns false; Ana holds `[TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playDumpsterDive()`, `showHand([TACOCAT])`; `showReceivedCard` not called | :white_check_mark: |
 
 ## Integration with the real domain classes
 

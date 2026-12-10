@@ -86,9 +86,11 @@ public class TurnController {
             view.showHand(game.getCurrentPlayer().getHand());
             view.showFuture(future);
         } else if (selected.get(0) == CardType.DUMPSTER_DIVE) {
-            game.playDumpsterDive();
+            boolean tookDefuse = game.playDumpsterDive();
             view.showHand(game.getCurrentPlayer().getHand());
-            view.showReceivedCard(CardType.DEFUSE);
+            if (tookDefuse) {
+                view.showReceivedCard(CardType.DEFUSE);
+            }
         }
     }
 
