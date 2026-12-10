@@ -132,7 +132,7 @@ public class TurnController {
     private void showCurrentPlayersTurn() {
         view.showTurn(game.getCurrentPlayer().getName());
         int turnsOwed = game.getTurnsOwed();
-        if (turnsOwed > 0) {
+        if (turnsOwed > 1) {
             view.showTurnsRemaining(turnsOwed);
         }
     }
