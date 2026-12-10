@@ -78,6 +78,9 @@ public class TurnController {
         } else if (selected.get(0) == CardType.CONCEAL) {
             game.playConceal();
             view.showHand(game.getCurrentPlayer().getHand());
+        } else if (selected.get(0) == CardType.FLIP) {
+            game.playFlip();
+            view.showHand(game.getCurrentPlayer().getHand());
         }
     }
 
