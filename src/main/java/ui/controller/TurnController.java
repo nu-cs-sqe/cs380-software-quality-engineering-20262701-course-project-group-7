@@ -15,6 +15,7 @@ public class TurnController {
 
     private static final String INVALID_POSITION_KEY = "turn.position.invalid";
     private static final String CANNOT_PLAY_KEY = "turn.play.invalid";
+    private static final String NO_TARGET_KEY = "turn.target.none";
     private static final Set<CardType> SINGLE_PLAY_CARDS = EnumSet.of(
             CardType.ATTACK, CardType.SKIP, CardType.FAVOR, CardType.SHUFFLE,
             CardType.SEE_THE_FUTURE, CardType.CONCEAL, CardType.FLIP, CardType.DUMPSTER_DIVE);
@@ -28,12 +29,14 @@ public class TurnController {
     private final Game game;
     private final String invalidPositionMessage;
     private final String cannotPlayMessage;
+    private final String noTargetMessage;
 
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
         this.view = view;
         this.game = game;
         invalidPositionMessage = bundle.getString(INVALID_POSITION_KEY);
         cannotPlayMessage = bundle.getString(CANNOT_PLAY_KEY);
+        noTargetMessage = bundle.getString(NO_TARGET_KEY);
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
@@ -93,11 +96,16 @@ public class TurnController {
                 view.showReceivedCard(CardType.DEFUSE);
             }
         } else if (PAIR_CARDS.contains(selected.get(0))) {
-            List<String> targetNames = new ArrayList<>();
-            for (Player target : availableTargets()) {
-                targetNames.add(target.getName());
+            List<Player> targets = availableTargets();
+            if (targets.isEmpty()) {
+                view.showError(noTargetMessage);
+            } else {
+                List<String> targetNames = new ArrayList<>();
+                for (Player target : targets) {
+                    targetNames.add(target.getName());
+                }
+                view.showTargetPrompt(targetNames);
             }
-            view.showTargetPrompt(targetNames);
         }
     }
 
