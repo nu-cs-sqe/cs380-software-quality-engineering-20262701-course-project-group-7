@@ -16,6 +16,8 @@ import ui.view.GameSetupView;
 public class GameSetupController {
 
     private static final String BUNDLE_NAME = "message";
+    private static final ResourceBundle.Control NO_FALLBACK =
+            ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_PROPERTIES);
     private static final String BLANK_NAME_KEY = "setup.name.blank";
     private static final String DUPLICATE_NAME_KEY = "setup.name.duplicate";
     private static final String SETUP_FAILED_KEY = "setup.error.failed";
@@ -34,8 +36,21 @@ public class GameSetupController {
         view.setOnPlayerCountSelected(this::handlePlayerCountSelected);
         view.setOnStart(this::handleStart);
         view.setOnBegin(this::handleBegin);
+        view.showLocales(supportedLocales());
         bundle = ResourceBundle.getBundle(BUNDLE_NAME, Locale.ENGLISH);
         view.updateText(bundle);
+    }
+
+    private static List<Locale> supportedLocales() {
+        List<Locale> locales = new ArrayList<>(List.of(Locale.ENGLISH));
+        for (String code : Locale.getISOLanguages()) {
+            Locale locale = Locale.forLanguageTag(code);
+            ResourceBundle found = ResourceBundle.getBundle(BUNDLE_NAME, locale, NO_FALLBACK);
+            if (found.getLocale().equals(locale)) {
+                locales.add(locale);
+            }
+        }
+        return locales;
     }
 
     public static boolean hasBlankName(List<String> names) {
