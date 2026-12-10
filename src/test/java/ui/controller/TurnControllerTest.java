@@ -1185,6 +1185,8 @@ class TurnControllerTest {
         view.setOnStealChosen(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards())
+                .andReturn(List.of(CardType.TACOCAT, CardType.TACOCAT));
         EasyMock.expect(view.getChosenTarget()).andReturn("Cy");
         view.showStealPrompt("Cy", 3);
         EasyMock.replay(view, game);
@@ -1219,6 +1221,8 @@ class TurnControllerTest {
         view.setOnStealChosen(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards())
+                .andReturn(List.of(CardType.TACOCAT, CardType.TACOCAT));
         EasyMock.expect(view.getChosenTarget()).andReturn("Ben");
         view.showStealPrompt("Ben", 1);
         EasyMock.replay(view, game);
@@ -1260,6 +1264,37 @@ class TurnControllerTest {
         new TurnController(view, game, ENGLISH);
 
         stealHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // FAVOR-01
+    @Test
+    void chooseTargetForFavorAsksToPassDeviceToTarget() {
+        Player ana = new Player("Ana");
+        Player ben = new Player("Ben");
+        ben.addToHand(CardType.SKIP);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getRemainingPlayers()).andReturn(List.of(ana, ben));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
+        Capture<Runnable> targetHandler = EasyMock.newCapture();
+        view.setOnTargetChosen(EasyMock.capture(targetHandler));
+        view.setOnStealChosen(EasyMock.anyObject());
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.FAVOR));
+        EasyMock.expect(view.getChosenTarget()).andReturn("Ben");
+        view.showPassToTargetPrompt("Ben");
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        targetHandler.getValue().run();
 
         EasyMock.verify(view, game);
     }

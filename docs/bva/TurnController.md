@@ -248,7 +248,7 @@ Favor does not end the turn.
 
 | ID | State of the system | Expected output | Implemented? |
 |----|---------------------|-----------------|--------------|
-| FAVOR-01 | Remaining players Ana and Ben; Ana is the current player; selected `[FAVOR]`; chosen target `"Ben"` | In order: `getSelectedCards()`, `getChosenTarget()`, `showPassToTargetPrompt("Ben")`; `showStealPrompt` not called | :x: |
+| FAVOR-01 | Remaining players Ana and Ben; Ana is the current player; selected `[FAVOR]`; chosen target `"Ben"` | In order: `getSelectedCards()`, `getChosenTarget()`, `showPassToTargetPrompt("Ben")`; `showStealPrompt` not called | :white_check_mark: |
 | FAVOR-02 | Remaining players Ana and Ben; chosen target `"Ben"`, who holds `[SKIP, DEFUSE]`; Ben confirms he has the device | `showGivePrompt("Ben", [SKIP, DEFUSE])` | :x: |
 | FAVOR-03 | Remaining players Ana and Ben; Ana is the current player; chosen target `"Ben"`; Ben gives `SKIP` | In order: `game.playFavor(Ben, SKIP)`, `showPassBackPrompt("Ana")` | :x: |
 | FAVOR-04 | Ana is the current player and holds `[ATTACK, SKIP]` after the play; the given card is `SKIP`; Ana confirms she has the device back | In order: `showHand([ATTACK, SKIP])`, `showReceivedCard(SKIP)` | :x: |

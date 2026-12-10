@@ -112,8 +112,13 @@ public class TurnController {
     }
 
     private void handleTargetChosen() {
+        CardType played = view.getSelectedCards().get(0);
         Player target = chosenTarget();
-        view.showStealPrompt(target.getName(), target.getHandSize());
+        if (played == CardType.FAVOR) {
+            view.showPassToTargetPrompt(target.getName());
+        } else {
+            view.showStealPrompt(target.getName(), target.getHandSize());
+        }
     }
 
     private void handleStealChosen() {
