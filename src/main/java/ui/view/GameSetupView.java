@@ -71,6 +71,11 @@ public class GameSetupView {
         return root;
     }
 
+    public void showLocales(List<Locale> locales) {
+        languageBox.getItems().setAll(locales);
+        languageBox.setValue(locales.get(0));
+    }
+
     public void setOnLocaleChanged(Consumer<Locale> handler) {
         languageBox.setOnAction(event -> handler.accept(languageBox.getValue()));
     }
@@ -142,8 +147,6 @@ public class GameSetupView {
     }
 
     private HBox createLanguageRow() {
-        languageBox.getItems().addAll(Locale.ENGLISH, Locale.CHINESE);
-        languageBox.setValue(Locale.ENGLISH);
         languageBox.setConverter(new LocaleNameConverter());
         return new HBox(SPACING, languageLabel, languageBox);
     }
