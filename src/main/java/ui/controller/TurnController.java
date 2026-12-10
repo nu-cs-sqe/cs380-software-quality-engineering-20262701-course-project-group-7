@@ -66,6 +66,9 @@ public class TurnController {
         } else if (selected.get(0) == CardType.SHUFFLE) {
             game.playShuffle();
             view.showHand(game.getCurrentPlayer().getHand());
+        } else if (selected.containsAll(WIN_PAIR)) {
+            game.playWinPair();
+            view.showWinner(game.getWinner().getName());
         }
     }
 

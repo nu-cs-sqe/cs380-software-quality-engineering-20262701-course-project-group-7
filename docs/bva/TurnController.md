@@ -184,7 +184,7 @@ text" and "Chinese text" mean the value of `turn.play.invalid` in
 | PLAY-01 | Selected `[DEFUSE]` | In order: `getSelectedCards()`, `clearError()`, `showError(English text)`; no `Game` play method and `showHand` not called, so the cards stay in the hand | :white_check_mark: |
 | PLAY-02 | Chinese bundle; selected `[DEFUSE]` | `showError(Chinese text)` | :white_check_mark: |
 | PLAY-03 | Ana is the current player; selected `[SHUFFLE]`; Ana holds `[DEFUSE, TACOCAT]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playShuffle()`, `showHand([DEFUSE, TACOCAT])` | :white_check_mark: |
-| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]`; `getWinner()` is Ana afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playWinPair()`, `showWinner("Ana")` | :x: |
+| PLAY-04 | Selected `[DR_YIJI, UNCLE_BOB]`; `getWinner()` is Ana afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playWinPair()`, `showWinner("Ana")` | :white_check_mark: |
 | PLAY-05 | Ana is the current player; selected `[SKIP]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playSkip()`, `showTurn("Ben")` | :x: |
 | PLAY-06 | Ana is the current player; selected `[ATTACK]`; Ben is the current player afterwards | In order: `getSelectedCards()`, `clearError()`, `game.playAttack()`, `showTurn("Ben")` | :x: |
 | PLAY-07 | Ana is the current player; selected `[CONCEAL]`; Ana holds `[DEFUSE]` after the play | In order: `getSelectedCards()`, `clearError()`, `game.playConceal()`, `showHand([DEFUSE])` | :x: |

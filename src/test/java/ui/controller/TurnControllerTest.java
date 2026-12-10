@@ -695,9 +695,12 @@ class TurnControllerTest {
 
     // PLAY-04
     @Test
-    void playSelectionNotPlayedYetDoesNothing() {
+    void playWinPairShowsWinner() {
+        Player ana = new Player("Ana");
         Game game = EasyMock.createStrictMock(Game.class);
-        EasyMock.expect(game.getCurrentPlayer()).andReturn(new Player("Ana"));
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        game.playWinPair();
+        EasyMock.expect(game.getWinner()).andReturn(ana);
         TurnView view = EasyMock.createStrictMock(TurnView.class);
         view.setOnRevealHand(EasyMock.anyObject());
         view.setOnDraw(EasyMock.anyObject());
@@ -709,6 +712,7 @@ class TurnControllerTest {
         EasyMock.expect(view.getSelectedCards())
                 .andReturn(List.of(CardType.DR_YIJI, CardType.UNCLE_BOB));
         view.clearError();
+        view.showWinner("Ana");
         EasyMock.replay(view, game);
         new TurnController(view, game, ENGLISH);
 
