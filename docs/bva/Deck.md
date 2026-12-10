@@ -250,3 +250,33 @@ Positions are valid indices; `to` is the final index after removal.
 | TC2 | Deck `[ATTACK, SKIP, FAVOR]`, move 0 to 2. | Draw order is `[SKIP, FAVOR, ATTACK]`; size unchanged. | y |
 | TC3 | Deck `[ATTACK, SKIP, FAVOR]`, move 2 to 1. | Draw order is `[ATTACK, FAVOR, SKIP]`; size unchanged. | y |
 | TC4 | Deck `[ATTACK, SKIP, FAVOR]`, move 1 to 0. | Draw order is `[SKIP, ATTACK, FAVOR]`; size unchanged. | y |
+
+## Method 10: `public List<CardType> peekTop(int count)`
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | `count`, deck contents | Top `count` cards, top first (fewer if the deck is smaller); deck unchanged |
+| Step 2 | `count`: Count. Deck: Collection (sequenceable). (count, deck size): Pair of Variables. Returned list: Subset of the collection | Collection |
+| Step 3 | Count: 0, 1, >1, max, one larger than deck size. Deck size: 0, 1, >1, max. Subset: empty, exactly one element, all but one element, same as the original. Contents: duplicate elements. Elements: first element, last element. Pair: count and deck size simultaneously smallest; count and deck size simultaneously largest. Changing the contents: appending a single element to the returned list | Size: 0, 1, >1, max. Elements: first element, last element. `UnsupportedOperationException` |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Deck empty, `peekTop(0)` | Empty list | y |
+| TC2 | Deck empty, `peekTop(1)` | Empty list | y |
+| TC3 | Deck `[ATTACK]`, `peekTop(1)` | `[ATTACK]` | y |
+| TC4 | Deck `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, ATTACK]`, `peekTop(0)` | Empty list | y |
+| TC5 | Same deck, `peekTop(1)` | `[ATTACK]` | y |
+| TC6 | Same deck, `peekTop(3)` | `[ATTACK, SKIP, DEFUSE]` | y |
+| TC7 | Same deck, `peekTop(4)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN]` | y |
+| TC8 | Same deck, `peekTop(5)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, ATTACK]` | y |
+| TC9 | Same deck, `peekTop(6)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, ATTACK]` | y |
+| TC10 | Full deck (max size), `peekTop(56)` | List of 56 cards, same order as the deck | y |
+| TC11 | Deck `[SKIP, SKIP, ATTACK]`, `peekTop(2)` | `[SKIP, SKIP]` | y |
+| TC12 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(2)`, then `add(SKIP)` on the returned list | `UnsupportedOperationException`; deck unchanged | y |
+| TC13 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(2)` taken, then `draw()` is called | Snapshot is still `[ATTACK, SKIP]`; `draw()` returns `ATTACK` | y |
+| TC14 | Deck `[ATTACK, SKIP, DEFUSE]`, `peekTop(3)` | Deck size is still 3; `draw()` returns `ATTACK` | y |

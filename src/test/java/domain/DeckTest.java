@@ -3,6 +3,7 @@ package domain;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.List;
 import java.util.Random;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.BeforeEach;
@@ -1049,6 +1050,117 @@ public class DeckTest {
         assertDrawOrder(deck, CardType.SKIP, CardType.ATTACK, CardType.FAVOR);
     }
 
+    // Method 10 (peekTop), TC1
+    @Test
+    void peekTopOfEmptyDeckWithZeroReturnsEmptyList() {
+        assertEquals(List.of(), deckOf().peekTop(0));
+    }
+
+    // Method 10 (peekTop), TC2
+    @Test
+    void peekTopOfEmptyDeckWithOneReturnsEmptyList() {
+        assertEquals(List.of(), deckOf().peekTop(1));
+    }
+
+    // Method 10 (peekTop), TC3
+    @Test
+    void peekTopOfSingleCardDeckReturnsThatCard() {
+        assertEquals(List.of(CardType.ATTACK), deckOf(CardType.ATTACK).peekTop(1));
+    }
+
+    // Method 10 (peekTop), TC4
+    @Test
+    void peekTopZeroOnFiveCardDeckReturnsEmptyList() {
+        assertEquals(List.of(), fiveCardDeck().peekTop(0));
+    }
+
+    // Method 10 (peekTop), TC5
+    @Test
+    void peekTopOneReturnsOnlyTopCard() {
+        assertEquals(List.of(CardType.ATTACK), fiveCardDeck().peekTop(1));
+    }
+
+    // Method 10 (peekTop), TC6
+    @Test
+    void peekTopThreeReturnsTopThreeCardsTopFirst() {
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE),
+                fiveCardDeck().peekTop(3));
+    }
+
+    // Method 10 (peekTop), TC7 (all but one)
+    @Test
+    void peekTopFourReturnsAllButBottomCard() {
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE,
+                CardType.EXPLODING_KITTEN), fiveCardDeck().peekTop(4));
+    }
+
+    // Method 10 (peekTop), TC8 (same as the original)
+    @Test
+    void peekTopEqualToDeckSizeReturnsWholeDeck() {
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE,
+                CardType.EXPLODING_KITTEN, CardType.ATTACK), fiveCardDeck().peekTop(5));
+    }
+
+    // Method 10 (peekTop), TC9 (one larger than the deck)
+    @Test
+    void peekTopLargerThanDeckReturnsWholeDeck() {
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE,
+                CardType.EXPLODING_KITTEN, CardType.ATTACK), fiveCardDeck().peekTop(6));
+    }
+
+    // Method 10 (peekTop), TC10 (maximum size)
+    @Test
+    void peekTopOfFullDeckReturnsAllCardsInDrawOrder() {
+        Deck deck = Deck.createStandardDeck(new Random(0));
+
+        final List<CardType> top = deck.peekTop(56);
+
+        assertEquals(56, top.size());
+        for (CardType expected : top) {
+            assertEquals(expected, deck.draw());
+        }
+    }
+
+    // Method 10 (peekTop), TC11 (duplicates)
+    @Test
+    void peekTopKeepsDuplicateCards() {
+        assertEquals(List.of(CardType.SKIP, CardType.SKIP),
+                deckOf(CardType.SKIP, CardType.SKIP, CardType.ATTACK).peekTop(2));
+    }
+
+    // Method 10 (peekTop), TC12
+    @Test
+    void peekTopReturnsUnmodifiableList() {
+        Deck deck = deckOf(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> deck.peekTop(2).add(CardType.SKIP));
+        assertEquals(3, deck.size());
+    }
+
+    // Method 10 (peekTop), TC13: snapshot is independent of later draws
+    @Test
+    void peekTopSnapshotIsNotAffectedByLaterDraw() {
+        Deck deck = deckOf(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        final List<CardType> snapshot = deck.peekTop(2);
+
+        CardType drawn = deck.draw();
+
+        assertEquals(List.of(CardType.ATTACK, CardType.SKIP), snapshot);
+        assertEquals(CardType.ATTACK, drawn);
+    }
+
+    // Method 10 (peekTop), TC14: peeking does not remove cards
+    @Test
+    void peekTopDoesNotRemoveCards() {
+        Deck deck = deckOf(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+
+        deck.peekTop(3);
+
+        assertEquals(3, deck.size());
+        assertEquals(CardType.ATTACK, deck.draw());
+    }
+
     private void assertDrawOrder(Deck deck, CardType... expected) {
         for (CardType card : expected) {
             assertEquals(card, deck.draw());
@@ -1068,5 +1180,18 @@ public class DeckTest {
     private Deck createStandardDeck() {
         EasyMock.replay(mockRandom);
         return Deck.createStandardDeck(mockRandom);
+    }
+
+    private Deck deckOf(CardType... topFirst) {
+        Deck deck = new Deck(new Random(0));
+        for (int i = 0; i < topFirst.length; i++) {
+            deck.insertAt(topFirst[i], i);
+        }
+        return deck;
+    }
+
+    private Deck fiveCardDeck() {
+        return deckOf(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE,
+                CardType.EXPLODING_KITTEN, CardType.ATTACK);
     }
 }

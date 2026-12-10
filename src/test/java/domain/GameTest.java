@@ -1647,6 +1647,130 @@ class GameTest {
         assertSame(a, game.getCurrentPlayer());
     }
 
+    @Test
+    void playSeeTheFutureReturnsTopCardsFromDeck() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.SEE_THE_FUTURE);
+        final List<CardType> top = List.of(CardType.ATTACK, CardType.SKIP, CardType.DEFUSE);
+        stubPeekTop(top);
+
+        assertEquals(top, game.playSeeTheFuture());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playSeeTheFutureMovesCardFromHandToDiscardPile() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        game.playSeeTheFuture();
+
+        assertEquals(0, a.countInHand(CardType.SEE_THE_FUTURE));
+        assertEquals(List.of(CardType.SEE_THE_FUTURE), game.getDiscardedCards());
+    }
+
+    @Test
+    void playSeeTheFutureDiscardsOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        a.addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        game.playSeeTheFuture();
+
+        assertEquals(1, a.countInHand(CardType.SEE_THE_FUTURE));
+        assertEquals(List.of(CardType.SEE_THE_FUTURE), game.getDiscardedCards());
+    }
+
+    @Test
+    void playSeeTheFutureReturnsEmptyListWhenDeckHasNoCards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.SEE_THE_FUTURE);
+        stubPeekTop(List.of());
+
+        assertEquals(List.of(), game.playSeeTheFuture());
+    }
+
+    @Test
+    void playFlipSwapsTopTwoCardsWhenDrawPileHasTwoCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithSwap(2);
+
+        game.playFlip();
+
+        assertEquals(0, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipDoesNotSwapWhenDrawPileHasOneCard() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithoutSwap(1);
+
+        game.playFlip();
+
+        assertEquals(0, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipDoesNotSwapWhenDrawPileIsEmpty() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        stubFlipWithoutSwap(0);
+
+        game.playFlip();
+
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipSwapsWhenDrawPileHasThreeCards() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.FLIP);
+        stubFlipWithSwap(3);
+
+        game.playFlip();
+
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipSwapsWhenDrawPileIsFull() {
+        Game game = setUpGameWithMockDeck(2);
+        game.getCurrentPlayer().addToHand(CardType.FLIP);
+        stubFlipWithSwap(56);
+
+        game.playFlip();
+
+        EasyMock.verify(deck);
+    }
+
+    @Test
+    void playFlipDiscardsOnlyOneOfDuplicateCards() {
+        Game game = setUpGameWithMockDeck(2);
+        Player a = game.getCurrentPlayer();
+        a.addToHand(CardType.FLIP);
+        a.addToHand(CardType.FLIP);
+        stubFlipWithSwap(2);
+
+        game.playFlip();
+
+        assertEquals(1, a.countInHand(CardType.FLIP));
+        assertEquals(List.of(CardType.FLIP), game.getDiscardedCards());
+    }
+
     private void setHand(Player player, CardType... cards) {
         player.discardHand();
         for (CardType card : cards) {
@@ -1760,6 +1884,25 @@ class GameTest {
 
     private void stubDeckSize(int size) {
         EasyMock.reset(deck);
+        EasyMock.expect(deck.size()).andReturn(size);
+        EasyMock.replay(deck);
+    }
+
+    private void stubPeekTop(List<CardType> cards) {
+        EasyMock.reset(deck);
+        EasyMock.expect(deck.peekTop(3)).andReturn(cards);
+        EasyMock.replay(deck);
+    }
+
+    private void stubFlipWithSwap(int size) {
+        EasyMock.resetToStrict(deck);
+        EasyMock.expect(deck.size()).andReturn(size);
+        deck.moveCard(0, 1);
+        EasyMock.replay(deck);
+    }
+
+    private void stubFlipWithoutSwap(int size) {
+        EasyMock.resetToStrict(deck);
         EasyMock.expect(deck.size()).andReturn(size);
         EasyMock.replay(deck);
     }

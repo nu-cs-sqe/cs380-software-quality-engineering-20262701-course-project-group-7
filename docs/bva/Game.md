@@ -593,3 +593,45 @@ and the same player continues without drawing or revealing a card.
 | TC3 | Draw pile is `[SKIP, FAVOR]`. | Draw order becomes `[FAVOR, SKIP]`. | y |
 | TC4 | Draw pile is `[SKIP, FAVOR, FLIP, ATTACK]`. | Draw order becomes `[FAVOR, FLIP, ATTACK, SKIP]`. | y |
 | TC5 | White-box case: strict mock deck reports size 1. | Read the size; do not call `moveCard(0, 0)`. | y |
+
+## Method 24: `public List<CardType> playSeeTheFuture()`
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, discard pile | Top cards of the draw pile; updated hand and discard pile |
+| Step 2 | Hand: Collection. Discard pile: Collection. Returned list: Collection | Collection |
+| Step 3 | Hand contents: one SEE_THE_FUTURE, duplicate SEE_THE_FUTURE. Discard pile size: 0, 1. Returned list size: 0, >1 | Size: 0, >1. Discard pile size: 1 |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Hand has one SEE_THE_FUTURE, `deck.peekTop(3)` returns `[A, B, C]` | Returns `[A, B, C]`; `peekTop(3)` called once | y |
+| TC2 | Hand has one SEE_THE_FUTURE, discard pile empty | SEE_THE_FUTURE removed from hand; discard pile `[SEE_THE_FUTURE]` | y |
+| TC3 | Hand has two SEE_THE_FUTURE | One removed from hand, one remains; discard pile has one SEE_THE_FUTURE | y |
+| TC4 | `deck.peekTop(3)` returns `[]` | Returns empty list | y |
+
+## Method 25: `public void playFlip()`
+
+### Step 1-3 Results
+
+| Step | Input | Output |
+|------|-------|--------|
+| Step 1 | Current player's hand, draw pile size, deck, discard pile | Updated hand and discard pile; deck top two cards swapped when the draw pile has at least 2 cards |
+| Step 2 | Hand: Collection. Draw pile size: Count. Discard pile: Collection. (draw pile size, 2): Interval boundary | Collection. Cases (swap, no swap) |
+| Step 3 | Hand contents: one FLIP, duplicate FLIP. Draw pile size: 0, 1, 2, >2 (3), max (56). Discard pile size: 0, 1 | Discard pile size: 1. `moveCard(0, 1)` called, `moveCard` not called |
+
+### Step 4:
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|------------------|-----------------|--------------|
+| TC1 | Hand has one FLIP, draw pile size 2 (at the boundary) | `moveCard(0, 1)` called once; FLIP removed from hand; discard pile `[FLIP]` | y |
+| TC2 | Hand has one FLIP, draw pile size 1 (one below the boundary) | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | y |
+| TC3 | Hand has one FLIP, draw pile size 0 | `moveCard` not called; FLIP removed from hand; discard pile `[FLIP]` | y |
+| TC4 | Hand has one FLIP, draw pile size 3 (>2) | `moveCard(0, 1)` called once | y |
+| TC5 | Hand has one FLIP, draw pile at max size (56) | `moveCard(0, 1)` called once | y |
+| TC6 | Hand has two FLIP, draw pile size 2 | One FLIP removed, one remains; discard pile has one FLIP | y |
