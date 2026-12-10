@@ -5,8 +5,10 @@ import domain.DrawResult;
 import domain.Game;
 import domain.Player;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 import ui.view.TurnView;
@@ -30,6 +32,7 @@ public class TurnController {
     private final String invalidPositionMessage;
     private final String cannotPlayMessage;
     private final String noTargetMessage;
+    private final Map<CardType, Runnable> cardPlays;
 
     public TurnController(TurnView view, Game game, ResourceBundle bundle) {
         this.view = view;
@@ -37,6 +40,7 @@ public class TurnController {
         invalidPositionMessage = bundle.getString(INVALID_POSITION_KEY);
         cannotPlayMessage = bundle.getString(CANNOT_PLAY_KEY);
         noTargetMessage = bundle.getString(NO_TARGET_KEY);
+        cardPlays = createCardPlays();
         view.setOnRevealHand(this::handleRevealHand);
         view.setOnDraw(this::handleDraw);
         view.setOnReinsert(this::handleReinsert);
@@ -70,48 +74,90 @@ public class TurnController {
     private void handlePlayCard() {
         List<CardType> selected = view.getSelectedCards();
         view.clearError();
-        if (!isPlayable(selected)) {
-            view.showError(cannotPlayMessage);
-        } else if (selected.get(0) == CardType.SHUFFLE) {
-            game.playShuffle();
-            view.showHand(game.getCurrentPlayer().getHand());
-        } else if (selected.containsAll(WIN_PAIR)) {
-            game.playWinPair();
-            view.showWinner(game.getWinner().getName());
-        } else if (selected.get(0) == CardType.SKIP) {
-            game.playSkip();
-            showCurrentPlayersTurn();
-        } else if (selected.get(0) == CardType.ATTACK) {
-            game.playAttack();
-            showCurrentPlayersTurn();
-        } else if (selected.get(0) == CardType.CONCEAL) {
-            game.playConceal();
-            view.showHand(game.getCurrentPlayer().getHand());
-        } else if (selected.get(0) == CardType.FLIP) {
-            game.playFlip();
-            view.showHand(game.getCurrentPlayer().getHand());
-        } else if (selected.get(0) == CardType.SEE_THE_FUTURE) {
-            List<CardType> future = game.playSeeTheFuture();
-            view.showHand(game.getCurrentPlayer().getHand());
-            view.showFuture(future);
-        } else if (selected.get(0) == CardType.DUMPSTER_DIVE) {
-            boolean tookDefuse = game.playDumpsterDive();
-            view.showHand(game.getCurrentPlayer().getHand());
-            if (tookDefuse) {
-                view.showReceivedCard(CardType.DEFUSE);
-            }
+        if (isPlayable(selected)) {
+            cardPlays.get(selected.get(0)).run();
         } else {
-            List<Player> targets = availableTargets();
-            if (targets.isEmpty()) {
-                view.showError(noTargetMessage);
-            } else {
-                List<String> targetNames = new ArrayList<>();
-                for (Player target : targets) {
-                    targetNames.add(target.getName());
-                }
-                view.showTargetPrompt(targetNames);
-            }
+            view.showError(cannotPlayMessage);
         }
+    }
+
+    private Map<CardType, Runnable> createCardPlays() {
+        Map<CardType, Runnable> plays = new EnumMap<>(CardType.class);
+        plays.put(CardType.SHUFFLE, this::playShuffle);
+        plays.put(CardType.DR_YIJI, this::playWinPair);
+        plays.put(CardType.UNCLE_BOB, this::playWinPair);
+        plays.put(CardType.SKIP, this::playSkip);
+        plays.put(CardType.ATTACK, this::playAttack);
+        plays.put(CardType.CONCEAL, this::playConceal);
+        plays.put(CardType.FLIP, this::playFlip);
+        plays.put(CardType.SEE_THE_FUTURE, this::playSeeTheFuture);
+        plays.put(CardType.DUMPSTER_DIVE, this::playDumpsterDive);
+        plays.put(CardType.FAVOR, this::promptForTarget);
+        for (CardType cat : PAIR_CARDS) {
+            plays.put(cat, this::promptForTarget);
+        }
+        return plays;
+    }
+
+    private void playShuffle() {
+        game.playShuffle();
+        showCurrentHand();
+    }
+
+    private void playWinPair() {
+        game.playWinPair();
+        view.showWinner(game.getWinner().getName());
+    }
+
+    private void playSkip() {
+        game.playSkip();
+        showCurrentPlayersTurn();
+    }
+
+    private void playAttack() {
+        game.playAttack();
+        showCurrentPlayersTurn();
+    }
+
+    private void playConceal() {
+        game.playConceal();
+        showCurrentHand();
+    }
+
+    private void playFlip() {
+        game.playFlip();
+        showCurrentHand();
+    }
+
+    private void playSeeTheFuture() {
+        List<CardType> future = game.playSeeTheFuture();
+        showCurrentHand();
+        view.showFuture(future);
+    }
+
+    private void playDumpsterDive() {
+        boolean tookDefuse = game.playDumpsterDive();
+        showCurrentHand();
+        if (tookDefuse) {
+            view.showReceivedCard(CardType.DEFUSE);
+        }
+    }
+
+    private void promptForTarget() {
+        List<Player> targets = availableTargets();
+        if (targets.isEmpty()) {
+            view.showError(noTargetMessage);
+        } else {
+            view.showTargetPrompt(namesOf(targets));
+        }
+    }
+
+    private static List<String> namesOf(List<Player> players) {
+        List<String> names = new ArrayList<>();
+        for (Player player : players) {
+            names.add(player.getName());
+        }
+        return names;
     }
 
     private void handleTargetChosen() {
@@ -136,14 +182,14 @@ public class TurnController {
 
     private void handlePassedBack() {
         CardType given = view.getGivenCard();
-        view.showHand(game.getCurrentPlayer().getHand());
+        showCurrentHand();
         view.showReceivedCard(given);
     }
 
     private void handleStealChosen() {
         CardType cat = view.getSelectedCards().get(0);
         CardType taken = game.playCatPair(cat, chosenTarget());
-        view.showHand(game.getCurrentPlayer().getHand());
+        showCurrentHand();
         view.showReceivedCard(taken);
     }
 
@@ -167,7 +213,7 @@ public class TurnController {
     }
 
     private void handleRevealHand() {
-        view.showHand(game.getCurrentPlayer().getHand());
+        showCurrentHand();
     }
 
     private void handleDraw() {
@@ -199,6 +245,10 @@ public class TurnController {
             view.showError(invalidPositionMessage);
             view.showReinsertPrompt(drawPileSize);
         }
+    }
+
+    private void showCurrentHand() {
+        view.showHand(game.getCurrentPlayer().getHand());
     }
 
     private void showCurrentPlayersTurn() {
