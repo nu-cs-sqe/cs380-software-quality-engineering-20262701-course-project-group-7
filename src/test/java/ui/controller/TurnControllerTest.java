@@ -277,6 +277,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.replay(view, game);
@@ -299,6 +300,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.replay(view, game);
@@ -331,6 +333,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(List.of(CardType.DEFUSE, CardType.TACOCAT, CardType.TACOCAT,
@@ -363,6 +366,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(List.of(CardType.DEFUSE, CardType.BEARD_CAT));
@@ -391,6 +395,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.clearError();
@@ -419,6 +424,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.clearError();
@@ -450,6 +456,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.clearError();
@@ -482,6 +489,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.clearError();
@@ -514,6 +522,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("0");
@@ -546,6 +555,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("20");
@@ -574,6 +584,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -603,6 +614,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -637,6 +649,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getEnteredPosition()).andReturn("21");
@@ -669,6 +682,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DEFUSE));
@@ -696,6 +710,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DEFUSE));
@@ -728,6 +743,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SHUFFLE));
@@ -758,6 +774,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -788,6 +805,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SKIP));
@@ -817,6 +835,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.ATTACK));
@@ -848,6 +867,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.CONCEAL));
@@ -879,6 +899,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.FLIP));
@@ -911,6 +932,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.SEE_THE_FUTURE));
@@ -943,6 +965,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DUMPSTER_DIVE));
@@ -975,6 +998,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.DUMPSTER_DIVE));
@@ -1011,6 +1035,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1047,6 +1072,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1081,6 +1107,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1114,6 +1141,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(CHINESE);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1148,6 +1176,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.FAVOR));
@@ -1183,6 +1212,7 @@ class TurnControllerTest {
         Capture<Runnable> targetHandler = EasyMock.newCapture();
         view.setOnTargetChosen(EasyMock.capture(targetHandler));
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1219,6 +1249,7 @@ class TurnControllerTest {
         Capture<Runnable> targetHandler = EasyMock.newCapture();
         view.setOnTargetChosen(EasyMock.capture(targetHandler));
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1253,6 +1284,7 @@ class TurnControllerTest {
         view.setOnTargetChosen(EasyMock.anyObject());
         Capture<Runnable> stealHandler = EasyMock.newCapture();
         view.setOnStealChosen(EasyMock.capture(stealHandler));
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards())
@@ -1286,6 +1318,7 @@ class TurnControllerTest {
         Capture<Runnable> targetHandler = EasyMock.newCapture();
         view.setOnTargetChosen(EasyMock.capture(targetHandler));
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.FAVOR));
@@ -1295,6 +1328,38 @@ class TurnControllerTest {
         new TurnController(view, game, ENGLISH);
 
         targetHandler.getValue().run();
+
+        EasyMock.verify(view, game);
+    }
+
+    // FAVOR-02
+    @Test
+    void targetHasDeviceShowsTargetsHandToGiveFrom() {
+        Player ben = new Player("Ben");
+        ben.addToHand(CardType.SKIP);
+        ben.addToHand(CardType.DEFUSE);
+        Game game = EasyMock.createStrictMock(Game.class);
+        EasyMock.expect(game.getTurnsOwed()).andStubReturn(0);
+        Player ana = new Player("Ana");
+        EasyMock.expect(game.getCurrentPlayer()).andReturn(ana);
+        EasyMock.expect(game.getRemainingPlayers()).andReturn(List.of(ana, ben));
+        TurnView view = EasyMock.createStrictMock(TurnView.class);
+        view.setOnRevealHand(EasyMock.anyObject());
+        view.setOnDraw(EasyMock.anyObject());
+        view.setOnReinsert(EasyMock.anyObject());
+        view.setOnPlayCard(EasyMock.anyObject());
+        view.setOnTargetChosen(EasyMock.anyObject());
+        view.setOnStealChosen(EasyMock.anyObject());
+        Capture<Runnable> passedHandler = EasyMock.newCapture();
+        view.setOnPassedToTarget(EasyMock.capture(passedHandler));
+        view.updateText(ENGLISH);
+        view.showTurn("Ana");
+        EasyMock.expect(view.getChosenTarget()).andReturn("Ben");
+        view.showGivePrompt("Ben", List.of(CardType.SKIP, CardType.DEFUSE));
+        EasyMock.replay(view, game);
+        new TurnController(view, game, ENGLISH);
+
+        passedHandler.getValue().run();
 
         EasyMock.verify(view, game);
     }
@@ -1312,6 +1377,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.replay(view, game);
@@ -1338,6 +1404,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.capture(playHandler));
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         EasyMock.expect(view.getSelectedCards()).andReturn(List.of(CardType.ATTACK));
@@ -1371,6 +1438,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showTurnsRemaining(2);
@@ -1401,6 +1469,7 @@ class TurnControllerTest {
         view.setOnPlayCard(EasyMock.anyObject());
         view.setOnTargetChosen(EasyMock.anyObject());
         view.setOnStealChosen(EasyMock.anyObject());
+        view.setOnPassedToTarget(EasyMock.anyObject());
         view.updateText(ENGLISH);
         view.showTurn("Ana");
         view.showHand(game.getPlayers().get(0).getHand());

@@ -43,6 +43,7 @@ public class TurnController {
         view.setOnPlayCard(this::handlePlayCard);
         view.setOnTargetChosen(this::handleTargetChosen);
         view.setOnStealChosen(this::handleStealChosen);
+        view.setOnPassedToTarget(this::handlePassedToTarget);
         view.updateText(bundle);
         showCurrentPlayersTurn();
     }
@@ -119,6 +120,11 @@ public class TurnController {
         } else {
             view.showStealPrompt(target.getName(), target.getHandSize());
         }
+    }
+
+    private void handlePassedToTarget() {
+        Player target = chosenTarget();
+        view.showGivePrompt(target.getName(), target.getHand());
     }
 
     private void handleStealChosen() {

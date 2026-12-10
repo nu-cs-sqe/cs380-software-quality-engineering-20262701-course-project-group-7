@@ -36,6 +36,7 @@ public class TurnView {
     private static final String FACE_DOWN_CARD = "?";
     private static final String PASS_TO_TARGET_KEY = "turn.pass.toTarget";
     private static final String CONTINUE_KEY = "turn.pass.continue";
+    private static final String GIVE_PROMPT_KEY = "turn.give.prompt";
     private static final String CARD_SEPARATOR = ", ";
     private static final String CARD_KEY_PREFIX = "card.";
     private static final double SPACING = 10;
@@ -66,6 +67,9 @@ public class TurnView {
     private final Button passedToTargetButton = new Button();
     private final VBox passToTargetSection =
             new VBox(SPACING, passToTargetLabel, passedToTargetButton);
+    private final Label giveLabel = new Label();
+    private final FlowPane givePane = new FlowPane(SPACING, SPACING);
+    private final VBox giveSection = new VBox(SPACING, giveLabel, givePane);
     private final Label futureLabel = new Label();
     private final Label receivedLabel = new Label();
     private final Label errorLabel = new Label();
@@ -85,6 +89,8 @@ public class TurnView {
     private String stealTargetName = "";
     private String passToTargetPattern = "";
     private String passTargetName = "";
+    private String givePromptPattern = "";
+    private String giverName = "";
     private Runnable targetChosenHandler = () -> { };
     private Runnable stealChosenHandler = () -> { };
     private String shownPlayerName = "";
@@ -106,6 +112,7 @@ public class TurnView {
         setShown(targetSection, false);
         setShown(stealSection, false);
         setShown(passToTargetSection, false);
+        setShown(giveSection, false);
         errorLabel.setStyle(ERROR_STYLE);
         setShown(errorLabel, false);
         setShown(eliminatedLabel, false);
@@ -113,7 +120,8 @@ public class TurnView {
         setShown(turnsRemainingLabel, false);
         root = new VBox(SPACING, eliminatedLabel, winnerLabel, turnLabel, turnsRemainingLabel,
                 showHandButton, handPane, actionRow, targetSection, stealSection,
-                passToTargetSection, futureLabel, receivedLabel, reinsertSection, errorLabel);
+                passToTargetSection, giveSection, futureLabel, receivedLabel, reinsertSection,
+                errorLabel);
         actionRow.setPadding(new Insets(ACTION_ROW_GAP, 0, 0, 0));
         root.setPadding(new Insets(PADDING));
     }
@@ -154,6 +162,7 @@ public class TurnView {
         setShown(targetSection, false);
         setShown(stealSection, false);
         setShown(passToTargetSection, false);
+        setShown(giveSection, false);
     }
 
     public void showTurnsRemaining(int turns) {
@@ -175,6 +184,7 @@ public class TurnView {
         setShown(targetSection, false);
         setShown(stealSection, false);
         setShown(passToTargetSection, false);
+        setShown(giveSection, false);
     }
 
     public void showFuture(List<CardType> topCards) {
@@ -223,6 +233,21 @@ public class TurnView {
         setShown(passToTargetSection, true);
     }
 
+    public void setOnPassedToTarget(Runnable handler) {
+        passedToTargetButton.setOnAction(event -> handler.run());
+    }
+
+    public void showGivePrompt(String targetName, List<CardType> targetHand) {
+        giverName = targetName;
+        renderGiveLabel();
+        givePane.getChildren().clear();
+        for (CardType card : targetHand) {
+            givePane.getChildren().add(new Button(cardNames.get(card)));
+        }
+        setShown(passToTargetSection, false);
+        setShown(giveSection, true);
+    }
+
     public void setOnStealChosen(Runnable handler) {
         stealChosenHandler = handler;
     }
@@ -262,6 +287,7 @@ public class TurnView {
         setShown(targetSection, false);
         setShown(stealSection, false);
         setShown(passToTargetSection, false);
+        setShown(giveSection, false);
     }
 
     public String getEnteredPosition() {
@@ -290,6 +316,7 @@ public class TurnView {
         setShown(targetSection, false);
         setShown(stealSection, false);
         setShown(passToTargetSection, false);
+        setShown(giveSection, false);
     }
 
     public void showError(String message) {
@@ -320,6 +347,7 @@ public class TurnView {
         stealPromptPattern = bundle.getString(STEAL_PROMPT_KEY);
         passToTargetPattern = bundle.getString(PASS_TO_TARGET_KEY);
         passedToTargetButton.setText(bundle.getString(CONTINUE_KEY));
+        givePromptPattern = bundle.getString(GIVE_PROMPT_KEY);
         turnsRemainingPattern = bundle.getString(TURNS_REMAINING_KEY);
         renderTurnLabel();
         renderHand();
@@ -331,6 +359,7 @@ public class TurnView {
         renderTurnsRemainingLabel();
         renderStealLabel();
         renderPassToTargetLabel();
+        renderGiveLabel();
     }
 
     private void renderTurnLabel() {
@@ -372,6 +401,10 @@ public class TurnView {
 
     private void renderPassToTargetLabel() {
         passToTargetLabel.setText(MessageFormat.format(passToTargetPattern, passTargetName));
+    }
+
+    private void renderGiveLabel() {
+        giveLabel.setText(MessageFormat.format(givePromptPattern, giverName));
     }
 
     private void renderHand() {
