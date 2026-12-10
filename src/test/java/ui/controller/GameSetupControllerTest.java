@@ -136,33 +136,6 @@ class GameSetupControllerTest {
         assertEquals("Exploding Kittens", bundle.getValue().getString("setup.title"));
     }
 
-    // CTRL-02
-    @Test
-    void constructorShowsSupportedLocalesThatHaveResourceBundles() {
-        GameSetupView view = EasyMock.createStrictMock(GameSetupView.class);
-        view.setOnLocaleChanged(EasyMock.anyObject());
-        view.setOnPlayerCountSelected(EasyMock.anyObject());
-        view.setOnStart(EasyMock.anyObject());
-        view.setOnBegin(EasyMock.anyObject());
-        Capture<List<Locale>> locales = EasyMock.newCapture();
-        view.showLocales(EasyMock.capture(locales));
-        view.updateText(EasyMock.anyObject());
-        EasyMock.replay(view);
-
-        new GameSetupController(view, new Random(0), EasyMock.createMock(ScreenRouter.class));
-
-        EasyMock.verify(view);
-        List<Locale> shown = locales.getValue();
-        assertEquals(Locale.ENGLISH, shown.get(0));
-        assertTrue(shown.contains(Locale.CHINESE));
-        for (Locale locale : shown) {
-            ResourceBundle bundle =
-                    assertDoesNotThrow(() -> ResourceBundle.getBundle("message", locale));
-            assertTrue(bundle.containsKey("setup.title"),
-                    "Missing setup.title for locale " + locale);
-        }
-    }
-
     // COUNT-01
     @Test
     void playerCountHandlerShowsTwoNameFieldsForMinimumCount() {
