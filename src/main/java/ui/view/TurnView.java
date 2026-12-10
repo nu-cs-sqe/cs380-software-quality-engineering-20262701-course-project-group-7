@@ -98,9 +98,9 @@ public class TurnView {
     private String passBackPattern = "";
     private String passBackName = "";
     private CardType givenCard = CardType.DEFUSE;
-    private Runnable cardGivenHandler = () -> { };
-    private Runnable targetChosenHandler = () -> { };
-    private Runnable stealChosenHandler = () -> { };
+    private Runnable cardGivenHandler = () -> {};
+    private Runnable targetChosenHandler = () -> {};
+    private Runnable stealChosenHandler = () -> {};
     private String shownPlayerName = "";
     private List<CardType> shownHand = List.of();
     private int shownMaxPosition;
