@@ -269,7 +269,7 @@ Positions are valid indices; `to` is the final index after removal.
 | TC1 | Deck empty, `peekTop(0)` | Empty list | y |
 | TC2 | Deck empty, `peekTop(1)` | Empty list | y |
 | TC3 | Deck `[ATTACK]`, `peekTop(1)` | `[ATTACK]` | y |
-| TC4 | Deck `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, SHUFFLE]`, `peekTop(0)` | Empty list | y |
+| TC4 | Deck `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN, ATTACK]`, `peekTop(0)` | Empty list | y |
 | TC5 | Same deck, `peekTop(1)` | `[ATTACK]` | y |
 | TC6 | Same deck, `peekTop(3)` | `[ATTACK, SKIP, DEFUSE]` | y |
 | TC7 | Same deck, `peekTop(4)` | `[ATTACK, SKIP, DEFUSE, EXPLODING_KITTEN]` | y |
